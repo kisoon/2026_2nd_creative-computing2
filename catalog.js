@@ -1336,24 +1336,18 @@ window.GAMES = [
     "id": "a-week-03-team-02",
     "classroom": "A",
     "round": 4,
-    "title": "PicoPaint / Impasto",
+    "title": "Impasto — Oil Painting Studio",
     "by": "작품 02",
     "category": "꾸미기",
-    "description": "컬러 픽셀 그림판과 붓 질감을 살린 유화 작업실.",
-    "controls": "도구와 색을 고른 뒤 캔버스에서 드래그해요.",
-    "path": "games/a/week-03/team-02/index.html",
-    "art": "assets/previews/a-week-03-team-02.jpg",
+    "description": "붓의 질감과 물감 섞임을 표현한 유화 작업실. 마우스와 카메라 손 인식으로 그릴 수 있어요.",
+    "controls": "마우스로 붓을 움직여요. 손 인식 모드에는 카메라 권한이 필요해요.",
+    "path": "games/a/week-03/team-02/impasto/index.html",
+    "art": "assets/previews/a-week-03-team-02-v2.jpg",
     "versions": [
-      {
-        "label": "PicoPaint",
-        "path": "games/a/week-03/team-02/index.html",
-        "preview": "assets/previews/a-week-03-team-02.jpg"
-      },
       {
         "label": "Impasto",
         "path": "games/a/week-03/team-02/impasto/index.html",
-        "preview": "assets/previews/a-week-03-team-02-v2.jpg",
-        "controls": "마우스로 붓을 움직여요. 손 인식 모드에는 카메라 권한이 필요해요."
+        "preview": "assets/previews/a-week-03-team-02-v2.jpg"
       }
     ]
   },
