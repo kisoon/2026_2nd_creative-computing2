@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicoPaint — MacPaint 오마주</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" aria-label="PicoPaint 드로잉 앱">
+    <header class="titlebar">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>PicoPaint</h1>
+      <div class="title-actions">
+        <button type="button" class="text-btn" id="zoomBtn" aria-pressed="false" title="확대/축소">100%</button>
+        <button type="button" class="text-btn" id="undoBtn" title="실행취소 (Ctrl/Cmd+Z)">실행취소</button>
+        <button type="button" class="text-btn" id="clearBtn" title="그림판 전체 지우기">지우기</button>
+        <button type="button" class="text-btn" id="saveBtn" title="PNG로 저장">PNG 저장</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" aria-label="도구 모음">
+        <section class="panel-group" role="group" aria-labelledby="tools-title">
+          <h2 class="panel-title" id="tools-title">도구</h2>
+          <div class="tool-grid">
+            <button type="button" class="tool-btn" data-tool="select" aria-pressed="false" title="선택 (V)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" stroke-dasharray="3 2"/></svg>
+              <span>선택</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="hand" aria-pressed="false" title="손 (H)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 11.5V6.2a1.3 1.3 0 0 1 2.6 0V10m0-4.2V4.8a1.3 1.3 0 0 1 2.6 0V10m0-4.4a1.3 1.3 0 0 1 2.6 0V11m0-3.2a1.3 1.3 0 0 1 2.6 0V14c0 3.3-2.2 5.5-5.5 5.5h-1.3c-1.6 0-2.6-.6-3.5-1.7L5.8 14.4a1.4 1.4 0 0 1 2-2l1.6 1.6"/></svg>
+              <span>손</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="fill" aria-pressed="false" title="페인트 (F)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 12 5.5l6 6-7 7z"/><path d="M9 9.5l5 5"/><path d="M18.5 14c.8 1 1.5 1.9 1.5 2.8a1.5 1.5 0 0 1-3 0c0-.9.7-1.8 1.5-2.8z"/></svg>
+              <span>페인트</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="pen" aria-pressed="true" title="펜 (P)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.3L16.5 4.4a1.4 1.4 0 0 1 2 0l1.1 1.1a1.4 1.4 0 0 1 0 2L8.3 18.8z"/><path d="M14.8 6.1l3.1 3.1"/></svg>
+              <span>펜</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="eraser" aria-pressed="false" title="지우개 (E)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19.5h12"/><path d="M4.8 16.2 13 8l4.8 4.8-6.2 6.2H7z"/><path d="M9.8 11.2l4.8 4.8"/></svg>
+              <span>지우개</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-group" role="group" aria-labelledby="shapes-title">
+          <h2 class="panel-title" id="shapes-title">도형</h2>
+          <div class="shape-grid">
+            <button type="button" class="tool-btn" data-tool="line" aria-pressed="false" title="선 (L)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/></svg>
+              <span>선</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="rect" aria-pressed="false" title="사각형 (R)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="13"/></svg>
+              <span>사각</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="ellipse" aria-pressed="false" title="타원 (O)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.5" ry="6.5"/></svg>
+              <span>타원</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="triangle" aria-pressed="false" title="삼각형 (T)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 20.5 19h-17z"/></svg>
+              <span>삼각</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-group" role="group" aria-labelledby="stamps-title">
+          <h2 class="panel-title" id="stamps-title">스탬프</h2>
+          <div class="stamp-grid">
+            <button type="button" class="tool-btn stamp-btn" data-stamp="heart" aria-pressed="false" title="하트 스탬프 (S)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-6.8-4.4-9.1-8.2C.8 8.6 2.4 4.6 6.2 4.6c2.1 0 3.7 1.2 4.8 2.7 1.1-1.5 2.7-2.7 4.8-2.7 3.8 0 5.4 4 3.3 7.7-2.3 3.8-9.1 8.2-9.1 8.2z"/></svg>
+              <span>하트</span>
+            </button>
+            <button type="button" class="tool-btn stamp-btn" data-stamp="star" aria-pressed="false" title="별 스탬프 (S)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.7-5.2 2.7 1-5.9L3.5 9.7l5.9-.9z"/></svg>
+              <span>별</span>
+            </button>
+            <button type="button" class="tool-btn stamp-btn" data-stamp="paw" aria-pressed="false" title="강아지 발자국 스탬프 (S)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.8" rx="4.2" ry="3.3"/><ellipse cx="6.4" cy="10.8" rx="1.6" ry="2.2" transform="rotate(-25 6.4 10.8)"/><ellipse cx="10.1" cy="7.9" rx="1.6" ry="2.2" transform="rotate(-8 10.1 7.9)"/><ellipse cx="13.9" cy="7.9" rx="1.6" ry="2.2" transform="rotate(8 13.9 7.9)"/><ellipse cx="17.6" cy="10.8" rx="1.6" ry="2.2" transform="rotate(25 17.6 10.8)"/></svg>
+              <span>발자국</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-group" role="group" aria-labelledby="colors-title">
+          <h2 class="panel-title" id="colors-title">색상</h2>
+          <div class="swatch-row" id="palette"></div>
+        </section>
+
+        <section class="panel-group" role="group" aria-labelledby="widths-title">
+          <h2 class="panel-title" id="widths-title">굵기</h2>
+          <div class="width-row" id="widths"></div>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="그림 작업 영역">
+        <div class="canvas-viewport" id="viewport">
+          <div class="canvas-stage" id="stage">
+            <canvas id="art" width="960" height="640" aria-label="그림판">그림판</canvas>
+            <canvas id="overlay" width="960" height="640" class="canvas-overlay" data-tool="pen" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <section class="pattern-panel" aria-labelledby="pattern-title">
+          <div class="pattern-head">
+            <h2 class="panel-title" id="pattern-title">패턴</h2>
+            <label class="fill-toggle">
+              <input type="checkbox" id="fillShapes">
+              도형 채우기
+            </label>
+          </div>
+          <div class="pattern-grid" id="patterns" role="group" aria-label="채우기 패턴"></div>
+        </section>
+
+        <p class="hint">Shift: 정사각형·원·45° 선 &nbsp;·&nbsp; S: 스탬프 &nbsp;·&nbsp; Space 누른 채 드래그: 손 도구 &nbsp;·&nbsp; Ctrl/Cmd+Z: 실행취소 &nbsp;·&nbsp; Esc: 선택 해제</p>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

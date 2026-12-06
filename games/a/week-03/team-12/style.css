@@ -1,0 +1,277 @@
+/* MacPaint Homage — 1비트 UI
+ * 색은 오직 검정과 흰색. 회색이 필요하면 디더 패턴으로 대신한다. */
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 타이틀 바 ─────────────────────────────── */
+.titlebar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.logo {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-radius: 2px 2px 2px 8px;
+  display: inline-block;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.3; cursor: default; }
+.btn:disabled:hover { background: var(--paper); color: var(--ink); }
+
+.icon-btn {
+  font-size: 16px;
+  padding: 4px 9px;
+  line-height: 1;
+}
+
+.sep {
+  width: 1px;
+  height: 18px;
+  background: var(--ink);
+  margin: 0 2px;
+}
+
+/* ── 작업 영역 ─────────────────────────────── */
+.workspace {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.tools {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 7px;
+  border-right: 1px solid var(--ink);
+  background: var(--paper);
+  overflow-y: auto;
+}
+
+.tool {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.tool svg { width: 22px; height: 22px; }
+.tool:hover { outline: 1px dashed var(--ink); outline-offset: 2px; }
+.tool.active { background: var(--ink); color: var(--paper); }
+
+/* 50% 디더 느낌의 점 배경 */
+.stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  position: relative;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, var(--ink) 1px, transparent 1.1px);
+  background-size: 8px 8px;
+}
+
+.stage-inner {
+  min-width: 100%;
+  min-height: 100%;
+  display: flex;
+  padding: 28px;
+}
+
+#view {
+  display: block;
+  margin: auto;
+  background: var(--paper);
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px var(--ink);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#view.grabbing { cursor: grabbing; }
+
+/* ── 패턴 팔레트 ───────────────────────────── */
+.patterns {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+  overflow-x: auto;
+}
+
+.pal-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  flex: 0 0 auto;
+  line-height: 0;
+  border-radius: 0;
+}
+
+.swatch canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.swatch:hover { outline: 1px dashed var(--ink); outline-offset: 2px; }
+.swatch.active { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 26px;
+  background: var(--ink);
+  margin: 0 4px;
+}
+
+/* ── 상태줄 ────────────────────────────────── */
+.statusbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 30px;
+  padding: 0 10px;
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.spacer { flex: 1 1 auto; }
+
+.zoomgrp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zbtn {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.zbtn:hover { background: var(--ink); color: var(--paper); }
+.zbtn.opt { width: auto; padding: 0 7px; font-size: 11px; }
+
+/* ── 좁은 화면 ─────────────────────────────── */
+@media (max-width: 720px) {
+  .workspace { flex-direction: column; }
+
+  .tools {
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+    padding: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .tool { width: 40px; height: 40px; }
+
+  .titlebar { padding: 6px 8px; }
+  .stage-inner { padding: 12px; }
+  .statusbar { gap: 8px; }
+}

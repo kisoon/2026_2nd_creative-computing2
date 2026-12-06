@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>picopaint — MacPaint 오마주</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff' stroke='%23111' stroke-width='2'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 아이콘은 외부 파일 없이 인라인 SVG 스프라이트로 사용한다. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-select" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="17" height="17" stroke-dasharray="3 2"></rect>
+        <path d="M9 9l6 2.5-2.4 1-1 2.5z" fill="currentColor" stroke="none"></path>
+      </symbol>
+      <symbol id="icon-hand" viewBox="0 0 24 24">
+        <path d="M8 12.5V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4a1.5 1.5 0 0 1 3 0v6.5m0-2a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2.2a5 5 0 0 1-4.1-2.1l-3-4.4a1.6 1.6 0 0 1 2.6-1.9L8 14"></path>
+      </symbol>
+      <symbol id="icon-paint" viewBox="0 0 24 24">
+        <path d="M5 11.5l7-7 6.5 6.5-7 7z"></path>
+        <path d="M9 4.5l3 3"></path>
+        <path d="M8 18c0 1.7-1.3 3-3 3 0-1.7 1.3-3 3-3z"></path>
+      </symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24">
+        <path d="M4 20l4.2-1 10.6-10.6-3.2-3.2L5 15.8 4 20z"></path>
+        <path d="M13.8 7.2l3 3"></path>
+      </symbol>
+      <symbol id="icon-eraser" viewBox="0 0 24 24">
+        <path d="M4 15l8-8 5 5-8 8H6z"></path>
+        <path d="M10 9l5 5"></path>
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"></path>
+        <path d="M20 4v6h-6"></path>
+      </symbol>
+      <symbol id="icon-add-layer" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="11" height="11"></rect>
+        <path d="M18 13.5v7M14.5 17h7"></path>
+      </symbol>
+      <symbol id="icon-line" viewBox="0 0 24 24">
+        <path d="M5 19L19 5"></path>
+        <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"></circle>
+        <circle cx="19" cy="5" r="1.5" fill="currentColor" stroke="none"></circle>
+      </symbol>
+      <symbol id="icon-rect" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="14"></rect>
+      </symbol>
+      <symbol id="icon-ellipse" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="12" rx="8" ry="7"></ellipse>
+      </symbol>
+      <symbol id="icon-round-rect" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="14" rx="4"></rect>
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12z"></path>
+        <circle cx="12" cy="12" r="2.5"></circle>
+      </symbol>
+      <symbol id="icon-eye-off" viewBox="0 0 24 24">
+        <path d="M3 3l18 18"></path>
+        <path d="M10.6 6.2A10.7 10.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3 3.5M6.3 7.3A16.7 16.7 0 0 0 2.5 12s3.5 6 9.5 6a10.6 10.6 0 0 0 4.2-.9"></path>
+        <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"></path>
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14"></path>
+      </symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24">
+        <path d="M12 19V5M6 11l6-6 6 6"></path>
+      </symbol>
+      <symbol id="icon-down" viewBox="0 0 24 24">
+        <path d="M12 5v14M6 13l6 6 6-6"></path>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13M10 10.5v6M14 10.5v6"></path>
+      </symbol>
+      <symbol id="icon-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.7-1.5 1.3-1.5 2.5"></path>
+        <circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"></circle>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="desktop">
+    <div class="app-window" role="group" aria-label="picopaint 그림판">
+      <header class="titlebar">
+        <span class="titlebar-mark" aria-hidden="true">▣</span>
+        <div class="titlebar-title">picopaint — <span id="docTitle">무제</span></div>
+        <button class="titlebar-help" id="helpButton" type="button" aria-label="단축키와 정보" title="단축키와 정보">?</button>
+      </header>
+
+      <nav class="menubar" id="menubar" aria-label="메뉴">
+        <div class="menu" data-menu>
+          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">파일</button>
+          <div class="menu-popup" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="file.new">
+              <span>새로 만들기</span>
+            </button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-action="file.export">
+              <span>PNG로 내보내기</span><span class="menu-shortcut">Ctrl/⌘ ⇧ E</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">편집</button>
+          <div class="menu-popup" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="edit.undo">
+              <span>실행 취소</span><span class="menu-shortcut">Ctrl/⌘ Z</span>
+            </button>
+            <button type="button" role="menuitem" data-action="edit.redo">
+              <span>다시 실행</span><span class="menu-shortcut">Ctrl/⌘ ⇧ Z</span>
+            </button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-action="edit.deselect">
+              <span>선택 해제</span><span class="menu-shortcut">Esc</span>
+            </button>
+            <button type="button" role="menuitem" data-action="edit.delete-selection">
+              <span>선택 영역 지우기</span><span class="menu-shortcut">Delete</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">보기</button>
+          <div class="menu-popup" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="view.zoom100">
+              <span>100%</span>
+            </button>
+            <button type="button" role="menuitem" data-action="view.zoom200">
+              <span>200%</span>
+            </button>
+            <button type="button" role="menuitem" data-action="view.zoom400">
+              <span>400%</span>
+            </button>
+            <button type="button" role="menuitem" data-action="view.fit">
+              <span>화면에 맞추기</span>
+            </button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-action="view.rotate-cw">
+              <span>캔버스 시계 방향 회전</span><span class="menu-shortcut">R</span>
+            </button>
+            <button type="button" role="menuitem" data-action="view.rotate-ccw">
+              <span>캔버스 반시계 방향 회전</span><span class="menu-shortcut">Shift+R</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">레이어</button>
+          <div class="menu-popup" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="layer.add">
+              <span>레이어 추가</span><span class="menu-shortcut">A</span>
+            </button>
+            <button type="button" role="menuitem" data-action="layer.delete">
+              <span>레이어 삭제</span>
+            </button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-action="layer.up">
+              <span>위로 이동</span>
+            </button>
+            <button type="button" role="menuitem" data-action="layer.down">
+              <span>아래로 이동</span>
+            </button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" data-action="layer.toggle">
+              <span>표시/숨기기</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">도움말</button>
+          <div class="menu-popup" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="help.shortcuts">
+              <span>단축키</span><span class="menu-shortcut">?</span>
+            </button>
+            <button type="button" role="menuitem" data-action="help.about">
+              <span>picopaint 정보</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="workspace">
+        <aside class="tool-rail" aria-label="도구와 잉크">
+          <div class="tool-grid" id="toolGrid">
+            <button class="tool-button" type="button" data-tool="select" title="선택 (V)" aria-label="선택" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-select"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="hand" title="손 (H) — Space를 누르고 있어도 됩니다" aria-label="손" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-hand"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="paint" title="페인트 (G)" aria-label="페인트" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-paint"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="pen" title="펜 (P)" aria-label="펜" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pen"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="eraser" title="지우개 (E)" aria-label="지우개" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-eraser"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool-action="rotate" title="캔버스 회전 (R, Shift+R은 반시계)" aria-label="캔버스 회전">
+              <svg class="icon" aria-hidden="true"><use href="#icon-rotate"></use></svg>
+            </button>
+            <button class="tool-button tool-action" type="button" data-tool-action="addLayer" title="레이어 추가 (A)" aria-label="레이어 추가">
+              <svg class="icon" aria-hidden="true"><use href="#icon-add-layer"></use></svg>
+              <span>레이어 +</span>
+            </button>
+            <button class="tool-button" type="button" data-tool="line" title="선 (1)" aria-label="선" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-line"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="rect" title="사각형 (2)" aria-label="사각형" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-rect"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="ellipse" title="타원 (3)" aria-label="타원" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-ellipse"></use></svg>
+            </button>
+            <button class="tool-button" type="button" data-tool="roundRect" title="둥근 사각형 (4)" aria-label="둥근 사각형" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#icon-round-rect"></use></svg>
+            </button>
+          </div>
+
+          <div class="rail-divider"></div>
+
+          <label class="fill-option" title="도형 내부를 현재 패턴과 색으로 채웁니다">
+            <input type="checkbox" id="fillShapes">
+            <span>도형 채우기</span>
+          </label>
+
+          <div class="rail-divider"></div>
+
+          <section class="rail-section" aria-labelledby="patternLabel">
+            <h2 class="rail-label" id="patternLabel">패턴</h2>
+            <div class="pattern-grid" id="patternGrid"></div>
+          </section>
+
+          <section class="rail-section" aria-labelledby="colorLabel">
+            <h2 class="rail-label" id="colorLabel">색</h2>
+            <div class="color-grid" id="colorGrid"></div>
+          </section>
+
+          <section class="voice-experiment" aria-labelledby="voiceTitle">
+            <div class="voice-head">
+              <h2 class="rail-label" id="voiceTitle">실험 · 음성</h2>
+              <button type="button" class="voice-toggle" id="voiceToggle"
+                      aria-pressed="false" aria-label="음성 인식 켜기" title="마이크로 선을 그리는 실험 기능">켜기</button>
+            </div>
+            <div class="voice-readout">
+              <span id="voicePitch">— Hz</span>
+              <span id="voiceLevel">—</span>
+            </div>
+            <div class="voice-meter" aria-hidden="true"><span id="voiceMeterFill"></span></div>
+            <div class="voice-color-row" title="목소리 높이에 어울리는 색상 계열에서 무작위로 고릅니다">
+              <span class="voice-color-chip" id="voiceColorChip" aria-hidden="true"></span>
+              <span id="voiceColorLabel">—</span>
+            </div>
+            <label class="voice-sensitivity" title="값이 작을수록 조용한 소리도 감지합니다">
+              <span>감도</span>
+              <input type="range" id="voiceSensitivity" min="0.005" max="0.06" step="0.001" value="0.015"
+                     aria-label="음성 감도">
+            </label>
+            <p class="voice-help" title="발화 시작 시 마우스 커서 위치에서 시작합니다. 공간이 넓은 쪽으로 진행하며, 무음이 이어지면 다음 발화는 새 색으로 시작합니다.">높낮이→Y · 음량→굵기</p>
+          </section>
+        </aside>
+
+        <section class="document-area" aria-label="문서">
+          <div class="viewport" id="viewport">
+            <div class="canvas-stage">
+              <div class="canvas-stack" id="canvasStack">
+                <canvas id="displayCanvas" width="512" height="342" aria-hidden="true"></canvas>
+                <canvas id="overlayCanvas" width="512" height="342" tabindex="0"
+                        aria-label="그림 캔버스. 포인터로 그리거나 선택할 수 있습니다."></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="layers-panel" aria-labelledby="layersTitle">
+          <div class="panel-title">
+            <span id="layersTitle">레이어</span>
+            <span class="layer-count" id="layerCount">1 / 8</span>
+          </div>
+          <ul class="layer-list" id="layerList" aria-label="레이어 목록"></ul>
+          <div class="layer-controls">
+            <button type="button" data-layer-action="add" data-focus-key="layers-add"
+                    title="레이어 추가 (A)" aria-label="레이어 추가">
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            </button>
+            <button type="button" data-layer-action="delete" data-focus-key="layers-delete"
+                    title="레이어 삭제" aria-label="레이어 삭제">
+              <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
+            </button>
+            <button type="button" data-layer-action="up" data-focus-key="layers-up"
+                    title="레이어 위로 이동" aria-label="레이어 위로 이동">
+              <svg class="icon" aria-hidden="true"><use href="#icon-up"></use></svg>
+            </button>
+            <button type="button" data-layer-action="down" data-focus-key="layers-down"
+                    title="레이어 아래로 이동" aria-label="레이어 아래로 이동">
+              <svg class="icon" aria-hidden="true"><use href="#icon-down"></use></svg>
+            </button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-group">
+          <span class="status-item status-coords" id="coords">x —  y —</span>
+          <span class="status-item" id="zoomLabel">100%</span>
+          <span class="status-item" id="layerLabel">레이어 1</span>
+          <span class="status-item" id="toolLabel">펜</span>
+        </div>
+        <div class="status-group status-right">
+          <span class="status-message" id="statusMessage" role="status" aria-live="polite"></span>
+          <span class="ink-chip" title="현재 패턴과 색">
+            <span class="ink-preview" id="inkPreview" aria-hidden="true"></span>
+            <span id="inkLabel">단색 · #111111</span>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-hidden="true"></div>
+
+  <dialog class="mac-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+    <div class="dialog-titlebar">
+      <span id="shortcutsTitle">단축키</span>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="닫기">×</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <table class="shortcut-table">
+        <tbody>
+          <tr><th>선택 / 손 / 페인트</th><td><kbd>V</kbd> <kbd>H</kbd> <kbd>G</kbd></td></tr>
+          <tr><th>펜 / 지우개</th><td><kbd>P</kbd> <kbd>E</kbd></td></tr>
+          <tr><th>선 / 사각형 / 타원 / 둥근 사각형</th><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td></tr>
+          <tr><th>캔버스 회전</th><td><kbd>R</kbd> (반시계 <kbd>Shift</kbd>+<kbd>R</kbd>)</td></tr>
+          <tr><th>레이어 추가</th><td><kbd>A</kbd></td></tr>
+          <tr><th>임시 손 도구</th><td><kbd>Space</kbd> 누르고 있기</td></tr>
+          <tr><th>확대율 순환</th><td><kbd>Z</kbd></td></tr>
+          <tr><th>패턴 이전 / 다음</th><td><kbd>[</kbd> <kbd>]</kbd></td></tr>
+          <tr><th>실행 취소 / 다시 실행</th><td><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> / <kbd>Shift</kbd>+<kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd></td></tr>
+          <tr><th>선택 해제</th><td><kbd>Esc</kbd></td></tr>
+          <tr><th>선택 영역 지우기</th><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td></tr>
+          <tr><th>PNG 내보내기</th><td><kbd>Shift</kbd>+<kbd>Ctrl/⌘</kbd>+<kbd>E</kbd></td></tr>
+        </tbody>
+      </table>
+      <p class="dialog-note">Shift를 누른 채 도형을 그리면 정사각형·정원·45° 선으로 제한됩니다.</p>
+    </div>
+  </dialog>
+
+  <dialog class="mac-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-titlebar">
+      <span id="aboutTitle">picopaint 정보</span>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="닫기">×</button>
+      </form>
+    </div>
+    <div class="dialog-body about-body">
+      <p class="about-mark" aria-hidden="true">▣</p>
+      <h2>picopaint</h2>
+      <p>1984년 MacPaint의 인터페이스를 오마주한 교육용 드로잉 앱입니다.</p>
+      <p>2열 도구 팔레트, 8×8 패턴, 마칭 앤츠, 1비트 크롬을 최소한의 바닐라 HTML/CSS/JS로 재현했습니다.</p>
+      <p class="about-small">캔버스 512×342 · 레이어 최대 8개 · 외부 라이브러리 없음</p>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">picopaint를 사용하려면 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

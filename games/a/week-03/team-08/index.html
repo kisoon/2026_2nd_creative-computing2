@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicoPaint — MacPaint 오마주</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="menubar" aria-label="메인 메뉴">
+    <div class="brand" aria-hidden="true">◆ PicoPaint</div>
+
+    <div class="menu">
+      <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">파일</button>
+      <div class="menu-list" role="menu">
+        <button type="button" role="menuitem" data-action="new">새로 그리기</button>
+        <button type="button" role="menuitem" data-action="export">PNG로 내보내기<span class="shortcut">⌘S</span></button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">편집</button>
+      <div class="menu-list" role="menu">
+        <button type="button" role="menuitem" data-action="undo">실행취소<span class="shortcut">⌘Z</span></button>
+        <button type="button" role="menuitem" data-action="redo">다시 실행<span class="shortcut">⇧⌘Z</span></button>
+        <hr>
+        <button type="button" role="menuitem" data-action="deselect">선택 해제<span class="shortcut">Esc</span></button>
+        <button type="button" role="menuitem" data-action="delete-selection">선택 영역 지우기<span class="shortcut">⌫</span></button>
+        <button type="button" role="menuitem" data-action="clear">전체 지우기</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">필터</button>
+      <div class="menu-list" role="menu">
+        <button type="button" role="menuitem" data-action="liquify">리퀴파이<span class="shortcut">F</span></button>
+        <button type="button" role="menuitem" data-action="invert">반전</button>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">도움말</button>
+      <div class="menu-list" role="menu">
+        <button type="button" role="menuitem" data-action="help">단축키 · 정보<span class="shortcut">?</span></button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="camera-toggle" id="cameraBtn" aria-pressed="false" aria-label="웹캠으로 그리기" title="웹캠으로 그리기">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <rect x="1.5" y="4.5" width="9" height="7"/>
+          <path d="M10.5 6.5l3.5-2v7l-3.5-2z"/>
+        </svg>
+        <span class="camera-toggle-label">웹캠</span>
+      </button>
+
+      <div class="history-group" role="group" aria-label="기록">
+        <button type="button" class="history-btn" data-action="undo" aria-label="실행취소 (⌘Z)" title="실행취소 (⌘Z)" disabled>
+          <span class="history-arrow" aria-hidden="true">↶</span><span class="history-label">되돌리기</span>
+        </button>
+        <button type="button" class="history-btn" data-action="redo" aria-label="다시 실행 (⇧⌘Z)" title="다시 실행 (⇧⌘Z)" disabled>
+          <span class="history-arrow" aria-hidden="true">↷</span><span class="history-label">다시 실행</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="desktop">
+    <section class="window" aria-label="PicoPaint 문서 창">
+      <div class="window-inner">
+        <header class="titlebar">
+          <span class="closebox" aria-hidden="true"></span>
+          <span class="title">PicoPaint — Untitled</span>
+          <span></span>
+        </header>
+
+        <div class="workarea">
+          <aside class="toolbox" aria-label="도구">
+            <button type="button" class="tool" data-tool="select" aria-pressed="false" aria-label="선택 (V)" title="선택 (V)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="11" height="11" stroke-dasharray="2 2"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="hand" aria-pressed="false" aria-label="손 (H)" title="손 (H)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M5 8.5V5a1 1 0 0 1 2 0v3M7 7.5V4a1 1 0 0 1 2 0v3.5M9 7.5V4.5a1 1 0 0 1 2 0V8M11 8V6a1 1 0 0 1 2 0v4.5c0 2.2-1.6 3.5-3.6 3.5H8c-1.2 0-2.2-.6-2.8-1.7L3.6 9.7a1 1 0 0 1 1.7-1L6.5 10"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="bucket" aria-pressed="false" aria-label="페인트 (B)" title="페인트 (B)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M2.5 8.2l5.3-5.3 4.8 4.8-4.4 4.4a1.6 1.6 0 0 1-2.2 0L2.5 8.9a.5.5 0 0 1 0-.7z"/>
+                <path d="M5.2 5.5l4.6 4.6"/>
+                <path d="M12.5 10.5c.7 1 1 1.6 1 2.2a1 1 0 0 1-2 0c0-.6.3-1.2 1-2.2z" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="pen" aria-pressed="true" aria-label="펜 (P)" title="펜 (P)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3 13l1-3 7-7 2 2-7 7-3 1z"/>
+                <path d="M10 4l2 2"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="eraser" aria-pressed="false" aria-label="지우개 (E)" title="지우개 (E)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M6.5 13l-3.5-3.5 5.5-5.5 3.5 3.5L6.5 13z"/>
+                <path d="M3 13h7"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="liquify" aria-pressed="false" aria-label="필터: 리퀴파이 (F)" title="필터: 리퀴파이 (F)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M8 2.5c2.2 3 3.5 4.8 3.5 6.5a3.5 3.5 0 0 1-7 0C4.5 7.3 5.8 5.5 8 2.5z"/>
+              </svg>
+            </button>
+
+            <div class="tool-sep" role="separator"></div>
+
+            <button type="button" class="tool" data-shape="line" aria-pressed="false" aria-label="직선 (L)" title="직선 (L)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3 13L13 3"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-shape="rect" aria-pressed="false" aria-label="사각형 (R)" title="사각형 (R)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="10" height="8"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-shape="oval" aria-pressed="false" aria-label="타원 (O)" title="타원 (O)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <ellipse cx="8" cy="8" rx="5" ry="4"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-shape="roundrect" aria-pressed="false" aria-label="둥근 사각형 (U)" title="둥근 사각형 (U)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <rect x="3" y="4" width="10" height="8" rx="2"/>
+              </svg>
+            </button>
+
+            <label class="fill-toggle" for="shapeFill">
+              <input type="checkbox" id="shapeFill">
+              <span>채우기</span>
+            </label>
+          </aside>
+
+          <div class="stage" id="stage">
+            <div class="paper" id="paper">
+              <canvas id="base" width="640" height="480" aria-label="드로잉 캔버스 640 곱하기 480"></canvas>
+              <canvas id="overlay" width="640" height="480" aria-label="그리기 입력 레이어"></canvas>
+              <canvas id="camCursor" width="640" height="480" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="optionsbar">
+          <div class="patterns" id="patterns" role="group" aria-label="채우기 패턴"></div>
+          <div class="size-group" role="group" aria-label="브러시 크기">
+            <label class="options-label" id="sizeLabel" for="brushSize">브러시</label>
+            <span class="size-bound" aria-hidden="true">1</span>
+            <input type="range" id="brushSize" min="1" max="100" step="1" value="1" aria-label="브러시 크기 1~100픽셀">
+            <span class="size-bound" aria-hidden="true">100</span>
+            <output id="sizeValue" for="brushSize">1px</output>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="camera-panel" id="cameraPanel" hidden>
+    <div class="camera-head">
+      <span>웹캠 브러시</span>
+      <button type="button" class="camera-close" id="cameraClose" aria-label="웹캠 끄기" title="웹캠 끄기">×</button>
+    </div>
+    <div class="camera-view" id="cameraView">
+      <video id="webcam" playsinline muted autoplay aria-label="웹캠 미리보기"></video>
+      <canvas id="cameraOverlay" width="320" height="240" aria-hidden="true"></canvas>
+      <div class="camera-status" id="cameraStatus" data-state="idle" role="status" aria-live="polite">카메라 준비 중…</div>
+    </div>
+    <div class="camera-hint">검지만 펴고 나머지 손가락은 접으세요</div>
+  </div>
+
+  <dialog id="helpDialog" class="dialog" aria-labelledby="helpTitle">
+    <div class="dialog-inner">
+      <header class="dialog-titlebar"><span id="helpTitle">PicoPaint — 단축키</span></header>
+      <div class="dialog-body">
+        <table class="shortcuts">
+          <tbody>
+            <tr><th>선택 / 손</th><td><kbd>V</kbd> / <kbd>H</kbd></td></tr>
+            <tr><th>페인트 / 펜 / 지우개</th><td><kbd>B</kbd> / <kbd>P</kbd> / <kbd>E</kbd></td></tr>
+            <tr><th>리퀴파이</th><td><kbd>F</kbd></td></tr>
+            <tr><th>브러시 크기</th><td>하단 슬라이더 1~100px · <kbd>[</kbd> / <kbd>]</kbd></td></tr>
+            <tr><th>도형</th><td><kbd>L</kbd> 직선 · <kbd>R</kbd> 사각형 · <kbd>O</kbd> 타원 · <kbd>U</kbd> 둥근 사각형</td></tr>
+            <tr><th>Shift</th><td>정사각형 · 정원 · 45° 직선</td></tr>
+            <tr><th>실행취소 / 다시 실행</th><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td></tr>
+            <tr><th>선택 해제 / 삭제</th><td><kbd>Esc</kbd> / <kbd>Delete</kbd></td></tr>
+            <tr><th>PNG 저장</th><td><kbd>⌘S</kbd></td></tr>
+            <tr><th>웹캠 브러시</th><td>상단 <kbd>웹캠</kbd> 버튼 · 검지만 펴고 나머지는 접기</td></tr>
+          </tbody>
+        </table>
+        <p class="dialog-note">1비트 MacPaint 오마주 · PicoPaint v0.1</p>
+      </div>
+      <footer class="dialog-footer">
+        <form method="dialog"><button type="submit" class="mac-btn">닫기</button></form>
+      </footer>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+:root {
+  --chrome: #d6d2c9;
+  --chrome-light: #efede7;
+  --chrome-dark: #b9b4aa;
+  --chrome-deep: #a29d93;
+
+  --ink: #1a1a1a;
+  --paper: #fffdf5;
+  --line: #2b2b2b;
+  --muted: #6b675f;
+
+  --accent: #c0503c;
+  --accent-soft: #e8c39e;
+  --leaf: #5f7f45;
+
+  --bevel-light: #ffffff;
+  --bevel-dark: #8a857c;
+  --shadow-hard: 2px 2px 0 rgba(0, 0, 0, 0.22);
+
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --titlebar-h: 38px;
+  --options-h: 36px;
+  --statusbar-h: 24px;
+  --tool-size: 42px;
+}

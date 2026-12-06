@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PicoPaint</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header id="titlebar">
+        <span class="title-box" aria-hidden="true"></span>
+        <h1>PicoPaint</h1>
+        <span class="window-controls" aria-hidden="true">
+          <span class="title-box"></span>
+          <span class="title-box"></span>
+        </span>
+      </header>
+
+      <nav id="menubar" aria-label="메뉴">
+        <div class="menu" data-menu>
+          <button
+            type="button"
+            class="menu-button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            파일
+          </button>
+          <div class="menu-popup" role="menu">
+            <button type="button" role="menuitem" data-action="new">
+              <span>새로 만들기</span>
+            </button>
+            <button type="button" role="menuitem" data-action="export">
+              <span>PNG로 내보내기</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button
+            type="button"
+            class="menu-button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            편집
+          </button>
+          <div class="menu-popup" role="menu">
+            <button type="button" role="menuitem" data-action="undo">
+              <span>실행 취소</span><span class="menu-shortcut">⌘Z</span>
+            </button>
+            <button type="button" role="menuitem" data-action="redo">
+              <span>다시 실행</span><span class="menu-shortcut">⇧⌘Z</span>
+            </button>
+            <div class="menu-separator" role="separator"></div>
+            <button type="button" role="menuitem" data-action="deselect">
+              <span>선택 해제</span><span class="menu-shortcut">Esc</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              data-action="delete-selection"
+            >
+              <span>선택 영역 지우기</span><span class="menu-shortcut">Del</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button
+            type="button"
+            class="menu-button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            보기
+          </button>
+          <div class="menu-popup" role="menu">
+            <button type="button" role="menuitem" data-zoom="1">
+              <span>100%</span>
+            </button>
+            <button type="button" role="menuitem" data-zoom="2">
+              <span>200% (FatBits)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu" data-menu>
+          <button
+            type="button"
+            class="menu-button"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            도움말
+          </button>
+          <div class="menu-popup" role="menu">
+            <button type="button" role="menuitem" data-action="help">
+              <span>단축키</span>
+            </button>
+            <button type="button" role="menuitem" data-action="about">
+              <span>PicoPaint 정보</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <section id="workspace">
+        <aside id="tools" role="toolbar" aria-label="도구"></aside>
+        <div id="viewport">
+          <div id="stage">
+            <canvas
+              id="paper"
+              width="576"
+              height="720"
+              aria-label="그림 캔버스"
+            ></canvas>
+            <canvas
+              id="overlay"
+              width="576"
+              height="720"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+        </div>
+      </section>
+
+      <footer id="palette">
+        <section class="palette-group">
+          <h2 class="palette-label">색</h2>
+          <div id="colors" role="radiogroup" aria-label="잉크 색"></div>
+        </section>
+        <section class="palette-group">
+          <h2 class="palette-label">굵기</h2>
+          <div id="sizes" role="radiogroup" aria-label="펜 굵기"></div>
+        </section>
+        <section class="palette-group">
+          <h2 class="palette-label">패턴</h2>
+          <div id="patterns" role="radiogroup" aria-label="칠하기 패턴"></div>
+        </section>
+      </footer>
+
+      <footer id="statusbar">
+        <span id="status-tool">펜</span>
+        <span id="status-coords">—, —</span>
+        <span class="status-sep" aria-hidden="true"></span>
+        <span>576 × 720</span>
+        <span class="status-sep" aria-hidden="true"></span>
+        <span>8색</span>
+        <span class="status-sep" aria-hidden="true"></span>
+        <span id="status-zoom">100%</span>
+      </footer>
+    </main>
+
+    <dialog id="help-dialog" class="paper-dialog">
+      <div class="dialog-body">
+        <h2>단축키</h2>
+        <table class="shortcut-table">
+          <tbody>
+            <tr><th>V / H / G / P / E / S / L / R / O / T</th><td>도구 선택</td></tr>
+            <tr><th>1 ~ 9, 0</th><td>패턴 1 ~ 10 선택</td></tr>
+            <tr><th>타자 도구 + 클릭</th><td>텍스트 입력 대화상자 열기</td></tr>
+            <tr><th>⌘/Ctrl + Enter</th><td>텍스트 바로 입력</td></tr>
+            <tr><th>⌘Z / Ctrl+Z</th><td>실행 취소</td></tr>
+            <tr><th>⇧⌘Z / Ctrl+Shift+Z</th><td>다시 실행</td></tr>
+            <tr><th>Delete / Backspace</th><td>선택 영역 지우기</td></tr>
+            <tr><th>Esc</th><td>선택 해제 / 메뉴 닫기</td></tr>
+            <tr><th>Shift + 드래그</th><td>정사각형·원·45° 선</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" data-close-dialog>닫기</button>
+      </div>
+    </dialog>
+
+    <dialog id="text-dialog" class="paper-dialog">
+      <form id="text-form">
+        <div class="dialog-body">
+          <h2>타자 입력</h2>
+          <label class="text-field">
+            <span>내용</span>
+            <textarea
+              id="text-input"
+              rows="3"
+              maxlength="200"
+              placeholder="문장을 입력하세요"
+            ></textarea>
+          </label>
+          <label class="text-field">
+            <span>크기</span>
+            <select id="text-size">
+              <option value="16">작게 (16px)</option>
+              <option value="24" selected>보통 (24px)</option>
+              <option value="32">크게 (32px)</option>
+            </select>
+          </label>
+          <p class="field-hint">⌘/Ctrl + Enter로 바로 입력할 수 있습니다.</p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" data-close-dialog>취소</button>
+          <button type="submit">입력</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="about-dialog" class="paper-dialog">
+      <div class="dialog-body">
+        <h2>PicoPaint</h2>
+        <p>
+          1984년 MacPaint의 화면 구성과 조작 감각을 오마주한 교육용
+          프로토타입입니다. 툴 10개, 패턴 10개, 8색 팔레트, 메뉴 4개로
+          구성했습니다.
+        </p>
+        <p>
+          HTML5 Canvas와 바닐라 JavaScript로 만들었습니다. 외부 라이브러리,
+          아이콘, 폰트 파일을 사용하지 않습니다.
+        </p>
+        <p class="fine-print">
+          MacPaint와 Macintosh는 Apple Inc.의 상표입니다. 이 프로젝트는
+          Apple과 무관한 비공식 오마주입니다.
+        </p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" data-close-dialog>닫기</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

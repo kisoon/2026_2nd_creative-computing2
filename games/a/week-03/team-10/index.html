@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d6d2c9">
+  <meta name="description" content="MacPaint에서 영감을 받은 1비트 픽셀 드로잉 앱. 다람쥐 패턴과 도장, 10색 팔레트.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BF%3C/text%3E%3C/svg%3E">
+  <title>🐿️ squirrel — 픽셀 드로잉</title>
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar__brand">
+        <span class="titlebar__logo" aria-hidden="true">🐿️</span>
+        <span class="titlebar__name">squirrel</span>
+        <span class="titlebar__sep" aria-hidden="true">—</span>
+        <span class="titlebar__file" id="doc-name">제목 없음.pico</span>
+      </div>
+      <div class="titlebar__actions">
+        <span class="savebadge" id="save-status" role="status">자동 저장 켜짐</span>
+        <button class="btn btn--small" type="button" data-action="new">새 캔버스</button>
+        <button class="btn btn--small" type="button" data-action="export">PNG 내보내기</button>
+        <button class="btn btn--small" type="button" data-action="clear">지우기</button>
+      </div>
+      <div class="titlebar__history">
+        <button class="btn btn--icon" type="button" data-action="undo" title="실행 취소 (⌘Z)" aria-label="실행 취소">↶</button>
+        <button class="btn btn--icon" type="button" data-action="redo" title="재실행 (⇧⌘Z)" aria-label="재실행">↷</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="toolrail" id="toolrail" aria-label="도구"></aside>
+
+      <main class="mainpane">
+        <div class="optionsbar">
+          <div class="optgroup">
+            <span class="optlabel">붓</span>
+            <button class="btn btn--tiny" type="button" data-size="1">1</button>
+            <button class="btn btn--tiny" type="button" data-size="2">2</button>
+            <button class="btn btn--tiny" type="button" data-size="3">3</button>
+            <button class="btn btn--tiny" type="button" data-size="4">4</button>
+          </div>
+          <div class="optgroup" data-group="text">
+            <span class="optlabel">글자</span>
+            <button class="btn btn--tiny" type="button" data-text-size="8">8</button>
+            <button class="btn btn--tiny" type="button" data-text-size="12">12</button>
+            <button class="btn btn--tiny" type="button" data-text-size="16">16</button>
+          </div>
+          <div class="optgroup">
+            <button class="btn btn--tiny" type="button" id="fill-toggle" aria-pressed="false">도형 채움</button>
+          </div>
+          <div class="optgroup">
+            <span class="optlabel">도장</span>
+            <button class="btn btn--tiny" type="button" data-stamp-scale="1">1×</button>
+            <button class="btn btn--tiny" type="button" data-stamp-scale="2">2×</button>
+            <button class="btn btn--tiny" type="button" data-stamp-scale="3">3×</button>
+          </div>
+          <div class="optgroup">
+            <button class="btn btn--tiny" type="button" id="grid-toggle" aria-pressed="true">격자</button>
+            <button class="btn btn--tiny" type="button" id="ghost-toggle" aria-pressed="true">미리보기</button>
+          </div>
+          <div class="optgroup optgroup--right">
+            <button class="btn btn--tiny" type="button" data-zoom="out" aria-label="축소">−</button>
+            <span class="zoomlabel" id="zoom-label">100%</span>
+            <button class="btn btn--tiny" type="button" data-zoom="in" aria-label="확대">+</button>
+            <button class="btn btn--tiny" type="button" data-zoom="fit">맞춤</button>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <div class="stage" id="stage">
+            <div class="paper" id="paper">
+              <canvas id="art" aria-label="그림 캔버스"></canvas>
+              <div class="grid" id="grid" aria-hidden="true"></div>
+              <canvas id="preview" aria-hidden="true"></canvas>
+              <svg id="marquee" class="marquee" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="sidebar" aria-label="색상과 미리보기">
+        <section class="panel">
+          <h2 class="panel__title">색상 <span class="muted">10</span></h2>
+          <div class="swatches" id="colors"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__title">잉크 / 종이</h2>
+          <div class="inkpaper">
+            <div class="chip" id="ink-chip">
+              <span class="chip__swatch" id="ink-swatch"></span>
+              <span class="chip__text"><b>잉크</b><small id="ink-hex">#1A1A1A</small></span>
+            </div>
+            <div class="chip" id="paper-chip">
+              <span class="chip__swatch" id="paper-swatch"></span>
+              <span class="chip__text"><b>종이</b><small id="paper-hex">#FFFDF5</small></span>
+            </div>
+            <div class="inkpaper__actions">
+              <button class="btn btn--small" type="button" id="swap-colors" title="잉크/종이 교환 (X)">⇄ 교환</button>
+              <button class="btn btn--small" type="button" id="reset-colors" title="흑백으로 (D)">흑백</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__title">커서 미리보기 <span class="muted">8×8</span></h2>
+          <canvas id="zoom-preview" class="magnifier" width="64" height="64"></canvas>
+        </section>
+
+        <section class="panel panel--tips">
+          <h2 class="panel__title">도움말</h2>
+          <p><kbd>Space</kbd> 손 도구 · <kbd>[</kbd> <kbd>]</kbd> 붓 크기</p>
+          <p><kbd>X</kbd> 잉크/종이 교환 · <kbd>D</kbd> 흑백</p>
+          <p>선택 후 드래그하면 이동, <kbd>Del</kbd>로 지웁니다.</p>
+          <p>색상은 클릭=잉크, 우클릭=종이.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <div class="strip">
+        <span class="strip__label">패턴</span>
+        <div class="strip__items" id="patterns" role="group" aria-label="칠 패턴"></div>
+      </div>
+      <div class="strip">
+        <span class="strip__label">도장</span>
+        <div class="strip__items" id="stamps" role="group" aria-label="도장"></div>
+      </div>
+      <div class="statusbar">
+        <span id="status-coord">x: – &nbsp; y: –</span>
+        <span id="status-zoom">100%</span>
+        <span id="status-tool">연필</span>
+        <span id="status-size">512 × 342</span>
+        <span class="statusbar__hint" id="status-hint">Space: 손 · [ ]: 붓 크기</span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="new-dialog" class="dialog">
+    <form method="dialog" class="dialog__body">
+      <h2 class="dialog__title">새 캔버스</h2>
+      <p class="muted">현재 그림은 지워집니다. 필요하면 먼저 PNG로 내보내세요.</p>
+      <div class="presets">
+        <button class="btn btn--small" type="button" data-preset="512,342">클래식 512×342</button>
+        <button class="btn btn--small" type="button" data-preset="256,256">스퀘어 256×256</button>
+        <button class="btn btn--small" type="button" data-preset="64,64">아이콘 64×64</button>
+      </div>
+      <div class="dialog__fields">
+        <label>가로 <input type="number" id="new-width" value="512" min="16" max="1024" step="1"></label>
+        <label>세로 <input type="number" id="new-height" value="342" min="16" max="1024" step="1"></label>
+      </div>
+      <div class="dialog__actions">
+        <button class="btn" type="button" data-close>취소</button>
+        <button class="btn btn--primary" type="button" id="new-create">만들기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog">
+    <form method="dialog" class="dialog__body">
+      <h2 class="dialog__title" id="confirm-title">확인</h2>
+      <p id="confirm-message">계속할까요?</p>
+      <div class="dialog__actions">
+        <button class="btn" type="button" id="confirm-cancel">취소</button>
+        <button class="btn btn--primary" type="button" id="confirm-ok">확인</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="src/utils.js"></script>
+  <script defer src="src/state.js"></script>
+  <script defer src="src/patterns.js"></script>
+  <script defer src="src/stamp-art.js"></script>
+  <script defer src="src/stamps.js"></script>
+  <script defer src="src/doc.js"></script>
+  <script defer src="src/history.js"></script>
+  <script defer src="src/raster.js"></script>
+  <script defer src="src/fill.js"></script>
+  <script defer src="src/selection.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/text.js"></script>
+  <script defer src="src/exporter.js"></script>
+  <script defer src="src/storage.js"></script>
+  <script defer src="src/tools/registry.js"></script>
+  <script defer src="src/tools/basic.js"></script>
+  <script defer src="src/tools/select.js"></script>
+  <script defer src="src/tools/stamp.js"></script>
+  <script defer src="src/tools/text.js"></script>
+  <script defer src="src/tools/index.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>

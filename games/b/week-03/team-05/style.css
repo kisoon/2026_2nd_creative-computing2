@@ -1,0 +1,390 @@
+/* PicoPaint — 1-bit MacPaint homage */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+}
+
+body {
+  font: 12px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- Menubar ---------- */
+
+#menubar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 10px;
+  border-bottom: 1px solid #000;
+  flex: 0 0 auto;
+  background: #fff;
+}
+
+.menu-item {
+  padding: 1px 4px;
+  cursor: default;
+}
+
+.menu-item:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Workspace ---------- */
+
+#workspace {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Toolbox ---------- */
+
+#toolbox {
+  flex: 0 0 150px;
+  width: 150px;
+  border: 1px solid #000;
+  background: #fff;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.section-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 4px 6px 3px;
+  border-bottom: 1px solid #000;
+  background: #000;
+  color: #fff;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.tool-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  padding: 5px 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tool-btn:nth-child(2n) {
+  border-right: 0;
+}
+
+.tool-btn.span-2 {
+  grid-column: span 2;
+  border-right: 0;
+  flex-direction: row;
+  gap: 8px;
+  padding: 8px 4px;
+}
+
+.tool-btn .icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.tool-btn .icon {
+  font-size: 17px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.tool-btn .label {
+  font-size: 10px;
+}
+
+.tool-btn:hover {
+  background: #eee;
+}
+
+.tool-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Clear canvas ---------- */
+
+.clear-all {
+  appearance: none;
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 11px;
+  padding: 7px 4px;
+  cursor: pointer;
+}
+
+.clear-all:hover,
+.clear-all:active {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Pen / Eraser size options ---------- */
+
+.pen-options[hidden],
+.eraser-options[hidden] {
+  display: none;
+}
+
+.pen-buttons,
+.eraser-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #000;
+}
+
+.pen-btn,
+.eraser-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+  background: #fff;
+  padding: 5px 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.pen-btn:nth-child(3n),
+.eraser-btn:nth-child(3n) {
+  border-right: 0;
+}
+
+.pen-btn:nth-last-child(-n + 3),
+.eraser-btn:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+
+.pen-btn canvas,
+.eraser-btn canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.pen-btn:hover,
+.eraser-btn:hover {
+  background: #eee;
+}
+
+.pen-btn.active,
+.eraser-btn.active {
+  background: #000;
+}
+
+.pen-btn.active canvas,
+.eraser-btn.active canvas {
+  filter: invert(1);
+}
+
+/* ---------- Shape options ---------- */
+
+.shape-options[hidden] {
+  display: none;
+}
+
+.shape-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #000;
+}
+
+.shape-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.shape-btn:last-child {
+  border-right: 0;
+}
+
+.shape-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+.fill-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #000;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.fill-toggle input {
+  accent-color: #000;
+  margin: 0;
+}
+
+/* ---------- Patterns ---------- */
+
+.patterns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 6px;
+}
+
+.pattern-btn {
+  appearance: none;
+  position: relative;
+  padding: 2px;
+  border: 1px solid #000;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 0;
+}
+
+.pattern-btn canvas {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.pattern-btn:hover {
+  outline: 1px dotted #000;
+}
+
+/* Selected pattern: bold inner frame + check badge.
+   Kept as an overlay so the grid never shifts. */
+.pattern-btn::after {
+  content: '';
+}
+
+.pattern-btn.active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid #000;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pattern-btn.active::after {
+  content: '✓';
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  background: #000;
+  color: #fff;
+  font: 11px/1 ui-monospace, Menlo, monospace;
+  padding: 1px 2px 2px;
+  pointer-events: none;
+}
+
+/* ---------- Canvas ---------- */
+
+#canvas-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+#stage {
+  position: relative;
+  width: 576px;
+  height: 720px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+#board,
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  image-rendering: pixelated;
+}
+
+#overlay {
+  pointer-events: none;
+}
+
+#board {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ---------- Status bar ---------- */
+
+#statusbar {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 3px 10px;
+  border-top: 1px solid #000;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#status-msg {
+  margin-left: auto;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#status-pos {
+  min-width: 76px;
+}

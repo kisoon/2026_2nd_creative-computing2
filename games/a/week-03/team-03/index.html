@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PicoPaint — Snowy Forest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wobble" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="8" result="noise"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <svg class="forest" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9fbfce"></stop>
+          <stop offset="48%" stop-color="#cfe3e5"></stop>
+          <stop offset="100%" stop-color="#eef7f3"></stop>
+        </linearGradient>
+        <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4dad8"></stop>
+          <stop offset="100%" stop-color="#e4efec"></stop>
+        </linearGradient>
+        <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5fbf8"></stop>
+          <stop offset="100%" stop-color="#d9e9e4"></stop>
+        </linearGradient>
+        <symbol id="pine" viewBox="0 0 120 240">
+          <rect x="53" y="188" width="14" height="50" rx="4" fill="#5a4638"></rect>
+          <path d="M60 8 L84 66 L72 66 L100 128 L82 128 L114 196 L6 196 L38 128 L20 128 L48 66 L36 66 Z" fill="#31544a"></path>
+          <path d="M60 8 L74 44 L67 44 L86 88 L76 88 L98 148 L69 148 L60 132 L51 148 L22 148 L44 88 L34 88 L46 44 L39 44 Z" fill="#3d6559" opacity="0.5"></path>
+          <path d="M37 66 Q60 77 83 66" stroke="#eef8f4" stroke-width="4" fill="none" opacity="0.65"></path>
+          <path d="M21 128 Q60 142 99 128" stroke="#eef8f4" stroke-width="5" fill="none" opacity="0.58"></path>
+          <path d="M7 196 Q60 210 113 196" stroke="#f7fcfa" stroke-width="6" fill="none" opacity="0.72"></path>
+        </symbol>
+      </defs>
+
+      <rect width="1600" height="1000" fill="url(#skyGrad)"></rect>
+      <circle cx="1260" cy="180" r="96" fill="#f8fcfb" opacity="0.22"></circle>
+      <circle cx="1260" cy="180" r="62" fill="#fbfdfc" opacity="0.55"></circle>
+
+      <path d="M0 590 Q180 500 390 560 T780 545 T1180 560 T1600 520 V1000 H0 Z" fill="url(#hillGrad)"></path>
+
+      <g opacity="0.45">
+        <use href="#pine" x="20" y="500" width="80" height="160"></use>
+        <use href="#pine" x="105" y="475" width="95" height="190"></use>
+        <use href="#pine" x="205" y="515" width="75" height="150"></use>
+        <use href="#pine" x="280" y="485" width="100" height="200"></use>
+        <use href="#pine" x="370" y="520" width="70" height="140"></use>
+        <use href="#pine" x="1185" y="510" width="80" height="160"></use>
+        <use href="#pine" x="1275" y="480" width="100" height="200"></use>
+        <use href="#pine" x="1370" y="505" width="85" height="170"></use>
+        <use href="#pine" x="1455" y="470" width="110" height="220"></use>
+        <use href="#pine" x="1550" y="500" width="80" height="160"></use>
+      </g>
+
+      <path d="M0 700 Q260 620 520 690 T1030 685 T1600 650 V1000 H0 Z" fill="#d4e6e1"></path>
+
+      <g opacity="0.78">
+        <use href="#pine" x="-30" y="600" width="170" height="340"></use>
+        <use href="#pine" x="120" y="640" width="140" height="280"></use>
+        <use href="#pine" x="1085" y="610" width="150" height="300"></use>
+        <use href="#pine" x="1250" y="580" width="180" height="360"></use>
+        <use href="#pine" x="1420" y="630" width="150" height="300"></use>
+      </g>
+
+      <path d="M0 820 Q300 760 620 815 T1200 805 T1600 790 V1000 H0 Z" fill="url(#groundGrad)"></path>
+
+      <g>
+        <use href="#pine" x="-90" y="270" width="270" height="540"></use>
+        <use href="#pine" x="1420" y="245" width="290" height="580"></use>
+        <use href="#pine" x="-60" y="700" width="280" height="560"></use>
+        <use href="#pine" x="1370" y="675" width="300" height="600"></use>
+        <use href="#pine" x="1120" y="790" width="190" height="380"></use>
+      </g>
+
+      <path d="M0 905 Q400 860 800 900 T1600 880 V1000 H0 Z" fill="#f8fcfa"></path>
+    </svg>
+    <div class="snowfall"></div>
+  </div>
+
+  <div class="pop-layer" id="pop-layer" aria-hidden="true"></div>
+
+  <div class="desktop">
+    <section class="window" aria-label="PicoPaint 창">
+      <header class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="title-lockup">
+          <svg class="title-tree" viewBox="0 0 40 50" aria-hidden="true">
+            <path d="M20 2 L30 17 L25 17 L34 31 L28 31 L38 46 L2 46 L12 31 L6 31 L15 17 L10 17 Z" fill="#dff1ec"></path>
+            <path d="M20 2 L30 17 L25 17 L34 31 L28 31 L38 46 L2 46 L12 31 L6 31 L15 17 L10 17 Z" fill="none" stroke="#1e3731" stroke-width="1.6" stroke-linejoin="round"></path>
+            <path d="M7 24 Q20 29 33 24" stroke="#f8fcfa" stroke-width="2" fill="none"></path>
+            <path d="M3 39 Q20 44 37 39" stroke="#f8fcfa" stroke-width="2.4" fill="none"></path>
+            <rect x="18" y="46" width="4" height="3" rx="1" fill="#1e3731"></rect>
+          </svg>
+          <span class="title">PicoPaint</span>
+        </span>
+        <span class="title-meta">512 × 342</span>
+      </header>
+      <div class="workspace">
+        <aside class="palette">
+          <div class="tools" id="tools" role="toolbar" aria-label="도구"></div>
+          <div class="divider"></div>
+          <div class="patterns" id="patterns" role="group" aria-label="채우기 패턴"></div>
+        </aside>
+        <div class="canvas-area">
+          <div class="canvas-frame" id="canvas-frame" data-tool="pen">
+            <canvas id="base" width="512" height="342" aria-label="PicoPaint 그림 영역"></canvas>
+            <canvas id="overlay" width="512" height="342" aria-hidden="true"></canvas>
+            <div class="text-layer" id="text-layer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bottom-bar">
+      <p class="hint">
+        <span class="flake" aria-hidden="true">❄</span>
+        T 텍스트 · V 선택 · P 펜 · E 지우개 · L 선 · R 사각형 · O 타원
+        &nbsp;·&nbsp; ⌘/Ctrl+Z 실행 취소
+        <span class="flake" aria-hidden="true">❄</span>
+      </p>
+      <div class="confirm-wrap">
+        <button class="confirm" id="confirm" type="button" title="그린 그림을 눈 숲에 뿅 띄우기">
+          <span class="confirm-check" aria-hidden="true">✓</span> 확인
+        </button>
+        <span class="pop-status" id="pop-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

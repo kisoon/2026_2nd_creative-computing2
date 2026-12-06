@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicoPaint</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="desktop">
+    <main class="app-window" aria-label="PicoPaint 응용 프로그램">
+      <header class="titlebar">
+        <span class="close-box" aria-hidden="true"></span>
+        <nav class="menubar" id="menubar" aria-label="메뉴"></nav>
+        <span class="app-title">PicoPaint</span>
+      </header>
+
+      <div class="workarea">
+        <aside class="rail">
+          <div class="tool-grid" id="toolGrid" role="toolbar" aria-label="도구" aria-orientation="vertical"></div>
+          <div class="rail-sep" aria-hidden="true"></div>
+          <div class="width-box" id="widthBox" role="group" aria-label="선 굵기"></div>
+        </aside>
+
+        <div class="stage" id="stage">
+          <div class="paper" id="paper">
+            <canvas id="doc" width="640" height="480" role="img"
+                    aria-label="그림 영역. 640 곱하기 480 픽셀."></canvas>
+            <canvas id="overlay" width="640" height="480" aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <div class="palette-group" role="group" aria-label="색상">
+          <span class="group-label">잉크</span>
+          <div class="colors" id="colorPalette"></div>
+        </div>
+        <div class="palette-group" role="group" aria-label="칠하기 패턴">
+          <span class="group-label">패턴</span>
+          <div class="patterns" id="patternPalette"></div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" hidden>
+
+  <p class="sr-only">
+    PicoPaint은 1984년 MacPaint를 오마주한 교육용 드로잉 프로그램입니다.
+    왼쪽 도구 상자에서 도구를 고르고, 아래 팔레트에서 잉크색과 패턴을 선택해 그리세요.
+  </p>
+
+  <!-- 클래식 스크립트: file:// 로 열어도 모듈 CORS에 막히지 않는다. -->
+  <script src="js/app.js"></script>
+</body>
+</html>

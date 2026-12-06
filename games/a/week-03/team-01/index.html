@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Picopaint ♡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="window" role="application" aria-label="Picopaint 드로잉 앱">
+
+    <div class="titlebar">
+      <div class="traffic" aria-hidden="true">
+        <span class="dot dot-pink"></span>
+        <span class="dot dot-butter"></span>
+        <span class="dot dot-mint"></span>
+      </div>
+      <div class="titlebar-title">♡ Picopaint ♡</div>
+      <div class="titlebar-badge" aria-hidden="true">sticker studio</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-group" id="toolGrid">
+        <button class="tool" data-tool="select" title="선택 (V)" aria-label="선택 도구" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="13" height="13" stroke-dasharray="2.5 2"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="hand" title="손 (H)" aria-label="손 도구" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M5.6 9.4V5.2a1 1 0 0 1 2 0V8M7.6 7.9V3.6a1 1 0 0 1 2 0V8M9.6 7.9V4.4a1 1 0 0 1 2 0V8M11.6 7.9V6.2a1 1 0 0 1 2 0V11c0 2.6-1.8 4.4-4.4 4.4-2.1 0-3.4-1-4.1-2.6L3.5 9.9a1 1 0 0 1 1.7-1l.7 1.2"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="paint" title="페인트 (G)" aria-label="페인트 도구" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M3.2 7.6 8 2.8l5.4 5.4-4.8 4.8z"/>
+            <path d="M5.4 10.6 4.5 13.4a1.4 1.4 0 0 0 2.7.8l.9-2.5"/>
+            <path d="M14.4 10.1s1.1 1.4 1.1 2.1a1.1 1.1 0 0 1-2.2 0c0-.7 1.1-2.1 1.1-2.1z"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="pen" title="펜 (P)" aria-label="펜 도구" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M3 15l.8-3.3 8-8 2.5 2.5-8 8z"/>
+            <path d="M10.8 4.7l2.5 2.5"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="eraser" title="지우개 (E)" aria-label="지우개 도구" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M3.5 12.1 8.8 6.9l4.6 4.6-3 3H5.5z"/>
+            <path d="M8.7 7 11.3 4.4l4.2 4.2-2.2 2.2"/>
+            <path d="M3 16h12"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="stamp" title="스탬프 (S)" aria-label="스탬프 도구" aria-pressed="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M9 2.3l1.85 4.4 4.75.4-3.6 3.1 1.05 4.65L9 12.35 4.95 14.85 6 10.2 2.4 7.1l4.75-.4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <div class="size-wrap">
+        <span class="toolbar-label">SIZE</span>
+        <div class="size-group" id="sizeGroup"></div>
+      </div>
+    </div>
+
+    <div class="window-body">
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2 class="panel-title">Patterns</h2>
+          <div class="pattern-grid" id="patternGrid"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Colors</h2>
+          <div class="color-grid" id="colorGrid"></div>
+          <label class="mix-btn" title="직접 색 고르기">
+            <input type="color" id="customColor" value="#ff5ca8" aria-label="직접 색 고르기">
+            <span class="mix-rainbow" aria-hidden="true"></span>
+            <span class="mix-label">MIX COLOR</span>
+          </label>
+        </section>
+      </aside>
+
+      <main class="canvas-viewport" id="viewport">
+        <div class="paper-wrap">
+          <canvas id="board" class="board" width="640" height="480"></canvas>
+          <canvas id="overlay" class="overlay" width="640" height="480" aria-hidden="true"></canvas>
+          <div class="brush-preview" id="brushPreview" aria-hidden="true"></div>
+        </div>
+      </main>
+
+    </div>
+
+    <footer class="statusbar">
+      <span id="statusTool">Pen</span>
+      <span class="status-heart">♡</span>
+      <span id="statusSize">4px</span>
+      <span class="status-heart">♡</span>
+      <span id="statusPattern">Solid Black</span>
+      <span class="status-heart">♡</span>
+      <span class="status-color">
+        <span class="status-swatch" id="statusSwatch"></span>
+        <span id="statusColor">#FF5CA8</span>
+      </span>
+      <span class="status-spacer"></span>
+      <span class="status-keys">V H G P E S · 1–0 · ⌘Z</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

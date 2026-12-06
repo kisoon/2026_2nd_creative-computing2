@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#202126">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="MacPaint와 글라스 데코를 섞은 바닐라 JS 그림판">
+  <title>PICO PAINT · Glass Deco</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202126'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23ff5a4f'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%23e9e9ed'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">PICO&nbsp;PAINT</span>
+        <small class="brand-sub">glass deco edition</small>
+      </div>
+      <div class="history-controls" role="group" aria-label="작업 기록">
+        <button id="undo" class="icon-btn" type="button" disabled title="뒤로가기 (Ctrl/⌘+Z)" aria-label="뒤로가기">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4.5 3.5 9 8 13.5"/>
+            <path d="M3.5 9h7.2a4.6 4.6 0 0 1 0 9.2H8"/>
+          </svg>
+        </button>
+        <button id="redo" class="icon-btn" type="button" disabled title="앞으로가기 (Ctrl/⌘+Shift+Z)" aria-label="앞으로가기">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4.5 16.5 9 12 13.5"/>
+            <path d="M16.5 9H9.3a4.6 4.6 0 0 0 0 9.2H12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="toolbar" role="toolbar" aria-label="도구">
+        <button class="tool" data-tool="select" type="button" aria-label="선택" aria-pressed="false" title="선택 (V)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2">
+            <rect x="3.5" y="3.5" width="13" height="13"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="hand" type="button" aria-label="손" aria-pressed="false" title="손 — 캔버스 이동 (H)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10.2V5.9a1.25 1.25 0 0 1 2.5 0v4.2m0-4.9a1.25 1.25 0 0 1 2.5 0v4.9m0-4.1a1.25 1.25 0 0 1 2.5 0v5m0-3.5a1.25 1.25 0 0 1 2.5 0v3.8c0 3.1-2.2 5.4-5.4 5.4h-.7c-1.3 0-2.5-.5-3.4-1.5l-3.2-3.6a1.35 1.35 0 0 1 1.95-1.87L7 11.6"/>
+          </svg>
+        </button>
+
+        <div class="tool-sep" role="separator"></div>
+
+        <button class="tool" data-tool="bucket" type="button" aria-label="페인트" aria-pressed="false" title="페인트 — 영역 채우기 (G)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M9.6 3.3 3.2 9.7a1.6 1.6 0 0 0 0 2.3l4.2 4.2a1.6 1.6 0 0 0 2.3 0l6.4-6.4-6.5-6.5Z"/>
+            <path d="m6.7 6.2 6.5 6.5"/>
+            <path d="M17.2 13.4s-1.5 2-1.5 3.1a1.5 1.5 0 0 0 3 0c0-1.1-1.5-3.1-1.5-3.1Z"/>
+          </svg>
+        </button>
+        <button class="tool is-active" data-tool="pen" type="button" aria-label="펜" aria-pressed="true" title="펜 — 자유 곡선 (P)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="m4 16 1.1-4.1L14.1 3a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L8 15l-4 1Z"/>
+            <path d="m12.9 4.2 3 3"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="eraser" type="button" aria-label="지우개" aria-pressed="false" title="지우개 (E) · 크기/무한 지우개">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="m5.3 14.6 8.6-8.6a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5l-6.8 6.8H7L5.3 14.6Z"/>
+            <path d="m10.8 9.1 4.9 4.9"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="text" type="button" aria-label="텍스트" aria-pressed="false" title="텍스트 (T)">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 4.5h12"/>
+            <path d="M10 4.5V16"/>
+            <path d="M7.2 16h5.6"/>
+          </svg>
+        </button>
+
+        <div class="tool-sep" role="separator"></div>
+
+        <button class="tool" data-tool="ellipse" type="button" aria-label="원" aria-pressed="false" title="원 (O) · Shift 정원">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10" cy="10" r="6.5"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="rect" type="button" aria-label="네모" aria-pressed="false" title="네모 (R) · Shift 정사각형">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3.5" y="4.5" width="13" height="11"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="triangle" type="button" aria-label="삼각형" aria-pressed="false" title="삼각형 (Y) · Shift 정비율">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="m10 3.5 7 12.5H3L10 3.5Z"/>
+          </svg>
+        </button>
+        <button class="tool" data-tool="star" type="button" aria-label="별" aria-pressed="false" title="별 (S) · Shift 정비율">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+            <path d="m10 2.9 2 4.6 5 .5-3.8 3.3 1.1 4.9L10 13.6l-4.3 2.6 1.1-4.9L3 8l5-.5 2-4.6Z"/>
+          </svg>
+        </button>
+      </aside>
+
+      <section class="canvas-area" id="canvas-area" aria-label="그림 영역">
+        <div class="canvas-stack" id="canvas-stack" data-tool="pen">
+          <canvas id="paint-canvas" width="640" height="480" aria-label="그림 캔버스"></canvas>
+          <div class="glass-sheen" aria-hidden="true"></div>
+          <canvas id="preview-canvas" width="640" height="480" aria-hidden="true"></canvas>
+
+          <div class="text-editor" id="text-editor" hidden>
+            <input id="text-input" class="text-input" type="text" maxlength="120" placeholder="텍스트 입력..." autocomplete="off" spellcheck="false" aria-label="캔버스에 쓸 텍스트">
+            <div class="text-editor-actions">
+              <span class="text-hint">Enter 적용 · Esc 취소</span>
+              <button id="text-cancel" class="text-btn" type="button">취소</button>
+              <button id="text-apply" class="text-btn is-primary" type="button">적용</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="palette">
+      <div class="group">
+        <span class="group-label">COLOR</span>
+        <div class="colors" id="colors" role="group" aria-label="색상"></div>
+      </div>
+      <button id="rainbow-toggle" class="rainbow-toggle" type="button" aria-pressed="true" title="무지개 펜 — 선이 실시간으로 랜덤한 색으로 변합니다">
+        <span class="rainbow-dot" aria-hidden="true"></span>
+        <span>무지개 펜</span>
+      </button>
+      <div class="group">
+        <span class="group-label">PATTERN</span>
+        <div class="patterns" id="patterns" role="group" aria-label="패턴"></div>
+      </div>
+      <div class="group">
+        <span class="group-label" id="size-label">SIZE</span>
+        <div class="sizes" id="sizes" role="group" aria-label="펜 굵기"></div>
+      </div>
+      <button id="fill-toggle" class="fill-toggle" type="button" aria-pressed="false" title="도형 내부를 현재 패턴으로 채우기">
+        <span class="fill-box" aria-hidden="true"></span>
+        <span>도형 채우기</span>
+      </button>
+    </footer>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+/* PicoPaint — 1비트 UI. 둥근 모서리·그림자·그라데이션 없음. */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --desk: #d6d6d6;
+  --disabled: #9a9a9a;
+  --ui-font: "Chicago", "Geneva", "Monaco", "Apple SD Gothic Neo", "Malgun Gothic", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 12px/1.4 var(--ui-font);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--paper);
+}
+
+/* ---------- 메뉴 바 ---------- */
+.menubar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+
+.brand {
+  margin-right: 10px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-button {
+  padding: 3px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.menu-button:hover,
+.menu.open .menu-button,
+.menu-button:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 20;
+  min-width: 190px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.dropdown[hidden] {
+  display: none;
+}
+
+.dropdown button {
+  display: block;
+  width: 100%;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.dropdown button:hover:not(:disabled),
+.dropdown button:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+.dropdown button:disabled {
+  color: var(--disabled);
+}
+
+/* ---------- 작업 영역 ---------- */
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.toolbar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 48px;
+  padding: 6px 0;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--ink);
+}
+
+.tool {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: default;
+}
+
+.tool svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tool:hover {
+  background: #e6e6e6;
+}
+
+.tool[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tool:focus-visible {
+  outline: 2px dotted var(--ink);
+  outline-offset: 1px;
+}
+
+.tool[aria-pressed="true"]:focus-visible {
+  outline-color: var(--ink);
+}
+
+.toolbar-sep {
+  flex: none;
+  width: 20px;
+  height: 1px;
+  margin: 2px 0;
+  background: var(--ink);
+}
+
+/* ---------- 캔버스 ---------- */
+.canvas-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--desk);
+}
+
+.canvas-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 16px;
+}
+
+#canvas {
+  display: block;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ink);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+}
+
+.canvas-viewport::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.canvas-viewport::-webkit-scrollbar-track {
+  background: var(--desk);
+}
+
+.canvas-viewport::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 3px solid var(--desk);
+}
+
+/* ---------- 색 / 패턴 팔레트 ---------- */
+.palettebar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 8px;
+  overflow: hidden;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+}
+
+.colorpalette {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.color-swatch {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--chip, #000);
+  cursor: default;
+}
+
+.color-swatch:hover {
+  outline: 1px dotted var(--ink);
+  outline-offset: 1px;
+}
+
+.color-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.palette-sep {
+  flex: none;
+  width: 1px;
+  height: 28px;
+  background: var(--ink);
+}
+
+.patternpalette {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+}
+
+.pattern-swatch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 1px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: default;
+}
+
+.pattern-swatch:hover {
+  outline: 1px dotted var(--ink);
+  outline-offset: 1px;
+}
+
+.pattern-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.pattern-canvas {
+  display: block;
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* ---------- 상태 바 ---------- */
+.statusbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 24px;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 11px;
+  white-space: nowrap;
+  border-top: 1px solid var(--ink);
+}
+
+.statusbar b {
+  font-weight: 400;
+}
+
+.statusbar .coords {
+  margin-left: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

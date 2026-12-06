@@ -1,0 +1,368 @@
+/* picopaint — MacPaint 오마주 스타일 */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --chrome: #c9c9c9;
+  --chrome-dark: #b3b3b3;
+  --font: "Chicago", "Geneva", "Verdana", "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 26px 16px 60px;
+  background-color: #ececec;
+  background-image: repeating-conic-gradient(#ececec 0% 25%, #e2e2e2 0% 50%);
+  background-size: 4px 4px;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 12px;
+  -webkit-font-smoothing: none;
+  overflow-x: auto;
+}
+
+button { font-family: inherit; color: inherit; }
+
+.stage { width: 770px; margin: 0 auto; }
+
+.window {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------------- 메뉴바 ---------------- */
+
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 30px;
+  padding: 0 5px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+  position: relative;
+  z-index: 40;
+}
+
+.apple {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 2px;
+}
+
+.menu-wrap { position: relative; }
+
+.menu-btn {
+  border: 0;
+  background: none;
+  padding: 3px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+}
+
+.menu-btn:hover,
+.menu-wrap.open .menu-btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 168px;
+  padding: 2px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  z-index: 60;
+}
+
+.menu-wrap.open .dropdown { display: block; }
+
+.dropdown button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 4px 10px;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dropdown button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dropdown button:disabled {
+  color: #9a9a9a;
+  cursor: default;
+}
+
+/* ---------------- 작업 영역 ---------------- */
+
+.workspace {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  align-items: flex-start;
+}
+
+/* ---------------- 툴 팔레트 ---------------- */
+
+.palette {
+  flex: 0 0 auto;
+  width: 96px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background-color: var(--chrome);
+  background-image: repeating-conic-gradient(var(--chrome) 0% 25%, var(--chrome-dark) 0% 50%);
+  background-size: 2px 2px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 39px);
+  gap: 3px;
+  justify-content: center;
+}
+
+.tool {
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.tool.wide {
+  grid-column: 1 / -1;
+  width: auto;
+  height: 30px;
+}
+
+.tool:hover:not(.active) { background: #e9e9e9; }
+
+.tool.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tool svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 선 굵기 */
+
+.widths {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.width-btn {
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.width-btn .bar {
+  display: block;
+  width: 58px;
+  background: var(--ink);
+}
+
+.width-btn.active { background: var(--ink); }
+.width-btn.active .bar { background: var(--paper); }
+
+/* 색상 */
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(4, 18px);
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  justify-content: center;
+}
+
+.color-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.color-btn.active {
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink);
+}
+
+/* ---------------- 문서 창 ---------------- */
+
+.document {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  background: var(--paper);
+}
+
+.close-box {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.close-box:hover { background: var(--ink); }
+
+.stripes {
+  flex: 1 1 auto;
+  height: 12px;
+  background: repeating-linear-gradient(180deg, var(--ink) 0 1px, var(--paper) 1px 3px);
+}
+
+.title-label {
+  flex: 0 0 auto;
+  padding: 0 12px;
+  line-height: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  background-color: #bdbdbd;
+  background-image: repeating-conic-gradient(#bdbdbd 0% 25%, #adadad 0% 50%);
+  background-size: 2px 2px;
+}
+
+.canvas-stack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 480px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.canvas-stack canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 720px;
+  height: 480px;
+}
+
+#base {
+  background: var(--paper);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#overlay,
+#ui { pointer-events: none; }
+
+/* ---------------- 패턴 팔레트 ---------------- */
+
+.patterns {
+  margin-top: 6px;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(9, 44px);
+  gap: 3px;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  background-color: var(--chrome);
+  background-image: repeating-conic-gradient(var(--chrome) 0% 25%, var(--chrome-dark) 0% 50%);
+  background-size: 2px 2px;
+}
+
+.pattern-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.pattern-btn canvas {
+  display: block;
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+
+.pattern-btn:hover:not(.active) { outline: 2px solid #777; outline-offset: -2px; }
+
+.pattern-btn.active {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+
+/* ---------------- 접근성 ---------------- */
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media (max-width: 800px) {
+  body { padding: 12px 8px 40px; }
+}

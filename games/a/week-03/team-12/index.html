@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacPaint Homage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="title">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MacPaint Homage</span>
+      </div>
+      <div class="actions">
+        <button class="btn icon-btn" id="undoBtn" title="실행 취소 (Ctrl/Cmd+Z)" aria-label="실행 취소">&#8630;</button>
+        <button class="btn icon-btn" id="redoBtn" title="다시 실행 (Shift+Ctrl/Cmd+Z)" aria-label="다시 실행">&#8631;</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="btn" id="newBtn" title="새 도화지 (배경 랜덤)">새로 만들기</button>
+        <button class="btn" id="openBtn" title="이미지 불러오기">열기</button>
+        <button class="btn" id="saveBtn" title="PNG로 저장">저장</button>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="tools" id="toolPalette" aria-label="도구"></aside>
+      <main class="stage" id="stage">
+        <div class="stage-inner">
+          <canvas id="view" width="576" height="720" aria-label="그림 캔버스"></canvas>
+        </div>
+      </main>
+    </div>
+
+    <footer class="patterns" id="patternPalette" aria-label="패턴 팔레트"></footer>
+
+    <div class="statusbar">
+      <span class="stat" id="statPos">x: ---&nbsp; y: ---</span>
+      <span class="stat" id="statSel"></span>
+      <span class="stat" id="statTheme"></span>
+      <span class="spacer"></span>
+      <button class="zbtn opt" id="optBtn" hidden></button>
+      <span class="zoomgrp">
+        <button class="zbtn" id="zoomOut" aria-label="축소" title="축소"> &minus; </button>
+        <span class="stat" id="statZoom">100%</span>
+        <button class="zbtn" id="zoomIn" aria-label="확대" title="확대"> + </button>
+      </span>
+      <span class="stat" id="statTool">도구: 펜</span>
+    </div>
+  </div>
+
+  <script src="patterns.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

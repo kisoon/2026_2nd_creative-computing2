@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impasto — Oil Painting Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="studio">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <h1>Impasto</h1>
+          <p>oil painting studio</p>
+        </div>
+      </div>
+
+      <nav class="toolset" id="toolset" aria-label="브러시 도구"></nav>
+
+      <div class="actions">
+        <button id="undoBtn" class="icon-btn" title="실행 취소 (⌘Z)" aria-label="실행 취소" disabled>↶</button>
+        <button id="redoBtn" class="icon-btn" title="다시 실행 (⇧⌘Z)" aria-label="다시 실행" disabled>↷</button>
+        <button id="saveBtn" class="btn">저장</button>
+        <button id="handBtn" class="btn hand-btn" aria-pressed="false">
+          <span class="hand-dot" aria-hidden="true"></span>
+          손으로 그리기
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <figure class="canvas-area">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="texture" aria-hidden="true"></canvas>
+          <canvas id="paint" role="img"
+                  aria-label="유화 캔버스. 붓으로 그림을 그리는 영역입니다."></canvas>
+          <div class="canvas-sheen" aria-hidden="true"></div>
+        </div>
+        <figcaption class="canvas-caption">
+          <span class="caption-dot" id="captionDot" aria-hidden="true"></span>
+          <span id="captionPigment">카드뮴 레드</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="captionTool">필버트 브러시</span>
+          <span class="caption-hint">팔레트에서 색을 고르면 붓을 기름에 씻습니다</span>
+        </figcaption>
+      </figure>
+    </main>
+
+    <section class="workbench">
+      <div class="controls">
+        <div class="active-paint">
+          <span class="active-chip" id="activeChip" aria-hidden="true"></span>
+          <span id="activeName">카드뮴 레드</span>
+        </div>
+
+        <label class="slider">
+          <span class="slider-label">붓 크기</span>
+          <input type="range" id="sizeRange" min="6" max="180" step="1" value="46">
+          <output id="sizeOut" for="sizeRange">46</output>
+        </label>
+
+        <label class="slider">
+          <span class="slider-label">물감 양</span>
+          <input type="range" id="loadRange" min="20" max="100" step="1" value="82">
+          <output id="loadOut" for="loadRange">82</output>
+        </label>
+
+        <button id="clearBtn" class="btn ghost">새 캔버스</button>
+      </div>
+
+      <div class="palette" id="palette" aria-label="유화 팔레트">
+        <div class="palette-board" aria-hidden="true"></div>
+        <div class="pigments" id="pigments"></div>
+        <div class="palette-plaque" aria-hidden="true">IMPASTO · OIL COLORS</div>
+
+        <div class="mix" id="mix" role="button" tabindex="0"
+             title="물감을 끌어다 놓거나 Shift+클릭으로 담으세요. 클릭하면 혼합색을 붓에 묻힙니다."
+             aria-label="믹싱 웰. 팔레트의 물감을 끌어다 놓으세요."
+             aria-disabled="true">
+          <span class="mix-label" aria-hidden="true">MIX</span>
+          <span class="mix-paint" id="mixPaint" aria-hidden="true"></span>
+          <span class="mix-dots" id="mixDots" aria-hidden="true"></span>
+          <span class="mix-hint mix-hint-empty" aria-hidden="true">물감을<br>끌어다 섞기</span>
+          <span class="mix-hint mix-hint-pick" aria-hidden="true">클릭해<br>붓에 묻기</span>
+          <button class="mix-clear" id="mixClear" type="button"
+                  aria-label="믹싱 웰 비우기" hidden>×</button>
+        </div>
+
+        <div class="jar" id="jar" aria-hidden="true">
+          <div class="jar-lid"></div>
+          <div class="jar-glass">
+            <div class="jar-liquid"></div>
+            <div class="jar-shine"></div>
+            <div class="bubbles">
+              <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
+              <i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i>
+            </div>
+          </div>
+          <span class="jar-label">기름</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>
+        <kbd>1</kbd>–<kbd>5</kbd> 도구 · <kbd>[</kbd><kbd>]</kbd> 붓 크기 ·
+        <kbd>⌘Z</kbd> 실행 취소 · <kbd>H</kbd> 손 인식
+      </span>
+      <span class="privacy">손 인식은 브라우저 안에서만 실행됩니다</span>
+    </footer>
+  </div>
+
+  <!-- ── 손 인식 패널 ── -->
+  <aside class="hand-panel" id="handPanel" hidden aria-live="polite">
+    <div class="hand-preview">
+      <canvas id="handCanvas" width="240" height="180"></canvas>
+      <video id="handVideo" class="hand-video" playsinline muted></video>
+      <span class="hand-badge" id="handBadge">대기</span>
+    </div>
+    <div class="hand-copy">
+      <strong>손끝으로 그리기</strong>
+      <p id="handStatus">카메라를 준비하는 중…</p>
+      <p class="hand-hint">엄지와 검지 끝을 맞대면(Pinch) 브러시가 캔버스에 닿습니다.</p>
+      <label class="mirror-check">
+        <input type="checkbox" id="mirrorCheck"> 좌우 반전
+      </label>
+      <button id="handStop" class="btn ghost small">그만두기</button>
+    </div>
+  </aside>
+
+  <div class="wash-note" id="washNote" aria-live="polite">
+    <strong>기름으로 씻는 중</strong>
+    <span>you don't wash them with water, but with oil</span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ── 붓 커서 ── -->
+  <div class="brush-cursor" id="brushCursor" data-tool="filbert" aria-hidden="true">
+    <svg viewBox="0 0 150 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4a2d18"/>
+          <stop offset=".22" stop-color="#8a5a31"/>
+          <stop offset=".45" stop-color="#c08a55"/>
+          <stop offset=".62" stop-color="#a06d3f"/>
+          <stop offset="1" stop-color="#422813"/>
+        </linearGradient>
+        <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6f6a5e"/>
+          <stop offset=".18" stop-color="#ded8c8"/>
+          <stop offset=".4" stop-color="#efe9d9"/>
+          <stop offset=".62" stop-color="#9d9686"/>
+          <stop offset=".84" stop-color="#d8d2c2"/>
+          <stop offset="1" stop-color="#5d594f"/>
+        </linearGradient>
+        <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6d726f"/>
+          <stop offset=".25" stop-color="#e6e8e2"/>
+          <stop offset=".5" stop-color="#a9afaa"/>
+          <stop offset=".75" stop-color="#f4f5ef"/>
+          <stop offset="1" stop-color="#5c625f"/>
+        </linearGradient>
+        <radialGradient id="ragGrad" cx="38%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#f2ead8"/>
+          <stop offset=".55" stop-color="#cfc2a8"/>
+          <stop offset="1" stop-color="#8e8069"/>
+        </radialGradient>
+        <clipPath id="headClip">
+          <use href="#bristleHead"/>
+        </clipPath>
+      </defs>
+
+      <!-- 세 가지 붓 머리 -->
+      <g id="brushGroup">
+        <path d="M64 36 Q75 18 86 36 L83 254 L67 254 Z" fill="url(#woodGrad)"/>
+        <path d="M70 38 L74 248" stroke="rgba(255,232,196,.32)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M80 42 L82 240" stroke="rgba(45,24,10,.22)" stroke-width="2" fill="none"/>
+        <rect x="63" y="252" width="24" height="38" rx="4" fill="url(#metalGrad)"/>
+        <path d="M63 259h24M63 270h24M63 280h24" stroke="rgba(55,50,42,.45)" stroke-width="1.2"/>
+        <path d="M64 252h22" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+
+        <path id="bristleHead"
+              d="M61 289 C57 330 62 368 75 390 C88 368 93 330 89 289 Z"
+              fill="#c62f3c"/>
+        <g clip-path="url(#headClip)">
+          <g id="bristleTexture" stroke-linecap="round" fill="none">
+            <path d="M63 296C62 330 66 362 75 384" stroke="rgba(0,0,0,.20)" stroke-width="1.6"/>
+            <path d="M67 293C66 330 69 364 75 388" stroke="rgba(255,255,255,.22)" stroke-width="1.1"/>
+            <path d="M71 292C70 330 72 364 75 389" stroke="rgba(0,0,0,.16)" stroke-width="1.4"/>
+            <path d="M75 292C75 330 75 364 75 390" stroke="rgba(255,255,255,.20)" stroke-width="1.2"/>
+            <path d="M79 292C80 330 78 364 75 389" stroke="rgba(0,0,0,.15)" stroke-width="1.4"/>
+            <path d="M83 293C84 330 81 364 75 388" stroke="rgba(255,255,255,.18)" stroke-width="1.1"/>
+            <path d="M87 296C88 330 84 362 75 384" stroke="rgba(0,0,0,.19)" stroke-width="1.6"/>
+            <path d="M64 320q11 3 22 0M63 338q12 3 24 0M65 356q10 2 20 0"
+                  stroke="rgba(0,0,0,.10)" stroke-width="2"/>
+          </g>
+          <path d="M61 289C57 330 62 368 75 390L75 289Z" fill="rgba(255,255,255,.10)"/>
+          <path d="M61 289h28v8H61z" fill="rgba(0,0,0,.18)"/>
+        </g>
+        <path d="M61 289 C57 330 62 368 75 390 C88 368 93 330 89 289 Z"
+              fill="none" stroke="rgba(30,15,10,.35)" stroke-width="1"/>
+      </g>
+
+      <!-- 팔레트 나이프 -->
+      <g id="knifeGroup">
+        <path d="M66 46 Q75 34 84 46 L84 244 L66 244 Z" fill="url(#woodGrad)"/>
+        <path d="M71 48 L73 240" stroke="rgba(255,232,196,.30)" stroke-width="3" fill="none"/>
+        <rect x="64" y="238" width="22" height="26" rx="3" fill="url(#metalGrad)"/>
+        <path d="M66 264 L84 264 L88 320 L75 392 L62 320 Z" fill="url(#bladeGrad)"
+              stroke="rgba(40,45,42,.5)" stroke-width="1"/>
+        <path d="M68 268 L70 330 L75 382" stroke="rgba(255,255,255,.55)" stroke-width="1.3"/>
+        <path d="M62 320 L75 392" stroke="rgba(35,40,38,.35)" stroke-width="1"/>
+      </g>
+
+      <!-- 헝겊 -->
+      <g id="ragGroup">
+        <path d="M46 318 Q60 300 78 306 Q98 298 108 318 L114 352 Q104 382 76 386 Q50 380 38 352 Z"
+              fill="url(#ragGrad)" stroke="rgba(80,65,45,.35)" stroke-width="1.2"/>
+        <path d="M52 326 Q66 318 76 324 Q92 314 102 328" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none"/>
+        <path d="M44 348 Q60 340 74 348 Q92 336 108 348" stroke="rgba(120,100,70,.35)" stroke-width="2" fill="none"/>
+        <path d="M50 364 Q64 356 76 364 Q92 354 104 366" stroke="rgba(255,255,255,.28)" stroke-width="2" fill="none"/>
+        <path d="M76 306 L70 260 L82 260 L82 310" fill="#8b6a43" stroke="rgba(50,35,20,.4)" stroke-width="1"/>
+        <rect x="66" y="252" width="20" height="12" rx="3" fill="url(#metalGrad)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="size-ring" id="sizeRing" aria-hidden="true"></div>
+  <div class="tip-dot" id="tipDot" aria-hidden="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

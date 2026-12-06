@@ -18,6 +18,11 @@ window.ARCHIVE = {
       "id": 3,
       "label": "세 번째 바이브 코딩",
       "note": "기존 2주차 · 11회차"
+    },
+    {
+      "id": 4,
+      "label": "네 번째 바이브 코딩",
+      "note": "13회차 · GUI 드로잉 도구"
     }
   ]
 };
@@ -1305,6 +1310,399 @@ window.GAMES = [
         "label": "대표 버전",
         "path": "games/b/week-02/weed-battle/index.html",
         "preview": "assets/previews/b-vibe-03-weed-battle.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-01",
+    "classroom": "A",
+    "round": 4,
+    "title": "Picopaint ♡",
+    "by": "작품 01",
+    "category": "꾸미기",
+    "description": "하트 장식과 스탬프, 패턴을 곁들인 픽셀 그림판.",
+    "controls": "펜이나 스탬프를 선택하고 캔버스를 눌러 그려요.",
+    "path": "games/a/week-03/team-01/index.html",
+    "art": "assets/previews/a-week-03-team-01.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-01/index.html",
+        "preview": "assets/previews/a-week-03-team-01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-02",
+    "classroom": "A",
+    "round": 4,
+    "title": "PicoPaint / Impasto",
+    "by": "작품 02",
+    "category": "꾸미기",
+    "description": "컬러 픽셀 그림판과 붓 질감을 살린 유화 작업실.",
+    "controls": "도구와 색을 고른 뒤 캔버스에서 드래그해요.",
+    "path": "games/a/week-03/team-02/index.html",
+    "art": "assets/previews/a-week-03-team-02.jpg",
+    "versions": [
+      {
+        "label": "PicoPaint",
+        "path": "games/a/week-03/team-02/index.html",
+        "preview": "assets/previews/a-week-03-team-02.jpg"
+      },
+      {
+        "label": "Impasto",
+        "path": "games/a/week-03/team-02/impasto/index.html",
+        "preview": "assets/previews/a-week-03-team-02-v2.jpg",
+        "controls": "마우스로 붓을 움직여요. 손 인식 모드에는 카메라 권한이 필요해요."
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-03",
+    "classroom": "A",
+    "round": 4,
+    "title": "PicoPaint — Snowy Forest",
+    "by": "작품 03",
+    "category": "꾸미기",
+    "description": "눈 덮인 숲을 테마로 한 패턴 드로잉 도구.",
+    "controls": "도구와 패턴을 선택해 캔버스에 그려요.",
+    "path": "games/a/week-03/team-03/index.html",
+    "art": "assets/previews/a-week-03-team-03.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-03/index.html",
+        "preview": "assets/previews/a-week-03-team-03.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-04",
+    "classroom": "A",
+    "round": 4,
+    "title": "picopaint — 컬러 드로잉",
+    "by": "작품 04",
+    "category": "꾸미기",
+    "description": "컬러 그림판에 카메라와 소리 입력 실험을 더한 작품.",
+    "controls": "도구를 골라 그려요. 카메라와 소리 기능에는 기기 권한이 필요해요.",
+    "path": "games/a/week-03/team-04/index.html",
+    "art": "assets/previews/a-week-03-team-04.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-04/index.html",
+        "preview": "assets/previews/a-week-03-team-04.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-05",
+    "classroom": "A",
+    "round": 4,
+    "title": "picopaint — 음성 실험",
+    "by": "작품 05",
+    "category": "꾸미기",
+    "description": "펜과 도형으로 그리면서 음성 입력도 실험할 수 있는 그림판.",
+    "controls": "포인터로 그려요. 음성 실험을 켜려면 마이크 권한을 허용해요.",
+    "path": "games/a/week-03/team-05/index.html",
+    "art": "assets/previews/a-week-03-team-05.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-05/index.html",
+        "preview": "assets/previews/a-week-03-team-05.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-06",
+    "classroom": "A",
+    "round": 4,
+    "title": "picopaint — 색칠공부",
+    "by": "작품 06",
+    "category": "꾸미기",
+    "description": "준비된 그림을 색칠하거나 자유 그리기 버전으로 그림을 만드는 도구.",
+    "controls": "색이나 패턴을 선택하고 원하는 영역을 눌러 채워요.",
+    "path": "games/a/week-03/team-06/index.html",
+    "art": "assets/previews/a-week-03-team-06.jpg",
+    "versions": [
+      {
+        "label": "색칠공부",
+        "path": "games/a/week-03/team-06/index.html",
+        "preview": "assets/previews/a-week-03-team-06.jpg"
+      },
+      {
+        "label": "자유 그리기",
+        "path": "games/a/week-03/team-06/paint/index.html",
+        "preview": "assets/previews/a-week-03-team-06-v2.jpg",
+        "controls": "도구와 패턴을 선택하고 캔버스에서 자유롭게 그려요."
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-07",
+    "classroom": "A",
+    "round": 4,
+    "title": "PicoPaint — Vivid",
+    "by": "작품 07",
+    "category": "꾸미기",
+    "description": "선명한 색과 패턴을 쓰는 픽셀 그림판. 두 손을 사용하는 카메라 모드가 있어요.",
+    "controls": "마우스로 그리거나 손 모드를 켜고 카메라 권한을 허용해요.",
+    "path": "games/a/week-03/team-07/index.html",
+    "art": "assets/previews/a-week-03-team-07.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-07/index.html",
+        "preview": "assets/previews/a-week-03-team-07.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-08",
+    "classroom": "A",
+    "round": 4,
+    "title": "PicoPaint — 웹캠 브러시",
+    "by": "작품 08",
+    "category": "꾸미기",
+    "description": "도형과 필터가 있는 그림판에 손 추적 브러시를 더한 작품.",
+    "controls": "포인터로 그려요. 웹캠 브러시에는 카메라 권한이 필요해요.",
+    "path": "games/a/week-03/team-08/index.html",
+    "art": "assets/previews/a-week-03-team-08.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-08/index.html",
+        "preview": "assets/previews/a-week-03-team-08.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-09",
+    "classroom": "A",
+    "round": 4,
+    "title": "MonoPaint",
+    "by": "작품 09",
+    "category": "꾸미기",
+    "description": "흑백 디더링으로 그린 화면을 컬러 뷰어와 비교하는 그림판.",
+    "controls": "색을 골라 그린 뒤 COLOR VIEWER로 전환해요.",
+    "path": "games/a/week-03/team-09/index.html",
+    "art": "assets/previews/a-week-03-team-09.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-09/index.html",
+        "preview": "assets/previews/a-week-03-team-09.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-10",
+    "classroom": "A",
+    "round": 4,
+    "title": "squirrel — 픽셀 드로잉",
+    "by": "작품 10",
+    "category": "꾸미기",
+    "description": "확대경과 도구 팔레트가 있는 픽셀 그림판.",
+    "controls": "도구를 선택한 뒤 캔버스에서 드래그해요.",
+    "path": "games/a/week-03/team-10/index.html",
+    "art": "assets/previews/a-week-03-team-10.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-10/index.html",
+        "preview": "assets/previews/a-week-03-team-10.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-11",
+    "classroom": "A",
+    "round": 4,
+    "title": "그림판때기",
+    "by": "작품 11",
+    "category": "꾸미기",
+    "description": "다양한 도형과 패턴을 제공하는 그림판.",
+    "controls": "도구와 색을 선택한 뒤 캔버스에서 드래그해요.",
+    "path": "games/a/week-03/team-11/index.html",
+    "art": "assets/previews/a-week-03-team-11.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-11/index.html",
+        "preview": "assets/previews/a-week-03-team-11.jpg"
+      },
+      {
+        "label": "기본 단일 파일",
+        "path": "games/a/week-03/team-11/basic.html",
+        "preview": "assets/previews/a-week-03-team-11-v2.jpg"
+      },
+      {
+        "label": "랜덤 단일 파일",
+        "path": "games/a/week-03/team-11/random.html",
+        "preview": "assets/previews/a-week-03-team-11-v3.jpg"
+      },
+      {
+        "label": "무지개·대칭 기본",
+        "path": "games/a/week-03/team-11/rainbow-basic.html",
+        "preview": "assets/previews/a-week-03-team-11-v4.jpg"
+      },
+      {
+        "label": "무지개·대칭 랜덤",
+        "path": "games/a/week-03/team-11/rainbow-random.html",
+        "preview": "assets/previews/a-week-03-team-11-v5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-week-03-team-12",
+    "classroom": "A",
+    "round": 4,
+    "title": "MacPaint Homage — 명화 패턴",
+    "by": "작품 12",
+    "category": "꾸미기",
+    "description": "명화에서 추출한 도트 패턴과 도화지 테마로 꾸미는 그림판.",
+    "controls": "팔레트에서 패턴을 고르고 캔버스에 적용해요.",
+    "path": "games/a/week-03/team-12/index.html",
+    "art": "assets/previews/a-week-03-team-12.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/a/week-03/team-12/index.html",
+        "preview": "assets/previews/a-week-03-team-12.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-01",
+    "classroom": "B",
+    "round": 4,
+    "title": "PicoPaint — 펜과 타자",
+    "by": "작품 01",
+    "category": "꾸미기",
+    "description": "패턴이 있는 그림판에서 글씨와 그림을 함께 편집하는 작품.",
+    "controls": "도구와 패턴을 고르세요. 타자 도구로 글자를 입력할 수 있어요.",
+    "path": "games/b/week-03/team-01/index.html",
+    "art": "assets/previews/b-week-03-team-01.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-01/index.html",
+        "preview": "assets/previews/b-week-03-team-01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-02",
+    "classroom": "B",
+    "round": 4,
+    "title": "PicoPaint — 픽셀 드로잉",
+    "by": "작품 02",
+    "category": "꾸미기",
+    "description": "픽셀 캔버스에 다양한 도구와 패턴을 적용하는 그림판.",
+    "controls": "도구를 고르고 캔버스를 눌러 그려요.",
+    "path": "games/b/week-03/team-02/index.html",
+    "art": "assets/previews/b-week-03-team-02.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-02/index.html",
+        "preview": "assets/previews/b-week-03-team-02.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-03",
+    "classroom": "B",
+    "round": 4,
+    "title": "MacPaint Jr.",
+    "by": "작품 03",
+    "category": "꾸미기",
+    "description": "펜, 도형, 선택 도구와 카메라 입력이 있는 드로잉 작업실.",
+    "controls": "마우스로 그리고, 카메라 기능을 쓸 때 권한을 허용해요.",
+    "path": "games/b/week-03/team-03/index.html",
+    "art": "assets/previews/b-week-03-team-03.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-03/index.html",
+        "preview": "assets/previews/b-week-03-team-03.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-04",
+    "classroom": "B",
+    "round": 4,
+    "title": "PicoPaint — 선택과 패턴",
+    "by": "작품 04",
+    "category": "꾸미기",
+    "description": "패턴으로 영역을 채우고 선택 도구로 그림 일부를 편집하는 그림판.",
+    "controls": "도구를 고르고 캔버스에서 드래그해요.",
+    "path": "games/b/week-03/team-04/index.html",
+    "art": "assets/previews/b-week-03-team-04.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-04/index.html",
+        "preview": "assets/previews/b-week-03-team-04.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-05",
+    "classroom": "B",
+    "round": 4,
+    "title": "PicoPaint — 패턴 팔레트",
+    "by": "작품 05",
+    "category": "꾸미기",
+    "description": "도구와 패턴 팔레트를 사용해 픽셀 그림을 그리는 작품.",
+    "controls": "팔레트에서 도구와 패턴을 선택하고 그려요.",
+    "path": "games/b/week-03/team-05/index.html",
+    "art": "assets/previews/b-week-03-team-05.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-05/index.html",
+        "preview": "assets/previews/b-week-03-team-05.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-06",
+    "classroom": "B",
+    "round": 4,
+    "title": "PICO PAINT · Glass Deco",
+    "by": "작품 06",
+    "category": "꾸미기",
+    "description": "글라스 데코에서 영감을 받은 컬러 그림판.",
+    "controls": "펜과 채우기 도구로 윤곽과 색을 더해요.",
+    "path": "games/b/week-03/team-06/index.html",
+    "art": "assets/previews/b-week-03-team-06.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-06/index.html",
+        "preview": "assets/previews/b-week-03-team-06.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-week-03-team-07",
+    "classroom": "B",
+    "round": 4,
+    "title": "PicoPaint — 도형과 스탬프",
+    "by": "작품 07",
+    "category": "꾸미기",
+    "description": "도형과 스탬프를 조합해 그림을 만드는 작업실.",
+    "controls": "도형이나 스탬프를 선택하고 캔버스에 배치해요.",
+    "path": "games/b/week-03/team-07/index.html",
+    "art": "assets/previews/b-week-03-team-07.jpg",
+    "versions": [
+      {
+        "label": "대표 버전",
+        "path": "games/b/week-03/team-07/index.html",
+        "preview": "assets/previews/b-week-03-team-07.jpg"
       }
     ]
   }

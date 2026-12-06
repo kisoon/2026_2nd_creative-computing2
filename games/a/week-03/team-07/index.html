@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicoPaint — Vivid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="menubar">
+      <span class="brand">PicoPaint</span>
+      <nav class="menus" id="menus">
+        <div class="menu">
+          <button type="button" class="menu-btn">파일</button>
+          <div class="dropdown">
+            <button type="button" data-action="new">새로 만들기</button>
+            <button type="button" data-action="export">PNG로 내보내기<span class="kbd">Ctrl/Cmd+S</span></button>
+          </div>
+        </div>
+        <div class="menu">
+          <button type="button" class="menu-btn">편집</button>
+          <div class="dropdown">
+            <button type="button" data-action="undo">실행 취소<span class="kbd">Ctrl/Cmd+Z</span></button>
+            <button type="button" data-action="redo">다시 실행<span class="kbd">Shift+Ctrl/Cmd+Z</span></button>
+            <button type="button" data-action="delete">선택 영역 지우기<span class="kbd">Del</span></button>
+          </div>
+        </div>
+        <div class="menu">
+          <button type="button" class="menu-btn">보기</button>
+          <div class="dropdown">
+            <button type="button" data-action="zoom" data-zoom="1">100%</button>
+            <button type="button" data-action="zoom" data-zoom="2">200%</button>
+            <button type="button" data-action="zoom" data-zoom="4">400%</button>
+          </div>
+        </div>
+        <div class="menu">
+          <button type="button" class="menu-btn">도움말</button>
+          <div class="dropdown">
+            <button type="button" data-action="help">단축키<span class="kbd">?</span></button>
+          </div>
+        </div>
+      </nav>
+      <span class="menubar-spacer"></span>
+      <button type="button" id="hand-toggle" class="hand-toggle" aria-pressed="false">
+        <span class="led"></span><span class="hand-toggle-label">손 모드</span>
+      </button>
+      <span class="badge">20 PATTERNS · 512×384</span>
+    </header>
+
+    <div class="body">
+      <aside class="tools" aria-label="도구">
+        <button type="button" class="tool" data-tool="select" aria-pressed="false">
+          <span class="tool-name">선택</span><span class="tool-key">V</span>
+        </button>
+        <button type="button" class="tool" data-tool="hand" aria-pressed="false">
+          <span class="tool-name">손</span><span class="tool-key">H</span>
+        </button>
+        <button type="button" class="tool" data-tool="pencil" aria-pressed="false">
+          <span class="tool-name">펜</span><span class="tool-key">P</span>
+        </button>
+        <button type="button" class="tool" data-tool="spray" aria-pressed="false">
+          <span class="tool-name">스프레이</span><span class="tool-key">A</span>
+        </button>
+        <button type="button" class="tool" data-tool="eraser" aria-pressed="false">
+          <span class="tool-name">지우개</span><span class="tool-key">E</span>
+        </button>
+        <button type="button" class="tool" data-tool="brush" aria-pressed="false">
+          <span class="tool-name">페인트</span><span class="tool-key">B</span>
+        </button>
+        <button type="button" class="tool" data-tool="bucket" aria-pressed="false">
+          <span class="tool-name">채우기</span><span class="tool-key">G</span>
+        </button>
+        <button type="button" class="tool" data-tool="shape" aria-pressed="false">
+          <span class="tool-name">도형</span><span class="tool-key">S</span>
+        </button>
+
+        <div class="tool-options" id="size-options" hidden>
+          <div class="size-row">
+            <span id="size-label">펜 굵기</span>
+            <b id="size-value">1</b>
+          </div>
+          <input type="range" id="size-range" min="1" max="40" step="1" value="1" aria-label="도구 굵기">
+        </div>
+
+        <div class="tool-options" id="spray-options" hidden>
+          <label class="option-check">
+            <input type="checkbox" id="spray-pattern">
+            <span>패턴 스탬프</span>
+          </label>
+        </div>
+
+        <div class="shapes" id="shapes" hidden aria-label="도형 종류">
+          <button type="button" data-shape="line" aria-pressed="false">선</button>
+          <button type="button" data-shape="rect" aria-pressed="false">사각형</button>
+          <button type="button" data-shape="rectFill" aria-pressed="false">채운 사각형</button>
+          <button type="button" data-shape="ellipse" aria-pressed="false">타원</button>
+          <button type="button" data-shape="ellipseFill" aria-pressed="false">채운 타원</button>
+          <button type="button" data-shape="roundRect" aria-pressed="false">둥근 사각형</button>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="viewport" id="viewport">
+          <canvas id="view" width="512" height="384" aria-label="그림 캔버스"></canvas>
+        </div>
+
+        <div class="palette">
+          <div class="palette-row">
+            <span class="palette-label">색</span>
+            <div class="colors" id="colors" aria-label="색 팔레트"></div>
+            <label class="custom-color" title="직접 고르기">
+              <input type="color" id="color-input" value="#ff2d55" aria-label="직접 색 고르기">
+              <span>+</span>
+            </label>
+          </div>
+          <div class="palette-row">
+            <span class="palette-label">패턴</span>
+            <div class="patterns" id="patterns" aria-label="칠하기 패턴"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="statusbar">
+      <span>좌표 <b id="status-coords">–</b></span>
+      <span><b id="status-zoom">100%</b></span>
+      <span>도구 <b id="status-tool">펜</b></span>
+      <span class="statusbar-spacer"></span>
+      <span class="statusbar-color">
+        <i id="status-swatch"></i>
+        <b id="status-color">#FF2D55</b>
+      </span>
+      <span class="statusbar-note">패턴은 채우기 · 페인트 · 스프레이에 적용</span>
+    </footer>
+  </div>
+
+  <div class="hand-cam" id="hand-cam" hidden>
+    <video id="hand-video" autoplay playsinline muted></video>
+    <div class="hand-cam-label" id="hand-cam-label">맞대면 그리기 · 손바닥 지우개</div>
+  </div>
+  <div class="hand-cursor" id="hand-cursor" hidden><span></span></div>
+  <div class="hand-cursor" id="hand-cursor-2" hidden><span></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="help" class="help">
+    <h2>PicoPaint 단축키</h2>
+    <table>
+      <tbody>
+        <tr><td><kbd>V</kbd> <kbd>H</kbd> <kbd>P</kbd> <kbd>A</kbd> <kbd>E</kbd> <kbd>B</kbd> <kbd>G</kbd> <kbd>S</kbd></td><td>선택 · 손 · 펜 · 스프레이 · 지우개 · 페인트 · 채우기 · 도형</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>도형 종류 선택 (도형 도구일 때)</td></tr>
+        <tr><td>굵기 슬라이더</td><td>펜 · 지우개 · 페인트 붓의 굵기 (1–40px)</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>누르는 동안 손 도구</td></tr>
+        <tr><td><kbd>Shift</kbd> + 드래그</td><td>정사각형 · 정원 · 45° 제약</td></tr>
+        <tr><td><kbd>Del</kbd></td><td>선택 영역 지우기</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>선택 해제</td></tr>
+        <tr><td><kbd>Ctrl/Cmd</kbd>+<kbd>Z</kbd></td><td>실행 취소</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>Ctrl/Cmd</kbd>+<kbd>Z</kbd></td><td>다시 실행</td></tr>
+        <tr><td><kbd>Ctrl/Cmd</kbd>+<kbd>S</kbd></td><td>PNG로 내보내기</td></tr>
+        <tr><td>손 모드</td><td>카메라로 <b>두 손</b> 인식 · 엄지·검지 접촉 = 그리기, <b>손바닥 = 지우개</b></td></tr>
+      </tbody>
+    </table>
+    <p class="help-tip">
+      패턴은 <b>채운 도형</b>, <b>페인트 붓</b>, <b>채우기</b>, <b>패턴 스프레이</b>에 적용됩니다.<br>
+      선택 영역을 만든 뒤 패턴을 더블클릭하면 그 영역이 패턴으로 채워집니다.<br>
+      <b>손 모드</b>는 두 손을 인식하며, 엄지·검지가 맞닿으면 그리고 손바닥을 펴면 지웁니다.
+      카메라 권한과 인터넷(손 인식 모델 다운로드)이 필요합니다.
+      카메라가 막히면 <code>python3 -m http.server</code>로 실행한 뒤 <code>http://localhost:8000</code>을 여세요.
+    </p>
+    <form method="dialog">
+      <button type="submit" class="help-close">닫기</button>
+    </form>
+  </dialog>
+
+  <script src="js/patterns.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/canvas.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/hand.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

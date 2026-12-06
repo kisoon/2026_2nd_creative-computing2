@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>picopaint</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="desktop">
+    <div class="app-column">
+      <div class="menubar">
+        <div class="menus">
+          <div class="menu">
+            <button type="button">File</button>
+            <div class="dropdown">
+              <button type="button" data-action="new">New</button>
+              <div class="sep"></div>
+              <button type="button" data-action="save-png">Save as PNG…</button>
+              <button type="button" data-action="save-json">Save as JSON…</button>
+              <button type="button" data-action="open-json">Open JSON…</button>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button">Edit</button>
+            <div class="dropdown">
+              <button type="button" data-action="undo">Undo</button>
+              <button type="button" data-action="redo">Redo</button>
+              <div class="sep"></div>
+              <button type="button" data-action="copy">Copy</button>
+              <button type="button" data-action="paste">Paste</button>
+              <div class="sep"></div>
+              <button type="button" data-action="clear">Clear All</button>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button">Goodies</button>
+            <div class="dropdown">
+              <button type="button" disabled>Brighter / Darker</button>
+              <button type="button" disabled>Spray Can</button>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button">Font</button>
+            <div class="dropdown">
+              <button type="button" disabled>Chicago</button>
+              <button type="button" disabled>Geneva</button>
+            </div>
+          </div>
+          <div class="menu">
+            <button type="button">Style</button>
+            <div class="dropdown">
+              <button type="button" disabled>Plain</button>
+              <button type="button" disabled>Bold</button>
+            </div>
+          </div>
+        </div>
+        <div class="app-title">picopaint</div>
+      </div>
+
+      <div class="window">
+        <div class="titlebar"><span>Untitled</span></div>
+
+        <div class="workspace">
+          <div class="toolbar" id="toolbar" aria-label="Tools"></div>
+          <div class="canvas-viewport" id="viewport">
+            <div class="board" id="board">
+              <canvas id="main" width="576" height="720"></canvas>
+              <canvas id="overlay" width="576" height="720"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="statusbar">
+          <div class="group widths" id="lineWidths" aria-label="Line width"></div>
+          <div class="group colors" id="colors" aria-label="Colors"></div>
+          <div class="group patterns" id="patterns" aria-label="Patterns"></div>
+          <button type="button" class="toggle" id="fillToggle"
+                  title="Fill shapes with the current pattern">FILL</button>
+          <button type="button" class="toggle" id="clearBtn"
+                  title="Clear the whole canvas">CLEAR</button>
+          <div class="coords" id="coords">0, 0</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="window input-window">
+      <div class="titlebar"><span>Input</span></div>
+      <div class="input-body">
+        <div class="sensor-block">
+          <div class="sensor-head">
+            <button id="micToggle" class="sensor-btn" type="button">MIC OFF</button>
+            <span class="lamp" id="micLamp" title="Microphone live"></span>
+          </div>
+          <div class="meter"><div class="meter-fill" id="levelFill"></div></div>
+          <div class="voice-row">
+            <span class="sensor-label">VOICES</span>
+            <div class="voices" id="voiceSlots"></div>
+            <button id="voiceReset" class="mini-btn" type="button"
+                    title="Forget learned voices">RESET</button>
+          </div>
+          <div class="sensor-line">
+            <span class="sensor-label">BLOW</span>
+            <span class="lamp" id="blowLamp" title="Blow detected"></span>
+          </div>
+          <div class="sensor-info" id="audioInfo">microphone off</div>
+        </div>
+
+        <div class="sensor-block">
+          <div class="sensor-head">
+            <button id="camToggle" class="sensor-btn" type="button">CAMERA OFF</button>
+          </div>
+          <canvas id="camPreview" width="192" height="144"></canvas>
+          <div class="sensor-info" id="camStatus">camera off</div>
+        </div>
+
+        <div class="mapping">
+          <div>VOLUME → WIDTH</div>
+          <div>VOICE → COLOR</div>
+          <div>BLOW → SPRAY</div>
+          <div>HAND → WIPE</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <video id="camVideo" playsinline muted hidden></video>
+  <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

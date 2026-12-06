@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b7cfa"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="bristle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb14d"/>
+      <stop offset="1" stop-color="#ff5c5c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 (전체 채움, 런처/OS가 마스킹) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+
+  <!-- 팔레트 -->
+  <ellipse cx="218" cy="258" rx="150" ry="132" fill="#ffffff"/>
+  <ellipse cx="262" cy="312" rx="44" ry="40" fill="url(#bg)"/>
+  <circle cx="156" cy="228" r="23" fill="#ff5c5c"/>
+  <circle cx="212" cy="182" r="23" fill="#ffcf4d"/>
+  <circle cx="278" cy="202" r="23" fill="#3ddc97"/>
+  <circle cx="306" cy="272" r="23" fill="#4c6ef5"/>
+
+  <!-- 브러시 -->
+  <g transform="rotate(-38 336 236)">
+    <rect x="322" y="40" width="30" height="208" rx="15" fill="#eef1f7"/>
+    <rect x="322" y="244" width="30" height="46" fill="#b9c2d0"/>
+    <path d="M322 290 h30 l-5 66 q-10 16 -20 0 z" fill="url(#bristle)"/>
+  </g>
+</svg>

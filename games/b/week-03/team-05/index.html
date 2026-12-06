@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PicoPaint</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="menubar">
+    <span class="menu-item" data-menu="File">File</span>
+    <span class="menu-item" data-menu="Edit">Edit</span>
+    <span class="menu-item" data-menu="Goodies">Goodies</span>
+    <span class="menu-item" data-menu="Font">Font</span>
+    <span class="menu-item" data-menu="Style">Style</span>
+  </header>
+
+  <main id="workspace">
+    <aside id="toolbox">
+      <div class="section-label">TOOLS</div>
+      <div id="tools" class="tools"></div>
+
+      <div class="section-label">CANVAS</div>
+      <button id="clear-all" class="clear-all" type="button">화면 전체 지우기</button>
+
+      <div id="pen-options" class="pen-options" hidden>
+        <div class="section-label">PEN SIZE</div>
+        <div id="pen-buttons" class="pen-buttons"></div>
+      </div>
+
+      <div id="eraser-options" class="eraser-options" hidden>
+        <div class="section-label">ERASER SIZE</div>
+        <div id="eraser-buttons" class="eraser-buttons"></div>
+      </div>
+
+      <div id="shape-options" class="shape-options" hidden>
+        <div class="section-label">SHAPE</div>
+        <div id="shape-buttons" class="shape-buttons"></div>
+        <label class="fill-toggle">
+          <input type="checkbox" id="fill-toggle" />
+          <span>채우기 (Alt)</span>
+        </label>
+      </div>
+
+      <div class="section-label">PATTERNS</div>
+      <div id="patterns" class="patterns"></div>
+    </aside>
+
+    <div id="canvas-wrap">
+      <div id="stage">
+        <canvas id="board" width="576" height="720"></canvas>
+        <canvas id="overlay" width="576" height="720"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <footer id="statusbar">
+    <span id="status-tool">Pen</span>
+    <span id="status-pattern">Solid</span>
+    <span id="status-pos">0, 0</span>
+    <span id="status-msg">PicoPaint — MacPaint 오마주 (교육용)</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

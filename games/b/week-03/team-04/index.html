@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PicoPaint</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="menubar" aria-label="주 메뉴">
+      <span class="brand">PicoPaint</span>
+
+      <div class="menu">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">파일</button>
+        <ul class="dropdown" role="menu" hidden>
+          <li role="none"><button type="button" role="menuitem" data-action="new">새로 그리기</button></li>
+          <li role="none"><button type="button" role="menuitem" data-action="export">PNG로 내보내기</button></li>
+        </ul>
+      </div>
+
+      <div class="menu">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">편집</button>
+        <ul class="dropdown" role="menu" hidden>
+          <li role="none"><button type="button" role="menuitem" data-action="undo">실행 취소</button></li>
+          <li role="none"><button type="button" role="menuitem" data-action="redo">다시 실행</button></li>
+          <li role="none"><button type="button" role="menuitem" data-action="deleteSelection">선택 지우기</button></li>
+          <li role="none"><button type="button" role="menuitem" data-action="clearAll">전체 지우기</button></li>
+        </ul>
+      </div>
+
+      <div class="menu">
+        <button type="button" class="menu-button" aria-haspopup="true" aria-expanded="false">보기</button>
+        <ul class="dropdown" role="menu" hidden>
+          <li role="none"><button type="button" role="menuitem" data-action="zoom1">100%</button></li>
+          <li role="none"><button type="button" role="menuitem" data-action="zoom2">200%</button></li>
+          <li role="none"><button type="button" role="menuitem" data-action="zoomFit">화면 맞춤</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="workspace">
+      <aside class="toolbar" role="toolbar" aria-label="도구" aria-orientation="vertical">
+        <button type="button" class="tool" data-tool="select" aria-pressed="false" aria-label="선택 (M)" title="선택 (M)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-dasharray="2 2"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="hand" aria-pressed="false" aria-label="손 (H)" title="손 (H)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 8.5V4a1 1 0 0 1 2 0v4M7.5 8V3a1 1 0 0 1 2 0v5M9.5 8V4a1 1 0 0 1 2 0v5.7c0 2.2-1.5 3.6-3.7 3.6-1.6 0-2.7-.6-3.5-1.8L3 9.9c-.5-.8.6-1.7 1.2-1l1.3 1.3"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="paint" aria-pressed="false" aria-label="페인트 (G)" title="페인트 (G)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 2 4 5.5l4 4L11.5 6l-4-4Z"/><path d="M5.2 5.7 3.5 7.4v2.9l2.2 2.2h3.6l2.2-2.2V7.8"/><path d="M13 10s1.5 1.8 1.5 2.7a1.5 1.5 0 0 1-3 0C11.5 11.8 13 10 13 10Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="pen" aria-pressed="false" aria-label="펜 (P)" title="펜 (P)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.7-2.9 6.5-6.5 2.2 2.2-6.5 6.5L3 13Z"/><path d="M9.5 4.5l2 2"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="eraser" aria-pressed="false" aria-label="지우개 (E)" title="지우개 (E)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5 8.5 5l3.5 3.5L6.5 14H3v-3.5Z"/><path d="M7 7l3.5 3.5"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="line" aria-pressed="false" aria-label="선 (L)" title="선 (L)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="rect" aria-pressed="false" aria-label="사각형 (R)" title="사각형 (R)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="ellipse" aria-pressed="false" aria-label="원 (O)" title="원 (O)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="8" rx="5" ry="4"/></svg>
+        </button>
+        <button type="button" class="tool" data-tool="fillrect" aria-pressed="false" aria-label="채운 사각형 (F)" title="채운 사각형 (F)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" fill="currentColor"/></svg>
+        </button>
+        <div class="toolbar-sep" aria-hidden="true"></div>
+        <button type="button" class="tool tool-toggle" id="symmetry-toggle" aria-pressed="false" aria-label="좌우 대칭 (S)" title="좌우 대칭 (S)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13" stroke-dasharray="2 2"/><path d="M2.5 5.5 5.5 8 2.5 10.5"/><path d="M13.5 5.5 10.5 8l3 2.5"/></svg>
+        </button>
+        <button type="button" class="tool tool-action" id="clear-all" aria-label="전체 지우기 (Shift+Delete)" title="전체 지우기 (Shift+Delete)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9"/><path d="M5.5 4.5V3h5v1.5"/><path d="M4.5 4.5l.6 9h5.8l.6-9"/><path d="M6.5 6.5v5M9.5 6.5v5"/></svg>
+        </button>
+      </aside>
+
+      <div class="canvas-viewport" id="viewport">
+        <div class="canvas-stage">
+          <canvas id="canvas" width="512" height="342" aria-label="PicoPaint 그림 캔버스 512 × 342"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="palettebar">
+      <div class="colorpalette" id="colors" role="toolbar" aria-label="색"></div>
+      <div class="palette-sep" aria-hidden="true"></div>
+      <div class="patternpalette" id="patterns" role="toolbar" aria-label="칠하기 패턴"></div>
+    </div>
+
+    <footer class="statusbar">
+      <span>도구: <b id="status-tool">펜</b></span>
+      <span>색: <b id="status-color">검정</b></span>
+      <span>패턴: <b id="status-pattern">단색</b></span>
+      <span>대칭: <b id="status-symmetry">꺼짐</b></span>
+      <span>배율: <b id="status-zoom">200%</b></span>
+      <span class="coords">좌표: <b id="status-coords">—</b></span>
+    </footer>
+  </div>
+
+  <script src="patterns.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PicoPaint — 1984년 MacPaint에게 보내는 작은 오마주. 512×342 컬러 픽셀 페인트.">
+  <title>PicoPaint</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cg fill='%23111'%3E%3Crect x='1' y='1' width='2' height='1'/%3E%3Crect x='5' y='1' width='2' height='1'/%3E%3Crect x='1' y='2' width='6' height='1'/%3E%3Crect x='2' y='3' width='4' height='1'/%3E%3Crect x='3' y='4' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="desk">
+    <main class="app" aria-label="PicoPaint">
+
+      <!-- ── 메뉴바 ─────────────────────────────────────────── -->
+      <nav class="menubar" aria-label="주 메뉴">
+        <div class="brand" aria-label="PicoPaint">
+          <svg class="brand-heart" viewBox="0 0 8 8" width="12" height="12" aria-hidden="true">
+            <g fill="currentColor">
+              <rect x="1" y="1" width="2" height="1"/><rect x="5" y="1" width="2" height="1"/>
+              <rect x="1" y="2" width="6" height="1"/>
+              <rect x="2" y="3" width="4" height="1"/>
+              <rect x="3" y="4" width="2" height="1"/>
+            </g>
+          </svg>
+          <span>PicoPaint</span>
+        </div>
+
+        <div class="menus" id="menus">
+          <div class="menu" data-menu>
+            <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">파일</button>
+            <div class="menu-popup" role="menu" aria-label="파일" hidden>
+              <button type="button" role="menuitem" data-action="new">새로 만들기 <kbd>⌘N</kbd></button>
+              <button type="button" role="menuitem" data-action="open" disabled title="M4에서 만나요">이미지 열기… <kbd>⌘O</kbd></button>
+              <div class="menu-sep" role="separator"></div>
+              <button type="button" role="menuitem" data-action="save">PNG로 저장… <kbd>⌘S</kbd></button>
+            </div>
+          </div>
+
+          <div class="menu" data-menu>
+            <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">편집</button>
+            <div class="menu-popup" role="menu" aria-label="편집" hidden>
+              <button type="button" role="menuitem" data-action="undo" disabled>실행 취소 <kbd>⌘Z</kbd></button>
+              <button type="button" role="menuitem" data-action="redo" disabled>다시 실행 <kbd>⇧⌘Z</kbd></button>
+              <div class="menu-sep" role="separator"></div>
+              <button type="button" role="menuitem" data-action="clear">캔버스 비우기</button>
+            </div>
+          </div>
+
+          <div class="menu" data-menu>
+            <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">보기</button>
+            <div class="menu-popup" role="menu" aria-label="보기" hidden>
+              <button type="button" role="menuitemradio" data-zoom="1">1×</button>
+              <button type="button" role="menuitemradio" data-zoom="2">2×</button>
+              <button type="button" role="menuitemradio" data-zoom="3">3×</button>
+              <button type="button" role="menuitemradio" data-zoom="4">4×</button>
+            </div>
+          </div>
+
+          <div class="menu" data-menu>
+            <button type="button" class="menu-trigger" aria-haspopup="true" aria-expanded="false">도움말</button>
+            <div class="menu-popup" role="menu" aria-label="도움말" hidden>
+              <button type="button" role="menuitem" data-action="shortcuts">단축키</button>
+              <div class="menu-sep" role="separator"></div>
+              <button type="button" role="menuitem" data-action="about">PicoPaint 정보</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menubar-note">v0.3 · Pico</div>
+      </nav>
+
+      <!-- ── 작업 영역 ───────────────────────────────────────── -->
+      <div class="workspace">
+        <aside class="palette" aria-label="도구와 패턴">
+          <h2 class="sr-only">도구</h2>
+          <div class="tool-grid" id="toolGrid">
+            <button type="button" class="tool is-soon" data-tool="select" aria-label="선택" aria-pressed="false" aria-disabled="true" title="선택 (V) · 곧 만나요">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-dasharray="2 1.6"/></svg>
+            </button>
+            <button type="button" class="tool is-soon" data-tool="hand" aria-label="손" aria-pressed="false" aria-disabled="true" title="손 (H) · 곧 만나요">
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M6 2h1v5h1V1h1v6h1V2h1v7h1V4h1v6c0 2.2-1.7 4-3.9 4H9c-1.2 0-2.3-.6-3-1.6L3.4 9.2l1.1-.9c.5-.4 1.2-.3 1.6.2L7 9.6V2z"/></svg>
+            </button>
+
+            <button type="button" class="tool" data-tool="bucket" aria-label="페인트" aria-pressed="false" title="페인트 (G) · 클릭해서 채우기">
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter">
+                <path d="M7 2.5 3.2 6.3a1 1 0 0 0 0 1.4l4.1 4.1a1 1 0 0 0 1.4 0l3.8-3.8L7 2.5z"/>
+                <path d="M4.6 7.4h8.2"/>
+                <path d="M12.3 10.2c.6.9.9 1.5.9 1.9a1.2 1.2 0 0 1-2.4 0c0-.4.3-1 .9-1.9l.3-.4.3.4z" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="pen" aria-label="펜" aria-pressed="true" title="펜 (P) · 선택한 색으로 그리기">
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter">
+                <path d="m3 13 1.1-3.1L11.5 2.5l2 2L6.1 11.9 3 13z"/>
+                <path d="m10.5 3.5 2 2"/>
+              </svg>
+            </button>
+
+            <button type="button" class="tool" data-tool="eraser" aria-label="지우개" aria-pressed="false" title="지우개 (E)">
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="m9.2 2.8 4 4-5.4 5.4H4.1L2.4 10.5l6.8-7.7z"/>
+                <path d="m6.6 5.4 4 4"/>
+              </svg>
+            </button>
+            <button type="button" class="tool" data-tool="line" aria-label="선" aria-pressed="false" title="선 (L) · Shift로 45° 고정">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+
+            <button type="button" class="tool" data-tool="rect" aria-label="사각형" aria-pressed="false" title="사각형 (R) · Shift 정사각형, 채우기 자동">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+            <button type="button" class="tool" data-tool="roundRect" aria-label="둥근 사각형" aria-pressed="false" title="둥근 사각형 (U) · Shift 정사각형, 채우기 자동">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+
+            <button type="button" class="tool" data-tool="ellipse" aria-label="타원" aria-pressed="false" title="타원 (O) · Shift 정원, 채우기 자동">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="8" rx="5.5" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+            <span class="tool-spacer" aria-hidden="true"></span>
+          </div>
+
+          <h2 class="sr-only">굵기</h2>
+          <div class="size-row" id="sizeRow" role="group" aria-label="굵기">
+            <button type="button" class="size-btn" data-size="1" aria-label="1픽셀" aria-pressed="true" title="1px ( [ )">
+              <span class="size-dot" style="width:4px;height:4px"></span>
+            </button>
+            <button type="button" class="size-btn" data-size="2" aria-label="2픽셀" aria-pressed="false" title="2px ( ] )">
+              <span class="size-dot" style="width:7px;height:7px"></span>
+            </button>
+            <button type="button" class="size-btn" data-size="4" aria-label="4픽셀" aria-pressed="false" title="4px ( ] )">
+              <span class="size-dot" style="width:11px;height:11px"></span>
+            </button>
+          </div>
+
+          <div class="palette-sep" aria-hidden="true"></div>
+          <h2 class="palette-title">색상</h2>
+          <div class="color-grid" id="colorGrid" role="group" aria-label="색상"></div>
+
+          <div class="palette-sep" aria-hidden="true"></div>
+          <h2 class="palette-title">채우기</h2>
+          <div class="fill-grid" id="fillGrid" role="group" aria-label="채우기"></div>
+        </aside>
+
+        <section class="document" aria-label="그림 문서">
+          <div class="titlebar" aria-hidden="true">
+            <span class="titlebar-stripes"></span>
+            <span class="doc-title" id="docTitle">무제</span>
+            <span class="titlebar-stripes"></span>
+          </div>
+
+          <div class="canvas-viewport" id="canvasViewport">
+            <div class="canvas-stage" id="canvasStage" style="--zoom: 2;">
+              <div class="canvas-stack" id="canvasStack">
+                <canvas id="baseCanvas" width="512" height="342" aria-label="그림 캔버스" tabindex="0"></canvas>
+                <canvas id="overlayCanvas" width="512" height="342" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <footer class="statusbar">
+            <span id="statusTool">펜</span>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <span id="statusSize">1px</span>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <span id="statusZoom">2×</span>
+            <span class="status-sep" id="statusFillSep" aria-hidden="true">·</span>
+            <span id="statusColorChip" class="status-chip" role="img" aria-label="색: 검정"></span>
+            <span id="statusFill">채우기: 하트</span>
+            <span class="status-sep" id="statusHintSep" aria-hidden="true" hidden>·</span>
+            <span id="statusHint" hidden></span>
+            <span class="status-spacer"></span>
+            <span id="statusCoords">x —, y —</span>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── 확인 다이얼로그 ───────────────────────────────────── -->
+  <dialog id="confirmDialog" class="pico-dialog">
+    <form method="dialog">
+      <div class="dialog-titlebar">
+        <span class="titlebar-stripes"></span>
+        <span class="doc-title" id="confirmTitle">확인</span>
+        <span class="titlebar-stripes"></span>
+      </div>
+      <p class="dialog-message" id="confirmMessage">계속할까요?</p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="dialog-btn">취소</button>
+        <button type="submit" value="ok" class="dialog-btn is-primary" id="confirmOk">확인</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ── 정보 다이얼로그 ───────────────────────────────────── -->
+  <dialog id="aboutDialog" class="pico-dialog about-dialog">
+    <form method="dialog">
+      <div class="dialog-titlebar">
+        <span class="titlebar-stripes"></span>
+        <span class="doc-title">PicoPaint 정보</span>
+        <span class="titlebar-stripes"></span>
+      </div>
+      <div class="about-body">
+        <svg class="about-heart" viewBox="0 0 8 8" width="48" height="48" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="1" y="1" width="2" height="1"/><rect x="5" y="1" width="2" height="1"/>
+            <rect x="1" y="2" width="6" height="1"/>
+            <rect x="2" y="3" width="4" height="1"/>
+            <rect x="3" y="4" width="2" height="1"/>
+          </g>
+        </svg>
+        <h2>PicoPaint 0.3</h2>
+        <p>1984년 MacPaint에게 보내는<br>작은 오마주.</p>
+        <p class="about-meta">512×342 · 12색 · 채우기 12종<br>made with ♡</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" value="ok" class="dialog-btn is-primary">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ── 단축키 다이얼로그 ─────────────────────────────────── -->
+  <dialog id="shortcutsDialog" class="pico-dialog">
+    <form method="dialog">
+      <div class="dialog-titlebar">
+        <span class="titlebar-stripes"></span>
+        <span class="doc-title">단축키</span>
+        <span class="titlebar-stripes"></span>
+      </div>
+      <dl class="shortcut-list">
+        <dt>펜 / 지우개</dt><dd>P / E</dd>
+        <dt>페인트 / 선 / 사각형</dt><dd>G / L / R</dd>
+        <dt>둥근 사각형 / 타원</dt><dd>U / O</dd>
+        <dt>굵기 바꾸기</dt><dd>[ / ]</dd>
+        <dt>도형 제약</dt><dd>Shift</dd>
+        <dt>도형 채우기</dt><dd>채우기 팔레트에서 자동</dd>
+        <dt>색상</dt><dd>왼쪽 색상 팔레트</dd>
+        <dt>실행 취소</dt><dd>⌘Z</dd>
+        <dt>다시 실행</dt><dd>⇧⌘Z</dd>
+        <dt>저장</dt><dd>⌘S</dd>
+        <dt>새로 만들기</dt><dd>⌘N</dd>
+      </dl>
+      <div class="dialog-actions">
+        <button type="submit" value="ok" class="dialog-btn is-primary">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">PicoPaint을 쓰려면 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  background: var(--chrome);
+  -webkit-font-smoothing: none;
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+canvas,
+svg {
+  display: block;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 3px;
+  border: 1px solid var(--line);
+  background: var(--chrome-light);
+  box-shadow: inset -1px -1px 0 var(--bevel-dark);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 2px dotted var(--accent);
+  outline-offset: 1px;
+}

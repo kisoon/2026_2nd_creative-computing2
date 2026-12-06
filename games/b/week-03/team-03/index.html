@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MacPaint Jr.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-window" aria-label="MacPaint Jr. 드로잉 앱">
+    <header class="titlebar">
+      <span class="titlebar-box titlebar-close" aria-hidden="true"></span>
+      <h1 class="titlebar-title">제목 없음 — MacPaint Jr.</h1>
+      <span class="titlebar-box titlebar-zoom" aria-hidden="true"></span>
+    </header>
+
+    <nav class="menubar" aria-label="메뉴">
+      <div class="menu" data-menu>
+        <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">파일</button>
+        <div class="menu-dropdown" role="menu">
+          <button type="button" role="menuitem" data-action="new">새로 만들기</button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-action="export">PNG로 내보내기</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu>
+        <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">편집</button>
+        <div class="menu-dropdown" role="menu">
+          <button type="button" role="menuitem" data-action="undo">
+            <span>실행 취소</span><span class="shortcut">⌘Z</span>
+          </button>
+          <button type="button" role="menuitem" data-action="redo">
+            <span>다시 실행</span><span class="shortcut">⇧⌘Z</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-action="deselect">선택 해제</button>
+          <button type="button" role="menuitem" data-action="clear">캔버스 지우기</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu>
+        <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">보기</button>
+        <div class="menu-dropdown" role="menu">
+          <button type="button" role="menuitem" data-action="zoom-in">
+            <span>확대</span><span class="shortcut">⌘+</span>
+          </button>
+          <button type="button" role="menuitem" data-action="zoom-out">
+            <span>축소</span><span class="shortcut">⌘−</span>
+          </button>
+          <button type="button" role="menuitem" data-action="actual-size">
+            <span>실제 크기</span><span class="shortcut">⌘0</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" role="menuitem" data-action="fit">화면에 맞추기</button>
+        </div>
+      </div>
+
+      <div class="menu" data-menu>
+        <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">도움말</button>
+        <div class="menu-dropdown" role="menu">
+          <button type="button" role="menuitem" data-action="about">MacPaint Jr. 정보</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="workspace">
+      <aside class="toolbox" aria-label="도구 상자">
+        <div id="tool-grid" class="tool-grid" role="toolbar" aria-label="도구 선택"></div>
+        <div class="palette-sep"></div>
+        <div class="palette-label">두께</div>
+        <div id="size-grid" class="size-grid" role="group" aria-label="두께 선택"></div>
+
+        <div class="palette-sep"></div>
+        <button
+          id="camera-button"
+          class="camera-button"
+          type="button"
+          data-action="camera-toggle"
+          aria-pressed="false"
+          title="선택 영역에 카메라 화면 그리기 (C)"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 5 13 3h-2L9.5 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4.5Z"/>
+            <circle cx="12" cy="12" r="3.2"/>
+          </svg>
+          <span>카메라</span>
+        </button>
+      </aside>
+
+      <section class="canvas-viewport" id="canvas-viewport" aria-label="캔버스 영역">
+        <div class="canvas-stage" id="canvas-stage">
+          <canvas id="doc-canvas" width="576" height="720" aria-label="그리기 캔버스, 576 곱하기 720 픽셀">이 브라우저는 캔버스를 지원하지 않습니다.</canvas>
+          <canvas id="overlay-canvas" width="576" height="720" aria-hidden="true"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <footer class="statusbar">
+      <span id="status-coords" class="status-left">x: —&nbsp;&nbsp;y: —</span>
+      <span id="status-tool" class="status-center">펜 · 2px</span>
+      <span id="status-zoom" class="status-right">100%</span>
+    </footer>
+
+    <div class="camera-bar" id="camera-bar" hidden role="region" aria-label="카메라 컨트롤">
+      <span class="camera-live">
+        <span class="camera-dot" aria-hidden="true"></span>
+        <span id="camera-live-label">CAMERA LIVE</span>
+      </span>
+      <button type="button" class="camera-action" data-action="camera-commit">
+        촬영 <span class="shortcut">Enter</span>
+      </button>
+      <button type="button" class="camera-action" data-action="camera-cancel">
+        취소 <span class="shortcut">Esc</span>
+      </button>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="about-modal" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+        <header class="dialog-titlebar">
+          <span id="about-title">MacPaint Jr. 정보</span>
+        </header>
+        <div class="dialog-body">
+          <p class="dialog-appname">MacPaint Jr.</p>
+          <p>1984년 MacPaint에 바치는 팬메이드 오마주입니다.</p>
+          <p>Apple과 무관하며, 공식 승인을 받지 않았습니다.</p>
+          <p class="dialog-meta">Vanilla JS / HTML · 576 × 720 · 1-bit</p>
+        </div>
+        <footer class="dialog-footer">
+          <button type="button" class="dialog-button" data-modal-close>확인</button>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

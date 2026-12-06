@@ -1,0 +1,522 @@
+/* picopaint coloring — MacPaint 오마주 + 색칠공부 */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --chrome: #c9c9c9;
+  --chrome-dark: #b3b3b3;
+  --font: "Chicago", "Geneva", "Verdana", "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 26px 16px 60px;
+  background-color: #ececec;
+  background-image: repeating-conic-gradient(#ececec 0% 25%, #e2e2e2 0% 50%);
+  background-size: 4px 4px;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 12px;
+  -webkit-font-smoothing: none;
+  overflow-x: auto;
+}
+
+button { font-family: inherit; color: inherit; }
+
+.stage { width: 700px; margin: 0 auto; }
+
+.window {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------------- 메뉴바 ---------------- */
+
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 30px;
+  padding: 0 5px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+  position: relative;
+  z-index: 40;
+}
+
+.apple {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 2px;
+}
+
+.menu-wrap { position: relative; }
+
+.menu-btn {
+  border: 0;
+  background: none;
+  padding: 3px 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+}
+
+.menu-btn:hover,
+.menu-wrap.open .menu-btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 176px;
+  padding: 2px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  z-index: 60;
+}
+
+.menu-wrap.open .dropdown { display: block; }
+
+.dropdown button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 4px 10px;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dropdown button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.dropdown button:disabled { color: #9a9a9a; cursor: default; }
+
+.proto {
+  margin-left: auto;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: #666;
+  padding-right: 4px;
+}
+
+/* ---------------- 작업 영역 ---------------- */
+
+.workspace {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  align-items: flex-start;
+}
+
+/* ---------------- 툴 팔레트 ---------------- */
+
+.palette {
+  flex: 0 0 auto;
+  width: 104px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--chrome);
+  background-image: repeating-conic-gradient(var(--chrome) 0% 25%, var(--chrome-dark) 0% 50%);
+  background-size: 2px 2px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, 39px);
+  gap: 3px;
+  justify-content: center;
+}
+
+.tool {
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.tool:hover:not(.active) { background: #e9e9e9; }
+
+.tool.active { background: var(--ink); color: var(--paper); }
+
+.tool svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wide-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wide-btn:hover { background: var(--ink); color: var(--paper); }
+
+.wide-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.section-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #444;
+  padding-left: 2px;
+  margin-top: 1px;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(4, 19px);
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  justify-content: center;
+}
+
+.color-btn {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.color-btn.active {
+  box-shadow: 0 0 0 1px var(--paper), 0 0 0 2px var(--ink);
+}
+
+.fill-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  line-height: 1.2;
+  color: #222;
+  padding: 3px 2px;
+  word-break: keep-all;
+}
+
+.fill-hint .dot {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--ink);
+  background: #f2708a;
+}
+
+/* ---------------- 문서 창 ---------------- */
+
+.document {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  background: var(--paper);
+}
+
+.close-box {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.close-box:hover { background: var(--ink); }
+
+.stripes {
+  flex: 1 1 auto;
+  height: 12px;
+  background: repeating-linear-gradient(180deg, var(--ink) 0 1px, var(--paper) 1px 3px);
+}
+
+.title-label {
+  flex: 0 0 auto;
+  padding: 0 12px;
+  line-height: 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  max-width: 260px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  background-color: #bdbdbd;
+  background-image: repeating-conic-gradient(#bdbdbd 0% 25%, #adadad 0% 50%);
+  background-size: 2px 2px;
+}
+
+.paper {
+  position: absolute;
+  inset: 6px;
+  background: var(--paper);
+  cursor: crosshair;
+}
+
+.paper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------- 패턴 ---------------- */
+
+.pattern-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 0 2px;
+}
+
+.ph-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #444;
+}
+
+.solid-btn {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 1px 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.solid-btn:hover { background: #efefef; }
+.solid-btn.active { background: var(--ink); color: var(--paper); }
+
+.patterns {
+  margin-top: 4px;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(10, 36px);
+  gap: 2px;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  background-color: var(--chrome);
+  background-image: repeating-conic-gradient(var(--chrome) 0% 25%, var(--chrome-dark) 0% 50%);
+  background-size: 2px 2px;
+}
+
+.pattern-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.pattern-btn img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.pattern-btn:hover:not(.active) { outline: 2px solid #777; outline-offset: -2px; }
+
+.pattern-btn.active {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+
+/* ---------------- 상태바 ---------------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 22px;
+  margin-top: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 9px;
+  color: #333;
+}
+
+#counter { font-weight: 700; white-space: nowrap; }
+
+/* ---------------- 도안 갤러리 ---------------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.modal.open { display: flex; }
+
+.dialog {
+  width: 880px;
+  max-width: 96vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.dialog-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+  padding: 12px;
+  overflow: auto;
+  background-color: #d2d2d2;
+  background-image: repeating-conic-gradient(#d2d2d2 0% 25%, #c2c2c2 0% 50%);
+  background-size: 3px 3px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  text-align: left;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.card-title {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 2px 1px;
+}
+
+.card-num {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 8px;
+  line-height: 13px;
+}
+
+.card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.card.active {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background: #f1f1f1;
+}
+
+.card.done::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+
+.dialog-foot {
+  padding: 7px 12px;
+  border-top: 1px solid var(--ink);
+  font-size: 10px;
+  color: #444;
+  text-align: center;
+}
+
+/* ---------------- 접근성 ---------------- */
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  body { padding: 12px 8px 40px; }
+  .viewport { height: 480px; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
