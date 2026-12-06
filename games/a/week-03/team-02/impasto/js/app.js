@@ -75,7 +75,7 @@
     round: 'M63 289 C53 332 62 374 75 390 C88 374 97 332 87 289 Z',
   };
 
-  const ML5_URL = 'https://cdn.jsdelivr.net/npm/ml5@1/dist/ml5.min.js';
+  const ML5_URL = 'https://cdn.jsdelivr.net/npm/ml5@1.5.1/dist/ml5.min.js';
 
   /* ==========================================================================
      2. 상태
