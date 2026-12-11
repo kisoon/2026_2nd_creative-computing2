@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf6ea; color: #392e27; font: 16px/1.45 system-ui, sans-serif; }
+.app { width: min(100%, 900px); margin: auto; padding: 0 12px; }
+h1, h2, p { margin: .35em 0; }
+.app-header, .app-footer { text-align: center; padding: .5em; }
+.eyebrow, .label { font-size: .85em; }
+.stage { position: relative; background: #fff8e6; }
+#game { display: block; width: 100%; height: auto; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; padding: 12px; }
+[hidden] { display: none !important; }
+.story-overlay { align-items: end; }
+.story-caption, .panel, .hud { background: #fff9ecf5; border: 1px solid #beaa84; border-radius: 8px; padding: 12px; }
+.story-caption { width: 100%; }
+.story-caption-head, .hud, .hud-stats, .cards { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hud { position: absolute; top: 0; width: 100%; }
+.hud strong, .quick-text span { display: block; }
+.panel { text-align: center; max-width: 95%; max-height: 100%; overflow: auto; }
+.panel canvas { max-width: 100%; height: auto; }
+button { cursor: pointer; padding: .5em .85em; font: inherit; }
+.selected, .primary { background: #ffe5a1; }
+.quick-rule { display: inline-flex; align-items: center; margin: 4px; gap: 4px; font-size: .85em; }
+.story-hint { position: absolute; top: 8px; right: 8px; background: white; padding: 4px; }

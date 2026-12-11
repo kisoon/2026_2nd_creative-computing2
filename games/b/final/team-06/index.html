@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>금제기 은제기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">전래동화 × 제기차기</p>
+      <h1>금제기 은제기</h1>
+      <p class="subtitle">욕심일수록 작아지고 빨라진다. 3라운드 2인 대결의 최고 기록에 도전하세요.</p>
+    </header>
+
+    <section class="stage" id="stage">
+      <canvas id="game" width="900" height="600" aria-label="제기차기 게임 화면"></canvas>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hud-player">
+          <span class="hud-turn" id="hudTurn">유저 1 차례</span>
+          <span class="type-chip" id="hudType" data-type="bronze">동제기 · 1점</span>
+        </div>
+        <div class="hud-stats">
+          <div><span class="label">라운드</span><strong id="hudRound">1/3</strong></div>
+          <div><span class="label">제기 횟수</span><strong id="hudKicks">0</strong></div>
+          <div><span class="label">이번 점수</span><strong id="hudScore">0</strong></div>
+        </div>
+        <div class="hud-other" id="hudOther">유저 2 · 대기 중</div>
+      </div>
+
+      <div class="overlay story-overlay" id="storyScreen" hidden>
+        <div class="story-caption">
+          <div class="story-caption-head">
+            <span class="story-step" id="storyStep">장면 1 / 4</span>
+            <button class="story-next" id="storyNext" type="button">다음 장면 →</button>
+          </div>
+          <p class="story-text" id="storyText" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="overlay" id="introScreen" hidden>
+        <div class="panel intro-panel">
+          <div class="closeup-frame">
+            <canvas id="closeupCanvas" width="680" height="130" aria-label="당황한 두 친구의 클로즈업"></canvas>
+            <span class="closeup-label">당황한 두 친구</span>
+          </div>
+          <p class="eyebrow">게임 설명서</p>
+          <h2>금제기 은제기</h2>
+          <p class="lead">
+            커피 내기를 건 2인 제기차기 대결.<br>
+            3라운드 합계 점수로 승자를 가립니다.
+          </p>
+
+          <div class="score-strip" aria-label="제기별 1회당 점수">
+            <span class="score-strip-label">1회당</span>
+            <span class="score-pill bronze"><span class="dot"></span>동 1점</span>
+            <span class="score-pill silver"><span class="dot silver"></span>은 1.5점</span>
+            <span class="score-pill gold"><span class="dot gold"></span>금 2점</span>
+          </div>
+
+          <div class="quick-rules">
+            <div class="quick-rule">
+              <span class="quick-icon" aria-hidden="true">🕹️</span>
+              <div class="quick-text"><strong>조작</strong><span><kbd>←</kbd> <kbd>→</kbd> 이동 · <kbd>Space</kbd> 제기 차기</span></div>
+            </div>
+            <div class="quick-rule">
+              <span class="quick-icon" aria-hidden="true">🔁</span>
+              <div class="quick-text"><strong>진행</strong><span>라운드마다 제기 재선택 · 총 3라운드</span></div>
+            </div>
+            <div class="quick-rule">
+              <span class="quick-icon" aria-hidden="true">🏆</span>
+              <div class="quick-text"><strong>승부</strong><span>합계 점수 순위 · 동점은 제기 횟수</span></div>
+            </div>
+          </div>
+
+          <p class="hint tip">
+            <span class="tip-icon" aria-hidden="true">💡</span>
+            <span>제기가 <strong>발 근처</strong>에 올 때 <kbd>Space</kbd>! 놓치면 턴이 끝납니다.</span>
+          </p>
+
+          <div class="panel-actions">
+            <button id="introStart" class="btn primary" type="button">게임 시작</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="selectScreen" hidden>
+        <div class="panel select-panel">
+          <p class="eyebrow" id="selectEyebrow">유저 1 제기 선택</p>
+          <h2 id="selectTitle">어떤 제기를 찰까요?</h2>
+          <p class="muted" id="selectHint"></p>
+          <div class="cards" id="jegiCards"></div>
+          <div class="panel-actions">
+            <button id="selectConfirm" class="btn primary" type="button" disabled>이 제기로 시작</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="turnEndScreen" hidden>
+        <div class="panel narrow result-card">
+          <p class="eyebrow" id="turnEndEyebrow">유저 1 기록 종료</p>
+          <h2 id="turnEndTitle">기록 종료!</h2>
+          <div class="record-chips" id="turnEndRecord"></div>
+          <p class="muted" id="turnEndHint"></p>
+          <div class="panel-actions">
+            <button id="turnEndNext" class="btn primary" type="button">다음 차례</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="resultScreen" hidden>
+        <div class="panel result-panel">
+          <p class="eyebrow">최종 순위</p>
+          <h2 id="resultTitle">우승자는?</h2>
+          <ol class="ranking" id="rankingList"></ol>
+          <p class="best" id="bestRecord"></p>
+          <div class="result-scene">
+            <canvas id="resultSceneCanvas" width="680" height="140" aria-label="커피를 마시는 승자와 지갑을 든 패자"></canvas>
+          </div>
+          <div class="panel-actions">
+            <button id="playAgain" class="btn primary" type="button">다시 하기</button>
+            <button id="showIntro" class="btn ghost" type="button">설명 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-hint" id="storyHint" hidden>
+        <span class="story-key">SPACE</span>
+        <span>다음 장면</span>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>← → 이동 · Space 제기 차기 · 제기는 떨어뜨리면 끝</p>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

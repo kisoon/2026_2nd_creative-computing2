@@ -2051,6 +2051,25 @@ window.GAMES = [
     ]
   },
   {
+    "id": "b-final-team-06",
+    "classroom": "B",
+    "round": 5,
+    "title": "금제기 은제기",
+    "by": "작품 06",
+    "category": "아케이드",
+    "description": "두 사람이 동·은·금 제기를 골라 세 라운드 동안 점수를 겨루는 제기차기 게임.",
+    "controls": "좌우 방향키로 이동하고 제기가 발 근처에 오면 스페이스바를 눌러요.",
+    "path": "games/b/final/team-06/index.html",
+    "art": "assets/previews/b-final-team-06.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-06/index.html",
+        "preview": "assets/previews/b-final-team-06.jpg"
+      }
+    ]
+  },
+  {
     "id": "b-final-team-07",
     "classroom": "B",
     "round": 5,

@@ -9,7 +9,7 @@
 | 구분 | 첫 번째 바이브 코딩 · 9회차 | 두 번째 바이브 코딩 · 10회차 | 세 번째 바이브 코딩 · 11회차 | 네 번째 바이브 코딩 · 13회차 GUI | 기말 결과물 |
 | --- | --- | --- | --- | --- | --- |
 | A반 | [13개 작품 모음](collections/a/vibe-01/README.md) | [12개 작품 모음](collections/a/week-01/README.md) | [12개 작품 모음](collections/a/week-02/README.md) | [12개 작품 모음](collections/a/week-03/README.md) | [13개 작품 모음](collections/a/final/README.md) |
-| B반 | [5개 작품 모음](collections/b/vibe-01/README.md) | [8개 작품 모음](collections/b/week-01/README.md) | [8개 작품 모음](collections/b/week-02/README.md) | [7개 작품 모음](collections/b/week-03/README.md) | [8개 작품 모음](collections/b/final/README.md) |
+| B반 | [5개 작품 모음](collections/b/vibe-01/README.md) | [8개 작품 모음](collections/b/week-01/README.md) | [8개 작품 모음](collections/b/week-02/README.md) | [7개 작품 모음](collections/b/week-03/README.md) | [9개 작품 모음](collections/b/final/README.md) |
 
 ## 이용 안내
 
