@@ -1,6 +1,6 @@
 # A반 · 기말 결과물
 
-[갤러리에서 기말 작품 12개 보기](https://kisoon.github.io/2026_2nd_creative-computing2/?class=A&round=5#collection)
+[갤러리에서 기말 작품 13개 보기](https://kisoon.github.io/2026_2nd_creative-computing2/?class=A&round=5#collection)
 
 | 번호 | 작품 | 소개 | 프리뷰 | 실행 |
 | --- | --- | --- | --- | --- |
@@ -14,7 +14,8 @@
 | 작품 08 | 웃는 얼굴 — 무궁화 꽃이 피었습니다 | 술래의 지령에 맞춰 움직이다 멈춰서 표정을 지으며 꽃에 다가가는 놀이. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-11"><img src="../../../assets/previews/a-final-team-11.jpg" alt="웃는 얼굴 — 무궁화 꽃이 피었습니다 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-11) |
 | 작품 09 | 토끼와 거북이의 투호 대결 | 토끼와 거북이가 투호 화살을 던져 세 라운드 동안 득점을 겨루는 게임. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-09"><img src="../../../assets/previews/a-final-team-09.jpg" alt="토끼와 거북이의 투호 대결 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-09) |
 | 작품 10 | 티끌모아 태산 — 땅따먹기 | 두 사람이 번갈아 땅을 차지하고 과일을 받아 수입을 늘리는 3분 보드게임. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-05"><img src="../../../assets/previews/a-final-team-05.jpg" alt="티끌모아 태산 — 땅따먹기 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-05) |
+| 작품 11 | 설(舌) | 장화홍련 이야기와 낙화놀이를 엮어, 두 사람이 남긴 말과 댓글이 불씨가 되는 과정을 체험하는 작품. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-seol"><img src="../../../assets/previews/a-final-seol.jpg" alt="설(舌) 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-seol) |
 | 작품 12 | 마법 딱지문 | 상대의 방어 주문을 예측하고 딱지를 뒤집어 먼저 3점을 얻는 대결. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-04"><img src="../../../assets/previews/a-final-team-04.jpg" alt="마법 딱지문 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-04) |
 | 작품 13 | 팽이 공방 — 손으로 깎는 겨울 팽이 | 겨울 공방에서 손으로 나무 팽이를 깎고 색을 입힌 뒤 연못에서 겨루는 2인 놀이. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-08"><img src="../../../assets/previews/a-final-team-08.jpg" alt="팽이 공방 — 손으로 깎는 겨울 팽이 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=a-final-team-08) |
 
-작품 번호는 A반 기말 발표 슬라이드 번호를 따릅니다. 11번은 현재 등록된 실행 파일이 없습니다.
+작품 번호는 A반 기말 발표 슬라이드 번호를 따릅니다.

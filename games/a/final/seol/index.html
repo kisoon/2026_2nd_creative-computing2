@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>설(舌)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="timer">04:00</div>
+  <div id="camBadge">
+    <video id="cam" autoplay playsinline muted></video>
+    <span id="camInfo">카메라 준비 중</span>
+  </div>
+</div>
+
+<!-- Fragment window -->
+<div id="fragmentWindow" class="hidden">
+  <div id="fragBar">
+    <span id="liveDot"></span>
+    <span class="live">LIVE</span>
+    <span id="viewers">시청자 2명</span>
+  </div>
+  <div id="fragViewport">
+    <canvas id="fragmentCanvas" width="1400" height="700"></canvas>
+    <div id="commentLayer"></div>
+  </div>
+  <button id="truthBtn" class="hidden">원본 보기</button>
+  <div id="reveal" class="hidden"></div>
+</div>
+
+<!-- twist (mourning) -->
+<div id="twist" class="hidden"></div>
+
+<!-- system message -->
+<div id="sysMsg" class="hidden"></div>
+
+<!-- comment bar -->
+<div id="commentBar" class="hidden">
+  <div id="micMeter" title="말하는 자의 목소리"><div id="micFill"></div></div>
+  <input id="commentInput" type="text" placeholder="댓글을 남겨 보세요" maxlength="40" autocomplete="off" />
+  <button id="sendBtn">보내기</button>
+  <button id="shareBtn">퍼뜨리기</button>
+</div>
+
+<!-- prologue overlay -->
+<div id="prologue" class="hidden">
+  <div class="prologueText"></div>
+</div>
+
+<!-- start gate -->
+<div id="gate">
+  <div class="gateInner">
+    <h1>설(舌)</h1>
+    <p class="sub">말이 불이 된다.</p>
+    <p class="desc">두 사람이 함께하는 약 4분의 체험입니다.<br />조용한 공간에서, 화면 앞에 나란히 앉아 주세요.</p>
+    <div class="nameRow">
+      <input id="name1" class="nameInput" type="text" maxlength="8" placeholder="참여자 1 이름" autocomplete="off" />
+      <input id="name2" class="nameInput" type="text" maxlength="8" placeholder="참여자 2 이름" autocomplete="off" />
+    </div>
+    <p class="desc small">두 사람 모두 마이크로 말하고, 댓글을 쓸 수 있습니다.</p>
+    <p class="notice">카메라와 마이크를 사용합니다. 영상과 소리는 이 기기 안에서만 처리되며 저장되지 않습니다.</p>
+    <button id="startBtn">입장하기</button>
+    <p id="permMsg" class="perm"></p>
+  </div>
+</div>
+
+<!-- ending overlay -->
+<div id="ending" class="hidden"></div>
+
+<script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

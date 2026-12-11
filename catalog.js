@@ -1898,6 +1898,25 @@ window.GAMES = [
     ]
   },
   {
+    "id": "a-final-seol",
+    "classroom": "A",
+    "round": 5,
+    "title": "설(舌)",
+    "by": "작품 11",
+    "category": "인터랙션",
+    "description": "장화홍련 이야기와 낙화놀이를 엮어, 두 사람이 남긴 말과 댓글이 불씨가 되는 과정을 체험하는 작품.",
+    "controls": "두 사람의 이름을 입력하고 입장해요. 마이크로 말하거나 키보드로 댓글을 쓰고, 원본 보기와 퍼뜨리기를 선택해요.",
+    "path": "games/a/final/seol/index.html",
+    "art": "assets/previews/a-final-seol.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/seol/index.html",
+        "preview": "assets/previews/a-final-seol.jpg"
+      }
+    ]
+  },
+  {
     "id": "a-final-team-04",
     "classroom": "A",
     "round": 5,
