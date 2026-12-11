@@ -1706,107 +1706,11 @@ window.GAMES = [
     ]
   },
   {
-    "id": "a-final-team-01",
-    "classroom": "A",
-    "round": 5,
-    "title": "무궁화 꽃이 피었습니다: 엄마가 오기 전까지",
-    "by": "작품 01",
-    "category": "액션",
-    "description": "술래가 돌아볼 때 멈추며 두 사람이 함께 결승선까지 가는 놀이.",
-    "controls": "카메라 앞에 나란히 서서 술래가 등을 보일 때 움직여요.",
-    "path": "games/a/final/team-01/index.html",
-    "art": "assets/previews/a-final-team-01.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-01/index.html",
-        "preview": "assets/previews/a-final-team-01.jpg"
-      }
-    ],
-    "camera": true
-  },
-  {
-    "id": "a-final-team-02",
-    "classroom": "A",
-    "round": 5,
-    "title": "ICARUS — TOO CLOSE TO THE SUN",
-    "by": "작품 02",
-    "category": "인터랙션",
-    "description": "두 사람이 이카로스의 양쪽 날개가 되어 태양을 향해 날아오르는 작품.",
-    "controls": "함께 뛰어 고도를 조절해요. 키보드 모드에서는 A와 L로 날갯짓해요.",
-    "path": "games/a/final/team-02/index.html",
-    "art": "assets/previews/a-final-team-02.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-02/index.html",
-        "preview": "assets/previews/a-final-team-02.jpg"
-      }
-    ]
-  },
-  {
-    "id": "a-final-team-03",
-    "classroom": "A",
-    "round": 5,
-    "title": "RE : MEMBER : 사라지는 나",
-    "by": "작품 03",
-    "category": "퍼즐",
-    "description": "술래의 시선을 피해 기억 세 조각을 되찾고 출구에 먼저 도착하는 2인 게임.",
-    "controls": "방향키와 WASD로 이동해요. 손동작은 카메라 또는 F와 J로 입력해요.",
-    "path": "games/a/final/team-03/index.html",
-    "art": "assets/previews/a-final-team-03.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-03/index.html",
-        "preview": "assets/previews/a-final-team-03.jpg"
-      }
-    ]
-  },
-  {
-    "id": "a-final-team-04",
-    "classroom": "A",
-    "round": 5,
-    "title": "마법 딱지문",
-    "by": "작품 04",
-    "category": "액션",
-    "description": "상대의 방어 주문을 예측하고 딱지를 뒤집어 먼저 3점을 얻는 대결.",
-    "controls": "기술 이름을 외치거나 버튼으로 선택한 뒤 팔을 아래로 휘둘러요.",
-    "path": "games/a/final/team-04/index.html",
-    "art": "assets/previews/a-final-team-04.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-04/index.html",
-        "preview": "assets/previews/a-final-team-04.jpg"
-      }
-    ]
-  },
-  {
-    "id": "a-final-team-05",
-    "classroom": "A",
-    "round": 5,
-    "title": "티끌모아 태산 — 땅따먹기",
-    "by": "작품 05",
-    "category": "시뮬레이션",
-    "description": "두 사람이 번갈아 땅을 차지하고 과일을 받아 수입을 늘리는 3분 보드게임.",
-    "controls": "방향키나 WASD로 한 칸씩 이동하고, 노동 땅에서는 손으로 과일을 받아요.",
-    "path": "games/a/final/team-05/index.html",
-    "art": "assets/previews/a-final-team-05.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-05/index.html",
-        "preview": "assets/previews/a-final-team-05.jpg"
-      }
-    ]
-  },
-  {
     "id": "a-final-team-06",
     "classroom": "A",
     "round": 5,
     "title": "실뜨기 · 두 손이 풀어야 한다",
-    "by": "작품 06",
+    "by": "작품 01",
     "category": "퍼즐",
     "description": "두 사람이 손동작을 맞춰 4분 안에 실에 얽힌 매듭 열 개를 푸는 협동 놀이.",
     "controls": "카메라에 왼손과 오른손을 보여 주고, 화면의 신호에 맞춰 손을 쥐거나 손가락을 붙여요.",
@@ -1822,11 +1726,88 @@ window.GAMES = [
     "camera": true
   },
   {
+    "id": "a-final-team-01",
+    "classroom": "A",
+    "round": 5,
+    "title": "무궁화 꽃이 피었습니다: 엄마가 오기 전까지",
+    "by": "작품 02",
+    "category": "액션",
+    "description": "술래가 돌아볼 때 멈추며 두 사람이 함께 결승선까지 가는 놀이.",
+    "controls": "카메라 앞에 나란히 서서 술래가 등을 보일 때 움직여요.",
+    "path": "games/a/final/team-01/index.html",
+    "art": "assets/previews/a-final-team-01.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-01/index.html",
+        "preview": "assets/previews/a-final-team-01.jpg"
+      }
+    ],
+    "camera": true
+  },
+  {
+    "id": "a-final-team-12",
+    "classroom": "A",
+    "round": 5,
+    "title": "LAND : 누구의 땅인가?",
+    "by": "작품 03",
+    "category": "시뮬레이션",
+    "description": "두 사람이 영역을 넓히다가 경계가 만나면 땅을 함께 쓸지 결정하는 게임.",
+    "controls": "한 사람은 WASD, 다른 사람은 방향키로 이동해요. 협약 화면에서 각자 선택해요.",
+    "path": "games/a/final/team-12/index.html",
+    "art": "assets/previews/a-final-team-12.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-12/index.html",
+        "preview": "assets/previews/a-final-team-12.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-final-team-10",
+    "classroom": "A",
+    "round": 5,
+    "title": "꼬여야 산다 · Tangled Shapes",
+    "by": "작품 04",
+    "category": "인터랙션",
+    "description": "두 사람의 네 손으로 다섯 가지 도안을 완성하는 실뜨기 작품.",
+    "controls": "손끝을 목표 원에 맞춰 2초간 유지해요. 마우스 체험도 선택할 수 있어요.",
+    "path": "games/a/final/team-10/index.html",
+    "art": "assets/previews/a-final-team-10.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-10/index.html",
+        "preview": "assets/previews/a-final-team-10.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-final-team-02",
+    "classroom": "A",
+    "round": 5,
+    "title": "ICARUS — TOO CLOSE TO THE SUN",
+    "by": "작품 05",
+    "category": "인터랙션",
+    "description": "두 사람이 이카로스의 양쪽 날개가 되어 태양을 향해 날아오르는 작품.",
+    "controls": "함께 뛰어 고도를 조절해요. 키보드 모드에서는 A와 L로 날갯짓해요.",
+    "path": "games/a/final/team-02/index.html",
+    "art": "assets/previews/a-final-team-02.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-02/index.html",
+        "preview": "assets/previews/a-final-team-02.jpg"
+      }
+    ]
+  },
+  {
     "id": "a-final-team-07",
     "classroom": "A",
     "round": 5,
     "title": "졸업까지 2분 30초 · SEOUL ARTS",
-    "by": "작품 07",
+    "by": "작품 06",
     "category": "아케이드",
     "description": "윷판 위에서 수업과 과제를 만나며 2분 30초 안에 졸업에 도전하는 게임.",
     "controls": "윷 던지기 버튼이나 스페이스 키를 누르고 칸마다 나타나는 과제와 퀴즈를 풀어요.",
@@ -1841,24 +1822,42 @@ window.GAMES = [
     ]
   },
   {
-    "id": "a-final-team-08",
+    "id": "a-final-team-03",
     "classroom": "A",
     "round": 5,
-    "title": "팽이 공방 — 손으로 깎는 겨울 팽이",
-    "by": "작품 08",
-    "category": "인터랙션",
-    "description": "겨울 공방에서 손으로 나무 팽이를 깎고 색을 입힌 뒤 연못에서 겨루는 2인 놀이.",
-    "controls": "웹캠에 주먹·가위·보를 보여 도구를 바꾸고, 팽이 표면에 손을 가까이 대서 깎아요.",
-    "path": "games/a/final/team-08/index.html",
-    "art": "assets/previews/a-final-team-08.jpg",
+    "title": "RE : MEMBER : 사라지는 나",
+    "by": "작품 07",
+    "category": "퍼즐",
+    "description": "술래의 시선을 피해 기억 세 조각을 되찾고 출구에 먼저 도착하는 2인 게임.",
+    "controls": "방향키와 WASD로 이동해요. 손동작은 카메라 또는 F와 J로 입력해요.",
+    "path": "games/a/final/team-03/index.html",
+    "art": "assets/previews/a-final-team-03.jpg",
     "versions": [
       {
         "label": "기말 제출본",
-        "path": "games/a/final/team-08/index.html",
-        "preview": "assets/previews/a-final-team-08.jpg"
+        "path": "games/a/final/team-03/index.html",
+        "preview": "assets/previews/a-final-team-03.jpg"
       }
-    ],
-    "camera": true
+    ]
+  },
+  {
+    "id": "a-final-team-11",
+    "classroom": "A",
+    "round": 5,
+    "title": "웃는 얼굴 — 무궁화 꽃이 피었습니다",
+    "by": "작품 08",
+    "category": "인터랙션",
+    "description": "술래의 지령에 맞춰 움직이다 멈춰서 표정을 지으며 꽃에 다가가는 놀이.",
+    "controls": "혼자서는 카메라로 표정을 짓고, 둘이서는 표정과 키보드 이동을 나눠 맡아요.",
+    "path": "games/a/final/team-11/index.html",
+    "art": "assets/previews/a-final-team-11.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-11/index.html",
+        "preview": "assets/previews/a-final-team-11.jpg"
+      }
+    ]
   },
   {
     "id": "a-final-team-09",
@@ -1880,60 +1879,61 @@ window.GAMES = [
     ]
   },
   {
-    "id": "a-final-team-10",
+    "id": "a-final-team-05",
     "classroom": "A",
     "round": 5,
-    "title": "꼬여야 산다 · Tangled Shapes",
+    "title": "티끌모아 태산 — 땅따먹기",
     "by": "작품 10",
-    "category": "인터랙션",
-    "description": "두 사람의 네 손으로 다섯 가지 도안을 완성하는 실뜨기 작품.",
-    "controls": "손끝을 목표 원에 맞춰 2초간 유지해요. 마우스 체험도 선택할 수 있어요.",
-    "path": "games/a/final/team-10/index.html",
-    "art": "assets/previews/a-final-team-10.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-10/index.html",
-        "preview": "assets/previews/a-final-team-10.jpg"
-      }
-    ]
-  },
-  {
-    "id": "a-final-team-11",
-    "classroom": "A",
-    "round": 5,
-    "title": "웃는 얼굴 — 무궁화 꽃이 피었습니다",
-    "by": "작품 11",
-    "category": "인터랙션",
-    "description": "술래의 지령에 맞춰 움직이다 멈춰서 표정을 지으며 꽃에 다가가는 놀이.",
-    "controls": "혼자서는 카메라로 표정을 짓고, 둘이서는 표정과 키보드 이동을 나눠 맡아요.",
-    "path": "games/a/final/team-11/index.html",
-    "art": "assets/previews/a-final-team-11.jpg",
-    "versions": [
-      {
-        "label": "기말 제출본",
-        "path": "games/a/final/team-11/index.html",
-        "preview": "assets/previews/a-final-team-11.jpg"
-      }
-    ]
-  },
-  {
-    "id": "a-final-team-12",
-    "classroom": "A",
-    "round": 5,
-    "title": "LAND : 누구의 땅인가?",
-    "by": "작품 12",
     "category": "시뮬레이션",
-    "description": "두 사람이 영역을 넓히다가 경계가 만나면 땅을 함께 쓸지 결정하는 게임.",
-    "controls": "한 사람은 WASD, 다른 사람은 방향키로 이동해요. 협약 화면에서 각자 선택해요.",
-    "path": "games/a/final/team-12/index.html",
-    "art": "assets/previews/a-final-team-12.jpg",
+    "description": "두 사람이 번갈아 땅을 차지하고 과일을 받아 수입을 늘리는 3분 보드게임.",
+    "controls": "방향키나 WASD로 한 칸씩 이동하고, 노동 땅에서는 손으로 과일을 받아요.",
+    "path": "games/a/final/team-05/index.html",
+    "art": "assets/previews/a-final-team-05.jpg",
     "versions": [
       {
         "label": "기말 제출본",
-        "path": "games/a/final/team-12/index.html",
-        "preview": "assets/previews/a-final-team-12.jpg"
+        "path": "games/a/final/team-05/index.html",
+        "preview": "assets/previews/a-final-team-05.jpg"
       }
     ]
+  },
+  {
+    "id": "a-final-team-04",
+    "classroom": "A",
+    "round": 5,
+    "title": "마법 딱지문",
+    "by": "작품 12",
+    "category": "액션",
+    "description": "상대의 방어 주문을 예측하고 딱지를 뒤집어 먼저 3점을 얻는 대결.",
+    "controls": "기술 이름을 외치거나 버튼으로 선택한 뒤 팔을 아래로 휘둘러요.",
+    "path": "games/a/final/team-04/index.html",
+    "art": "assets/previews/a-final-team-04.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-04/index.html",
+        "preview": "assets/previews/a-final-team-04.jpg"
+      }
+    ]
+  },
+  {
+    "id": "a-final-team-08",
+    "classroom": "A",
+    "round": 5,
+    "title": "팽이 공방 — 손으로 깎는 겨울 팽이",
+    "by": "작품 13",
+    "category": "인터랙션",
+    "description": "겨울 공방에서 손으로 나무 팽이를 깎고 색을 입힌 뒤 연못에서 겨루는 2인 놀이.",
+    "controls": "웹캠에 주먹·가위·보를 보여 도구를 바꾸고, 팽이 표면에 손을 가까이 대서 깎아요.",
+    "path": "games/a/final/team-08/index.html",
+    "art": "assets/previews/a-final-team-08.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/a/final/team-08/index.html",
+        "preview": "assets/previews/a-final-team-08.jpg"
+      }
+    ],
+    "camera": true
   }
 ];
