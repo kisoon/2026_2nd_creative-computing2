@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>대왕 한정선 차지하기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>대왕 한정선 차지하기</h1>
+    <p class="subtitle">모래 뺏기 놀이를 재해석한 2인 게임</p>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="game" aria-label="대왕 한정선 게임 화면"></canvas>
+
+      <div class="turn-badge p1" id="turnBadge">1P 차례</div>
+
+      <div class="scoop-hud" id="scoopHud">
+        <div class="scoop-top">
+          <span>퍼낼 양</span>
+          <span class="scoop-value" id="scoopValue">0</span>
+        </div>
+        <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div></div>
+        <div class="scoop-hint" id="scoopHint">누르고 끌어서 퍼낼 양을 정하세요</div>
+      </div>
+
+      <div class="overlay hidden" id="overlay">
+        <div class="card">
+          <h2 id="overlayTitle"></h2>
+          <p id="overlayText"></p>
+          <button type="button" id="restartBtn">다시 하기</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="rules">
+      <h2>게임 방법</h2>
+      <ul>
+        <li>두 사람이 번갈아 가며 가운데의 <strong>대왕 한정선(딸기 모찌)</strong>을 스푼으로 퍼냅니다.</li>
+        <li>마우스를 <strong>누른 채 끌어서</strong> 퍼낼 양을 정하고, 놓으면 그만큼 퍼냅니다.</li>
+        <li>너무 많이 퍼내 <strong>깃발이 쓰러지면</strong> 퍼낸 사람이 패배합니다.</li>
+        <li>상대가 <strong>대왕 한정선을 차지</strong>합니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카메라 진단 · 등잔 밑이 어둡다</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #151c24;
+      --line: rgba(217, 179, 108, 0.28);
+      --gold: #f0d49a;
+      --text: #f4ead7;
+      --muted: #a9a08f;
+      --red: #ef7b67;
+      --green: #7fc8a9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 10%, rgba(217,179,108,0.08), transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: "AppleMyungjo", "Batang", serif;
+      font-size: 34px;
+      color: var(--gold);
+    }
+    p { line-height: 1.7; color: var(--muted); font-size: 13px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+    button {
+      padding: 11px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #f0d49a, #c9a25a);
+      color: #1b130a;
+      border-color: #f0d49a;
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    video {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 4 / 3;
+      margin: 18px 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #05070a;
+      object-fit: cover;
+    }
+    pre {
+      margin: 18px 0;
+      padding: 18px;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--text);
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .hint {
+      padding: 14px 16px;
+      border-left: 3px solid var(--gold);
+      background: rgba(217,179,108,0.06);
+      border-radius: 0 10px 10px 0;
+    }
+    .ok { color: var(--green); }
+    .bad { color: var(--red); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>카메라 진단</h1>
+    <p>
+      이 페이지는 게임과 무관하게 <strong>브라우저의 카메라 권한·장치 상태</strong>만 확인합니다.
+      게임에서 카메라가 안 될 때, 문제가 권한/장치인지 게임 코드인지 분리하기 위한 페이지입니다.
+    </p>
+
+    <div class="actions">
+      <button id="start" class="primary" type="button">카메라 테스트 시작</button>
+      <button id="stop" type="button" disabled>중지</button>
+      <button id="copy" type="button">로그 복사</button>
+    </div>
+
+    <video id="preview" autoplay playsinline muted></video>
+    <pre id="log">대기 중...</pre>
+
+    <p class="hint">
+      권한 허용 창이 뜨면 <strong>허용</strong>을 눌러 주세요.
+      <code>NotAllowedError: Permission denied</code>가 나오면 브라우저 사이트 권한 또는
+      macOS 시스템 설정 → 개인정보 보호 및 보안 → 카메라에서 사용 중인 브라우저를 허용해야 합니다.
+      OpenCode 인앱 브라우저에서는 차단될 수 있으므로 Chrome/Safari에서도 확인해 보세요.
+    </p>
+  </main>
+
+  <script>
+    const startBtn = document.getElementById('start');
+    const stopBtn = document.getElementById('stop');
+    const copyBtn = document.getElementById('copy');
+    const video = document.getElementById('preview');
+    const logEl = document.getElementById('log');
+    let stream = null;
+
+    function resetLog() {
+      logEl.textContent = '';
+    }
+
+    function log(label, value) {
+      const line = `[${label}] ${value}`;
+      logEl.textContent += (logEl.textContent ? '\n' : '') + line;
+    }
+
+    function stopStream() {
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+    }
+
+    async function runTest() {
+      stopStream();
+      resetLog();
+
+      log('URL', location.href);
+      log('isSecureContext', window.isSecureContext ? 'true (정상)' : 'false (localhost/HTTPS 필요)');
+      log('navigator.mediaDevices', !!navigator.mediaDevices);
+      log('getUserMedia', !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia));
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        log('결과', '이 브라우저에서는 카메라 API를 사용할 수 없습니다.');
+        return;
+      }
+
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoInputs = devices.filter((d) => d.kind === 'videoinput');
+        log('videoinput 개수', videoInputs.length);
+        videoInputs.forEach((d, i) => {
+          log(`videoinput[${i}]`, d.label || '(권한 없음 또는 라벨 숨김)');
+        });
+        if (videoInputs.length === 0) {
+          log('결과', '카메라 장치가 감지되지 않았습니다. 웹캠 연결을 확인하세요.');
+        }
+      } catch (e) {
+        log('enumerateDevices 오류', `${e.name}: ${e.message}`);
+      }
+
+      try {
+        const status = await navigator.permissions.query({ name: 'camera' });
+        log('camera permission', status.state);
+        if (status.state === 'denied') {
+          log('힌트', '브라우저가 카메라 권한을 차단한 상태입니다. 사이트 설정/시스템 설정을 확인하세요.');
+        }
+      } catch (e) {
+        log('permissions.query 오류', `${e.name}: ${e.message} (Safari 등에서 미지원일 수 있음)`);
+      }
+
+      try {
+        log('getUserMedia', '요청 중...');
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        log('getUserMedia', '성공');
+        const track = stream.getVideoTracks()[0];
+        if (track) {
+          log('track.label', track.label);
+          log('track.readyState', track.readyState);
+          if (track.getSettings) {
+            log('track.settings', JSON.stringify(track.getSettings()));
+          }
+        }
+        video.srcObject = stream;
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+      } catch (e) {
+        log('getUserMedia', `${e.name}: ${e.message}`);
+        if (e.name === 'NotAllowedError') {
+          log('결과', '카메라 권한이 거부되었습니다. 브라우저 사이트 권한과 macOS 시스템 설정을 확인하세요.');
+        } else if (e.name === 'NotFoundError') {
+          log('결과', '카메라 장치를 찾을 수 없습니다.');
+        } else if (e.name === 'NotReadableError') {
+          log('결과', '다른 앱이 카메라를 사용 중이거나 읽을 수 없습니다.');
+        } else if (e.name === 'SecurityError') {
+          log('결과', '보안 컨텍스트 문제입니다. localhost 또는 HTTPS에서 실행하세요.');
+        }
+      }
+    }
+
+    startBtn.addEventListener('click', runTest);
+    stopBtn.addEventListener('click', stopStream);
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(logEl.textContent);
+        copyBtn.textContent = '복사됨';
+        setTimeout(() => { copyBtn.textContent = '로그 복사'; }, 1200);
+      } catch (e) {
+        log('클립보드 오류', `${e.name}: ${e.message}`);
+      }
+    });
+
+    window.addEventListener('beforeunload', stopStream);
+  </script>
+</body>
+</html>

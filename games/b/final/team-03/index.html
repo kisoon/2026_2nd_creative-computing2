@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>닭치고 종강 : 교수님, 무릎 꿇으시죠</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scene">
+    <!-- 강의실 배경 -->
+    <div class="wall"></div>
+    <div class="floor"></div>
+    <div class="blackboard">
+      <span class="chalk-title">오늘의 수업</span>
+      <span class="chalk-sub">닭치고 종강</span>
+      <span class="chalk-sub2">교수님, 무릎 꿇으시죠</span>
+      <span class="chalk-doodle">✿</span>
+    </div>
+    <div class="window win-left"><i></i><i></i></div>
+    <div class="window win-right"><i></i><i></i></div>
+    <div class="desk desk-l"></div>
+    <div class="desk desk-r"></div>
+    <div class="lamp lamp-1"></div>
+    <div class="lamp lamp-2"></div>
+
+    <!-- 응원단 -->
+    <div class="crowd" id="crowdProf"></div>
+    <div class="crowd" id="crowdStud"></div>
+
+    <!-- 링과 캐릭터 -->
+    <div class="arena">
+      <div class="ring" id="ring">
+        <div class="ring-rim"></div>
+        <div class="ring-mat"></div>
+        <div class="ring-dashes"></div>
+        <div class="ring-caption">닭싸움</div>
+
+        <!-- 교수 -->
+        <div class="fighter prof" id="profFighter">
+          <div class="shadow"></div>
+          <div class="dizzy"><i></i><i></i><i></i></div>
+          <div class="bubble" id="profBubble"></div>
+          <div class="flip">
+            <div class="char" id="profChar">
+              <div class="bob"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 학생 -->
+        <div class="fighter stud" id="studFighter">
+          <div class="shadow"></div>
+          <div class="dizzy"><i></i><i></i><i></i></div>
+          <div class="bubble" id="studBubble"></div>
+          <div class="flip">
+            <div class="char" id="studChar">
+              <div class="bob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud hud-prof">
+      <div class="hud-head">
+        <span class="hud-name">교수</span>
+        <span class="hud-hp" id="profHpText">100</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill" id="profHpFill"></div></div>
+      <div class="pips" id="profPips"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hud-status" id="profStatus">방어 0 / 5</div>
+    </div>
+
+    <div class="hud hud-stud">
+      <div class="hud-head">
+        <span class="hud-name">학생</span>
+        <span class="hud-hp" id="studHpText">100</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill" id="studHpFill"></div></div>
+      <div class="hud-status" id="studStatus">킥 준비</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- 게임 설명 (시작 화면) -->
+    <div class="overlay intro-overlay" id="introOverlay">
+      <div class="card intro-card">
+        <div class="intro-head">
+          <div class="card-emoji">🐔</div>
+          <h1>닭치고 종강</h1>
+          <p class="intro-tagline">교수님, 무릎 꿇으시죠</p>
+        </div>
+
+        <div class="intro-body" id="introBody">
+          <section class="intro-section">
+            <h2>📖 스토리</h2>
+            <p>종강을 앞둔 마지막 수업 날. 교수님은 오늘도 조용히 ‘F’를 준비하며 강의실로 들어오신다.</p>
+            <p>하지만 학생은 벼르고 있었다. “오늘은 꼭 교수님의 정강이를 차고, 당당히 종강을 받아내겠다!”</p>
+            <p>강의실 한가운데 링 위에서 교수와 학생의 마지막 닭싸움이 시작된다.<br />
+              이기면 종강, 지면 재수강. <b>교수님, 무릎 꿇으시죠!</b></p>
+          </section>
+
+          <section class="intro-section">
+            <h2>🎮 게임 진행 방법</h2>
+            <ul class="rule-list">
+              <li><b>붙어야 통한다!</b> 상대와 가까이 붙어 있을 때만 공격이 명중한다.</li>
+              <li><b>학생</b>이 <b>Enter</b>로 정강이를 차면 교수 HP가 <b>−10</b>.</li>
+              <li><b>교수</b>는 <b>Q를 누르고 있는 동안 계속 방어</b>한다. 방어 중에는 학생의 킥이 통하지 않는다.</li>
+              <li>교수가 <b>방어 5회</b>를 성공하면 <b>공격권 1회</b>를 얻는다. <b>Q를 떼고 E</b>를 누르면 학생 HP <b>−80</b>.</li>
+              <li><b>링 밖으로 나가면</b> 휘청하며 넘어져 <b>HP −10</b>. 링 안에서 균형을 잡아라!</li>
+              <li>교수 HP 0 → <b>아이고, 종강이야!</b> / 학생 HP 0 → <b>재수강이다!</b></li>
+            </ul>
+          </section>
+
+          <section class="intro-section">
+            <h2>⌨️ 조작 키</h2>
+            <div class="key-grid">
+              <div class="key-guide">
+                <h3 class="prof">교수</h3>
+                <div class="key-row"><span>좌우</span><kbd>A</kbd><kbd>D</kbd></div>
+                <div class="key-row"><span>앞뒤</span><kbd>W</kbd><kbd>S</kbd></div>
+                <div class="key-row"><span>방어</span><kbd>Q</kbd><em>누르고 있는 동안</em></div>
+                <div class="key-row"><span>공격</span><kbd>E</kbd><em>공격권 필요</em></div>
+              </div>
+              <div class="key-guide">
+                <h3 class="stud">학생</h3>
+                <div class="key-row"><span>좌우</span><kbd>←</kbd><kbd>→</kbd></div>
+                <div class="key-row"><span>앞뒤</span><kbd>↑</kbd><kbd>↓</kbd></div>
+                <div class="key-row"><span>공격</span><kbd>Enter</kbd><em>정강이 킥</em></div>
+              </div>
+            </div>
+            <p class="key-footnote">한글 자판 상태에서도 같은 위치의 키로 조작할 수 있어요.</p>
+          </section>
+
+          <div class="end-note">설명을 모두 읽었다면, 이제 링 위로 올라갈 준비가 되었다! 🐔</div>
+        </div>
+
+        <div class="intro-foot">
+          <div class="intro-hint" id="introHint">아래로 스크롤해서 설명을 끝까지 읽어주세요.</div>
+          <button id="introStartBtn" class="start-btn" type="button" disabled>설명을 다 읽으면 시작</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 엔딩 화면 -->
+    <div class="ending hidden" id="endingOverlay">
+      <div class="ending-split" id="endingSplit">
+        <div class="ending-divider"></div>
+
+        <section class="cam-pane prof-pane" id="profPane">
+          <div class="ending-figure prof" id="profEndingChar"></div>
+          <div class="pane-shade"></div>
+          <div class="fx-layer" id="profFx"></div>
+          <div class="pane-label prof">교수</div>
+          <div class="ending-bubble" id="profEndingBubble"></div>
+        </section>
+
+        <section class="cam-pane stud-pane" id="studPane">
+          <div class="ending-figure stud" id="studEndingChar"></div>
+          <div class="pane-shade"></div>
+          <div class="fx-layer" id="studFx"></div>
+          <div class="party-crowd" id="partyCrowd"></div>
+          <div class="pane-label stud">학생</div>
+          <div class="ending-bubble" id="studEndingBubble"></div>
+        </section>
+      </div>
+
+      <div class="ending-bar">
+        <div class="ending-result" id="endingTitle">결과</div>
+        <div class="ending-actions">
+          <button class="start-btn" id="endingRestart" type="button">다시 시작 (Space)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-bar">
+      <span class="chip prof-chip">교수 · A/D 좌우 · W/S 앞뒤 · Q 방어 · E 공격</span>
+      <span class="chip stud-chip">학생 · ←/→ 좌우 · ↑/↓ 앞뒤 · Enter 킥</span>
+      <span class="chip tip-chip">TIP · 상대와 붙어야 공격!</span>
+    </div>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

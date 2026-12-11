@@ -1,0 +1,14 @@
+# B반 · 기말 결과물
+
+[갤러리에서 기말 작품 8개 보기](https://kisoon.github.io/2026_2nd_creative-computing2/?class=B&round=5#collection)
+
+| 번호 | 작품 | 소개 | 프리뷰 | 실행 |
+| --- | --- | --- | --- | --- |
+| 작품 01 | 당겨 | 두 사람이 줄다리기로 겨루는 HEART TUG. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-01"><img src="../../../assets/previews/b-final-team-01.jpg" alt="당겨 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-01) |
+| 작품 02 | 한정선 하나 주면 안 잡아먹지 | 가운데 꽂힌 깃발이 쓰러지지 않게 두 사람이 번갈아 한정선을 떠내는 놀이. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-02"><img src="../../../assets/previews/b-final-team-02.jpg" alt="한정선 하나 주면 안 잡아먹지 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-02) |
+| 작품 03 | 닭치고 종강 : 교수님, 무릎 꿇으시죠. | 교수님과 닭싸움을 벌이는 종강 대결. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-03"><img src="../../../assets/previews/b-final-team-03.jpg" alt="닭치고 종강 : 교수님, 무릎 꿇으시죠. 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-03) |
+| 작품 04 | 멈추면 끝 | 사람이 팽이가 되어 회전을 이어가는 대결. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-04"><img src="../../../assets/previews/b-final-team-04.jpg" alt="멈추면 끝 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-04) |
+| 작품 05 | 떡 하나 주면 안 잡아먹지 | 떡을 던져 호랑이를 막고 줄다리기로 탈출하는 오누이의 이야기. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-05"><img src="../../../assets/previews/b-final-team-05.jpg" alt="떡 하나 주면 안 잡아먹지 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-05) |
+| 작품 07 | 등잔 밑이 어둡다 | 어둠 속에서 말을 옮기며 상대의 왕을 찾는 4×4 고누. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-07"><img src="../../../assets/previews/b-final-team-07.jpg" alt="등잔 밑이 어둡다 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-07) |
+| 작품 08 | 해와 달이 된 오누이 | 해와 달이 된 오누이 이야기를 숨바꼭질로 옮긴 게임. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-08"><img src="../../../assets/previews/b-final-team-08.jpg" alt="해와 달이 된 오누이 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-08) |
+| 작품 09 | 교수님 눈을 피했습니다. | 대학 강의실에서 교수님의 시선을 피하는 무궁화 꽃이 피었습니다 놀이. | <a href="https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-09"><img src="../../../assets/previews/b-final-team-09.jpg" alt="교수님 눈을 피했습니다. 실행 화면" width="160"></a> | [실행](https://kisoon.github.io/2026_2nd_creative-computing2/play.html?game=b-final-team-09) |

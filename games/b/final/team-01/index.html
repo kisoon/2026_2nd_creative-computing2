@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>줄다리기 타이쿤 — HEART TUG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">
+        <span class="logo-badge">줄</span>
+        <div>
+          <p class="kicker">HANOK FESTIVAL TYCOON</p>
+          <h1>줄다리기 타이쿤</h1>
+        </div>
+      </div>
+      <div class="match">
+        <span class="phase" id="phaseLabel">대기 중</span>
+        <span class="timer" id="timer">3:00</span>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" type="button">소리 끄기</button>
+      </div>
+    </header>
+
+    <main class="game">
+      <section class="team-panel team-left" id="cardP1" aria-label="서편 플레이어 1">
+        <div class="team-head">
+          <span class="dot" id="dotP1"></span>
+          <span class="pname">서편</span>
+          <span class="pside">P1</span>
+        </div>
+        <div class="score-row">
+          <span class="score-icon">★</span>
+          <strong id="blinksP1">0</strong>
+          <span class="score-unit">점</span>
+        </div>
+        <div class="team-meta">
+          <span>Lv.<b id="levelP1">1</b></span>
+          <span>동료 <b id="teamP1">1</b>명</span>
+        </div>
+        <div class="progress-bar"><i id="progP1"></i></div>
+        <p class="next-label" id="nextP1">다음 동료까지 30점</p>
+        <div class="combo-badge" id="comboP1">COMBO ×2</div>
+        <div class="roster" id="rosterP1" aria-hidden="true">
+          <span class="slot filled"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+        </div>
+        <div class="status-row">
+          <span id="rateLabelP1">하트</span>
+          <b id="rateP1">대기</b>
+        </div>
+        <p class="pface" id="faceP1">카메라 대기</p>
+      </section>
+
+      <section class="arena" id="arena" aria-label="줄다리기 무대">
+        <div class="tug" id="tug">
+          <svg class="scene-bg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#141f3a" />
+                <stop offset="0.44" stop-color="#3b3458" />
+                <stop offset="0.72" stop-color="#a05f6e" />
+                <stop offset="1" stop-color="#f0a56e" />
+              </linearGradient>
+              <radialGradient id="moonGlow">
+                <stop offset="0" stop-color="#fff0c6" />
+                <stop offset="0.5" stop-color="#ffd98c" />
+                <stop offset="1" stop-color="#f0b25e" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3a4b63" />
+                <stop offset="1" stop-color="#223148" />
+              </linearGradient>
+              <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a3a4f" />
+                <stop offset="1" stop-color="#162334" />
+              </linearGradient>
+              <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7a4c2b" />
+                <stop offset="1" stop-color="#3c2517" />
+              </linearGradient>
+            </defs>
+
+            <rect width="1000" height="520" fill="url(#sky)" />
+            <circle cx="800" cy="112" r="150" fill="url(#moonGlow)" opacity="0.55" />
+            <circle cx="800" cy="112" r="44" fill="#ffe9b5" />
+
+            <g fill="#fff4cf" opacity="0.7">
+              <circle cx="120" cy="72" r="2" />
+              <circle cx="215" cy="120" r="1.6" />
+              <circle cx="330" cy="60" r="2" />
+              <circle cx="470" cy="92" r="1.8" />
+              <circle cx="585" cy="48" r="2" />
+              <circle cx="680" cy="128" r="1.4" />
+              <circle cx="920" cy="60" r="1.8" />
+              <circle cx="960" cy="160" r="1.5" />
+            </g>
+
+            <g fill="#fff4cf" opacity="0.12">
+              <path d="M70 130 q40 -26 90 -6 q34 -22 78 0 q28 14 24 30 H40 q-10 -14 30 -24Z" />
+              <path d="M610 90 q30 -20 70 -4 q26 -16 60 0 q22 10 18 24 H580 q-8 -12 30 -20Z" />
+            </g>
+
+            <path d="M0 330 L120 250 L220 315 L340 225 L470 320 L600 245 L730 330 L850 255 L960 320 L1000 290 L1000 520 L0 520Z" fill="url(#mtnFar)" />
+            <path d="M0 380 L150 310 L290 380 L430 295 L560 385 L700 325 L840 395 L960 335 L1000 370 L1000 520 L0 520Z" fill="url(#mtnNear)" />
+
+            <!-- 왼쪽 한옥 -->
+            <g>
+              <path d="M-30 300 Q50 238 180 238 Q310 238 390 300 L390 330 L-30 330Z" fill="#2a1c22" />
+              <path d="M-40 300 Q60 260 180 258 Q300 260 400 300" fill="none" stroke="#120c12" stroke-width="10" stroke-linecap="round" />
+              <path d="M-20 330 L-20 420 L360 420 L360 330 Z" fill="#3c2a25" />
+              <rect x="18" y="348" width="74" height="44" rx="3" fill="#ffbf69" opacity="0.75" />
+              <rect x="122" y="348" width="74" height="44" rx="3" fill="#ffbf69" opacity="0.55" />
+              <rect x="226" y="348" width="74" height="44" rx="3" fill="#ffbf69" opacity="0.7" />
+              <path d="M18 392 h74 M122 392 h74 M226 392 h74" stroke="#5a3a25" stroke-width="4" />
+              <path d="M-20 420 L360 420" stroke="#1a1010" stroke-width="8" />
+            </g>
+
+            <!-- 오른쪽 한옥 -->
+            <g>
+              <path d="M610 300 Q690 238 820 238 Q950 238 1030 300 L1030 330 L610 330Z" fill="#2a1c22" />
+              <path d="M600 300 Q700 260 820 258 Q940 260 1040 300" fill="none" stroke="#120c12" stroke-width="10" stroke-linecap="round" />
+              <path d="M640 330 L640 420 L1020 420 L1020 330 Z" fill="#3c2a25" />
+              <rect x="666" y="348" width="74" height="44" rx="3" fill="#ffbf69" opacity="0.7" />
+              <rect x="770" y="348" width="74" height="44" rx="3" fill="#ffbf69" opacity="0.55" />
+              <rect x="874" y="348" width="74" height="44" rx="3" fill="#ffbf69" opacity="0.75" />
+              <path d="M666 392 h74 M770 392 h74 M874 392 h74" stroke="#5a3a25" stroke-width="4" />
+              <path d="M640 420 L1020 420" stroke="#1a1010" stroke-width="8" />
+            </g>
+
+            <!-- 축제 무대 -->
+            <path d="M30 430 L970 430 L1000 520 L0 520 Z" fill="url(#deck)" />
+            <path d="M60 430 L940 430 L910 402 L90 402 Z" fill="#8a5a32" />
+            <g stroke="#5a3a22" stroke-width="2" opacity="0.55">
+              <path d="M120 402 L105 520" />
+              <path d="M240 402 L235 520" />
+              <path d="M360 402 L365 520" />
+              <path d="M480 402 L495 520" />
+              <path d="M600 402 L625 520" />
+              <path d="M720 402 L755 520" />
+              <path d="M840 402 L880 520" />
+            </g>
+
+            <!-- 등불 -->
+            <g>
+              <path d="M-20 60 Q200 150 500 150 Q800 150 1020 60" fill="none" stroke="#2a1c22" stroke-width="2" />
+              <g fill="#ff9f5c">
+                <circle cx="110" cy="112" r="7" />
+                <circle cx="250" cy="132" r="7" />
+                <circle cx="390" cy="144" r="7" />
+                <circle cx="500" cy="148" r="7" />
+                <circle cx="610" cy="144" r="7" />
+                <circle cx="750" cy="132" r="7" />
+                <circle cx="890" cy="112" r="7" />
+              </g>
+              <g fill="#ffcf88" opacity="0.35">
+                <circle cx="110" cy="112" r="15" />
+                <circle cx="250" cy="132" r="15" />
+                <circle cx="390" cy="144" r="15" />
+                <circle cx="500" cy="148" r="15" />
+                <circle cx="610" cy="144" r="15" />
+                <circle cx="750" cy="132" r="15" />
+                <circle cx="890" cy="112" r="15" />
+              </g>
+            </g>
+
+            <!-- 장대 등불 -->
+            <g fill="#2a1c22">
+              <rect x="104" y="330" width="8" height="104" rx="3" />
+              <rect x="888" y="330" width="8" height="104" rx="3" />
+            </g>
+            <g>
+              <circle cx="108" cy="330" r="18" fill="#ff8b5a" />
+              <circle cx="108" cy="330" r="10" fill="#ffd28a" />
+              <circle cx="892" cy="330" r="18" fill="#ff8b5a" />
+              <circle cx="892" cy="330" r="10" fill="#ffd28a" />
+            </g>
+          </svg>
+
+          <div class="goal-zone gl" aria-hidden="true"></div>
+          <div class="goal-zone gr" aria-hidden="true"></div>
+          <span class="end-label el1">서편</span>
+          <span class="end-label el2">동편</span>
+
+          <div class="rope-line" id="ropeLine" aria-hidden="true">
+            <div class="tug-track"></div>
+            <div class="tug-side l" id="tugL"></div>
+            <div class="tug-side r" id="tugR"></div>
+            <div class="center-line"></div>
+            <div class="rope" id="rope">
+              <span class="knot"></span>
+            </div>
+          </div>
+
+          <div class="puller puller-left" id="pullerLeft" aria-hidden="true">
+            <div class="puller-inner">
+              <svg class="puller-svg" viewBox="0 0 200 240">
+                <ellipse cx="100" cy="232" rx="62" ry="10" fill="rgba(0,0,0,.28)" />
+                <path d="M78 176 C74 198 68 216 60 228 L86 234 C94 216 98 196 100 180 Z" fill="#f7e8c8" stroke="#b58a54" stroke-width="2" />
+                <path d="M60 228 L86 234 L92 240 L66 240 Z" fill="#3a2617" />
+                <path d="M108 176 C112 196 118 214 128 228 L152 222 C144 204 138 188 132 178 Z" fill="#fff2d8" stroke="#b58a54" stroke-width="2" />
+                <path d="M128 228 L152 222 L158 230 L134 237 Z" fill="#3a2617" />
+                <path d="M64 118 C48 138 50 164 64 184 L136 186 C150 162 150 136 134 116 Z" fill="var(--hanbok)" stroke="var(--hanbok-dark)" stroke-width="3" />
+                <path d="M72 126 C86 142 112 144 126 124 L122 114 C108 130 88 130 76 118 Z" fill="#fff7e6" />
+                <path d="M62 166 L138 170 L136 184 L60 180 Z" fill="#e0b45e" />
+                <path d="M62 166 L138 170" stroke="#a2762c" stroke-width="2" />
+                <path d="M82 138 C112 130 146 134 176 138" stroke="var(--hanbok)" stroke-width="24" stroke-linecap="round" fill="none" />
+                <path d="M82 138 C112 130 146 134 176 138" stroke="var(--hanbok-light)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.5" />
+                <path d="M98 156 C126 152 152 146 176 138" stroke="var(--hanbok)" stroke-width="24" stroke-linecap="round" fill="none" />
+                <path d="M98 156 C126 152 152 146 176 138" stroke="var(--hanbok-light)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.45" />
+                <circle cx="179" cy="138" r="12" fill="#f3cba6" stroke="#a9744e" stroke-width="2" />
+                <circle cx="189" cy="137" r="8" fill="#f3cba6" stroke="#a9744e" stroke-width="2" />
+                <circle cx="78" cy="76" r="45" fill="#f6d2b0" />
+                <ellipse cx="36" cy="78" rx="6" ry="9" fill="#e7b78f" />
+                <path d="M32 74 C28 36 52 22 78 28 C108 32 124 54 120 80 L106 84 C110 56 94 42 74 46 C56 50 46 62 50 84 Z" fill="#241a14" />
+                <circle cx="55" cy="30" r="12" fill="#241a14" />
+                <path d="M43 48 C60 34 84 36 100 50" stroke="#e0b45e" stroke-width="4" fill="none" />
+                <ellipse cx="92" cy="72" rx="6" ry="8" fill="#241a14" />
+                <circle cx="94" cy="69" r="2" fill="#fff" />
+                <ellipse cx="68" cy="72" rx="5" ry="7" fill="#241a14" />
+                <circle cx="70" cy="69" r="1.6" fill="#fff" />
+                <path d="M86 59 q8 -4 14 0" stroke="#241a14" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M62 59 q6 -4 12 0" stroke="#241a14" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M76 92 q8 7 16 0" stroke="#8c4a3a" stroke-width="3" fill="none" stroke-linecap="round" />
+                <circle cx="58" cy="86" r="7" fill="#f08f7e" opacity="0.35" />
+                <circle cx="102" cy="86" r="6" fill="#f08f7e" opacity="0.3" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="puller puller-right" id="pullerRight" aria-hidden="true">
+            <div class="puller-inner">
+              <svg class="puller-svg" viewBox="0 0 200 240">
+                <ellipse cx="100" cy="232" rx="62" ry="10" fill="rgba(0,0,0,.28)" />
+                <path d="M78 176 C74 198 68 216 60 228 L86 234 C94 216 98 196 100 180 Z" fill="#f7e8c8" stroke="#b58a54" stroke-width="2" />
+                <path d="M60 228 L86 234 L92 240 L66 240 Z" fill="#3a2617" />
+                <path d="M108 176 C112 196 118 214 128 228 L152 222 C144 204 138 188 132 178 Z" fill="#fff2d8" stroke="#b58a54" stroke-width="2" />
+                <path d="M128 228 L152 222 L158 230 L134 237 Z" fill="#3a2617" />
+                <path d="M64 118 C48 138 50 164 64 184 L136 186 C150 162 150 136 134 116 Z" fill="var(--hanbok)" stroke="var(--hanbok-dark)" stroke-width="3" />
+                <path d="M72 126 C86 142 112 144 126 124 L122 114 C108 130 88 130 76 118 Z" fill="#fff7e6" />
+                <path d="M62 166 L138 170 L136 184 L60 180 Z" fill="#e0b45e" />
+                <path d="M62 166 L138 170" stroke="#a2762c" stroke-width="2" />
+                <path d="M82 138 C112 130 146 134 176 138" stroke="var(--hanbok)" stroke-width="24" stroke-linecap="round" fill="none" />
+                <path d="M82 138 C112 130 146 134 176 138" stroke="var(--hanbok-light)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.5" />
+                <path d="M98 156 C126 152 152 146 176 138" stroke="var(--hanbok)" stroke-width="24" stroke-linecap="round" fill="none" />
+                <path d="M98 156 C126 152 152 146 176 138" stroke="var(--hanbok-light)" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.45" />
+                <circle cx="179" cy="138" r="12" fill="#f3cba6" stroke="#a9744e" stroke-width="2" />
+                <circle cx="189" cy="137" r="8" fill="#f3cba6" stroke="#a9744e" stroke-width="2" />
+                <circle cx="78" cy="76" r="45" fill="#f6d2b0" />
+                <ellipse cx="36" cy="78" rx="6" ry="9" fill="#e7b78f" />
+                <path d="M32 74 C28 36 52 22 78 28 C108 32 124 54 120 80 L106 84 C110 56 94 42 74 46 C56 50 46 62 50 84 Z" fill="#241a14" />
+                <circle cx="55" cy="30" r="12" fill="#241a14" />
+                <path d="M43 48 C60 34 84 36 100 50" stroke="#e0b45e" stroke-width="4" fill="none" />
+                <ellipse cx="92" cy="72" rx="6" ry="8" fill="#241a14" />
+                <circle cx="94" cy="69" r="2" fill="#fff" />
+                <ellipse cx="68" cy="72" rx="5" ry="7" fill="#241a14" />
+                <circle cx="70" cy="69" r="1.6" fill="#fff" />
+                <path d="M86 59 q8 -4 14 0" stroke="#241a14" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M62 59 q6 -4 12 0" stroke="#241a14" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M76 92 q8 7 16 0" stroke="#8c4a3a" stroke-width="3" fill="none" stroke-linecap="round" />
+                <circle cx="58" cy="86" r="7" fill="#f08f7e" opacity="0.35" />
+                <circle cx="102" cy="86" r="6" fill="#f08f7e" opacity="0.3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="join-toast hidden" id="joinToast">
+          <span class="join-icon">✦</span>
+          <span id="joinToastText">새 동료 합류!</span>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="tl-seg" style="flex: 60"><i></i><span>워밍업</span></div>
+          <div class="tl-seg" style="flex: 60"><i></i><span>스피드</span></div>
+          <div class="tl-seg" style="flex: 60"><i></i><span>파이널</span></div>
+        </div>
+
+        <div class="banner" id="banner">
+          <b id="bannerTitle"></b>
+          <span id="bannerSub"></span>
+        </div>
+        <div class="countdown" id="countdown"></div>
+
+        <div class="blink-event hidden" id="blinkEvent">
+          <div class="blink-card">
+            <p class="blink-kicker" id="eventKicker">BLINK CHANCE · 지금!</p>
+            <div class="blink-emoji" id="eventEmoji">👀</div>
+            <h3 class="blink-title" id="eventTitle">지금 눈을 깜빡이세요!</h3>
+            <p class="blink-sub" id="blinkSub">많이 깜빡일수록 점수가 올라갑니다!</p>
+            <div class="blink-players">
+              <span id="blinkP1">서편 · 0회</span>
+              <span id="blinkP2">동편 · 0회</span>
+            </div>
+            <div class="blink-bar"><i id="blinkBar"></i></div>
+          </div>
+        </div>
+
+        <div class="manual hidden" id="manual">
+          <div class="manual-card">
+            <div class="manual-page" id="manualPage1">
+              <p class="manual-kicker">HOW TO PLAY · 1 / 2</p>
+              <h3 class="manual-title">이렇게 해요</h3>
+              <div class="manual-list">
+                <div>
+                  <span>🤲</span>
+                  <p>하트를 만들고 빠르게 깨면 당김<br /><b>연속으로 깨면 콤보 보너스!</b></p>
+                </div>
+                <div>
+                  <span>👀</span>
+                  <p>깜빡임·함성 찬스가 불시에 등장<br /><b>많이 할수록 점수 UP</b></p>
+                </div>
+                <div>
+                  <span>👥</span>
+                  <p>30점마다 새 동료가 합류<br /><b>3분 뒤 줄 위치로 승부!</b></p>
+                </div>
+              </div>
+              <button id="manualNext" class="primary" type="button">다음 · 손하트 테스트</button>
+              <p class="manual-hint"><kbd>SPACE</kbd> 다음 페이지로</p>
+            </div>
+
+            <div class="manual-page hidden" id="manualPage2">
+              <p class="manual-kicker">HEART TEST · 2 / 2</p>
+              <h3 class="manual-title">손하트 인식 테스트</h3>
+              <p class="manual-test-sub">
+                두 사람 모두 손으로 하트를 만들어 주세요.<br />
+                둘 다 인식되면 자동으로 게임이 시작됩니다.
+              </p>
+              <div class="test-status">
+                <span id="testP1">서편 · 하트 필요</span>
+                <span id="testP2">동편 · 하트 필요</span>
+              </div>
+              <div class="test-bar"><i id="testBar"></i></div>
+              <p class="manual-hint" id="testHint">
+                아래 카메라 화면에서 두 사람의 하트가 모두 잡혀야 시작됩니다.
+              </p>
+              <button id="testSkip" class="ghost hidden" type="button">테스트 없이 시작</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" id="result">
+          <div class="result-card">
+            <p class="result-kicker" id="resultKicker">경기 종료</p>
+            <div class="result-seal" aria-hidden="true">승</div>
+            <h2 id="resultTitle">서편 승리!</h2>
+            <p class="result-sub" id="resultSub"></p>
+            <button id="resultBtn" class="primary" type="button">다시 하기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="team-panel team-right" id="cardP2" aria-label="동편 플레이어 2">
+        <div class="team-head">
+          <span class="dot" id="dotP2"></span>
+          <span class="pname">동편</span>
+          <span class="pside">P2</span>
+        </div>
+        <div class="score-row">
+          <span class="score-icon">★</span>
+          <strong id="blinksP2">0</strong>
+          <span class="score-unit">점</span>
+        </div>
+        <div class="team-meta">
+          <span>Lv.<b id="levelP2">1</b></span>
+          <span>동료 <b id="teamP2">1</b>명</span>
+        </div>
+        <div class="progress-bar"><i id="progP2"></i></div>
+        <p class="next-label" id="nextP2">다음 동료까지 30점</p>
+        <div class="combo-badge" id="comboP2">COMBO ×2</div>
+        <div class="roster" id="rosterP2" aria-hidden="true">
+          <span class="slot filled"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+        </div>
+        <div class="status-row">
+          <span id="rateLabelP2">하트</span>
+          <b id="rateP2">대기</b>
+        </div>
+        <p class="pface" id="faceP2">카메라 대기</p>
+      </section>
+    </main>
+
+    <section class="bottom-deck">
+      <div class="cam">
+        <div class="cam-head"><span class="live-dot"></span>LIVE CAM</div>
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="cam-ph" id="videoPlaceholder">
+          <span>📷</span>
+          <small>카메라 미리보기</small>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <div class="controls">
+          <button id="startBtn" class="primary" type="button">카메라 시작</button>
+          <button id="keyBtn" class="ghost" type="button">카메라 없이 시작</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">
+          카메라를 시작하면 손하트·깜빡임·함성으로 플레이할 수 있어요.
+        </p>
+        <div class="howto-grid">
+          <div class="howto-item"><b>1</b><span>하트를 깨면 당김 · 빠르게 연속으로 깨면 콤보 보너스</span></div>
+          <div class="howto-item"><b>2</b><span>깜빡임·함성 찬스에서 많이 하면 점수 UP</span></div>
+          <div class="howto-item"><b>3</b><span>30점마다 새 동료가 합류합니다</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>키보드 테스트: <kbd>A</kbd> 서편 · <kbd>L</kbd> 동편 · 찬스엔 <kbd>A</kbd>/<kbd>L</kbd></p>
+      <p class="warn">3분 동안 줄을 내 진영까지 끌어오면 승리! 30점마다 동료가 합류합니다.</p>
+      <p class="warn">카메라 없이 깜빡임 찬스는 <kbd>A</kbd>/<kbd>L</kbd>로 성공 처리할 수 있어요. 눈이 피로하면 잠시 쉬세요.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

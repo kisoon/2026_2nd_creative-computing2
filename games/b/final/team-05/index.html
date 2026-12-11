@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>떡 하나 주면 안 잡아먹지</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="camPanel">
+      <video id="cam" playsinline muted autoplay></video>
+      <div class="cam-head">
+        <span>손 인식</span>
+        <span id="camStatus">대기</span>
+      </div>
+      <div class="cam-track"><i id="camFill"></i></div>
+      <div class="cam-tip">두 손을 모아 빌거나, 손을 흔들어라!</div>
+    </div>
+  </div>
+
+  <p id="hint">
+    P1 이동 <b>A</b> / <b>D</b> &nbsp;·&nbsp; P2 힘 조절 <b>Space</b> (꾹 눌렀다 떼기)
+    &nbsp;·&nbsp; <b>C</b> 웹캠 손 인식 &nbsp;·&nbsp; 잡히면 손을 흔들거나 <b>Space</b> 연타
+  </p>
+
+  <!-- 외부 프레임워크/빌드 없이 CDN 한 줄로만 사용 (없으면 키보드 폴백) -->
+  <script async src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="4×4 고누와 비밀 왕 심리전. 등잔 밑이 어둡다." />
+  <title>등잔 밑이 어둡다 · 4×4 고누</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- p5.js 2.x + ml5.js 1.x: ml5 1.5.x 문서 기준 호환 조합 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.min.js"></script>
+  <script src="https://unpkg.com/ml5@1.5.1/dist/ml5.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">燈</div>
+        <div class="brand-text">
+          <h1>등잔 밑이 어둡다</h1>
+          <p>4×4 고누 · 비밀 왕 심리전</p>
+        </div>
+      </div>
+      <div class="timer-box" id="timer-box" aria-live="polite">
+        <span class="timer-label">남은 시간</span>
+        <span id="timer">03:00</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-rules" class="btn ghost small" type="button">규칙</button>
+        <button id="btn-sound" class="btn ghost small" type="button">소리 켬</button>
+        <button id="btn-restart" class="btn ghost small" type="button">새 게임</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <aside class="player-panel p1" id="panel-p1">
+        <div class="panel-head">
+          <span class="player-dot" aria-hidden="true"></span>
+          <div class="player-id">
+            <h2>플레이어 1</h2>
+            <p>빨강 · 선공</p>
+          </div>
+          <span class="turn-chip" id="p1-turn-chip">차례</span>
+        </div>
+        <div class="stone-count">
+          <span class="count-label">남은 돌</span>
+          <strong id="p1-count">4</strong>
+        </div>
+        <div class="king-status" id="p1-king-status">왕 · ???</div>
+        <p class="panel-note">상대의 왕을 찾아 잡으세요.</p>
+      </aside>
+
+      <section class="stage" id="stage" aria-label="4×4 고누 게임판">
+        <div id="board-container"></div>
+        <div id="turn-banner" class="turn-banner" aria-live="polite"></div>
+        <div id="king-hint" class="king-hint hidden">P1: 자신의 돌을 클릭해 왕으로 지정하세요</div>
+      </section>
+
+      <aside class="player-panel p2" id="panel-p2">
+        <div class="panel-head">
+          <span class="player-dot" aria-hidden="true"></span>
+          <div class="player-id">
+            <h2>플레이어 2</h2>
+            <p>파랑 · 후공</p>
+          </div>
+          <span class="turn-chip" id="p2-turn-chip">차례</span>
+        </div>
+        <div class="stone-count">
+          <span class="count-label">남은 돌</span>
+          <strong id="p2-count">4</strong>
+        </div>
+        <div class="king-status" id="p2-king-status">왕 · ???</div>
+        <div class="camera-card">
+          <div class="camera-head">
+            <span>카메라</span>
+            <span id="camera-status" class="camera-status">대기 중</span>
+          </div>
+          <canvas id="camera-preview" width="320" height="240" aria-label="카메라 손 인식 미리보기"></canvas>
+          <p id="camera-help" class="camera-help">손바닥으로 칸 이동 · 주먹으로 잡기 · 손바닥으로 놓기</p>
+        </div>
+      </aside>
+    </main>
+
+    <section id="king-bar" class="king-bar hidden" aria-live="polite">
+      <div class="king-bar-inner">
+        <div class="king-bar-info">
+          <span id="king-bar-badge" class="badge p1">P1</span>
+          <div>
+            <strong id="king-bar-title">왕으로 지정할 돌을 선택하세요</strong>
+            <p id="king-bar-desc">자신의 돌을 클릭하세요. 상대는 화면을 보지 마세요.</p>
+          </div>
+        </div>
+        <div id="king-bar-confirm" class="king-bar-confirm hidden">
+          <span id="king-bar-choice">A3</span>
+          <button id="btn-king-confirm" class="btn primary small" type="button">이 돌을 왕으로</button>
+          <button id="btn-king-cancel" class="btn ghost small" type="button">다시 선택</button>
+        </div>
+        <button id="btn-king-random" class="btn ghost small" type="button">랜덤 선택</button>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <div class="status-message" id="status-message">게임을 시작하세요.</div>
+      <div class="status-right">
+        <span class="esc-hint">ESC 선택 취소</span>
+        <div class="mode-switch" role="group" aria-label="조작 모드">
+          <button id="btn-mode-camera" class="btn mode active" type="button">카메라</button>
+          <button id="btn-mode-mouse" class="btn mode" type="button">마우스</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 인트로 -->
+  <div id="screen-intro" class="screen intro-screen">
+    <div class="intro-card">
+      <div class="intro-head">
+        <p class="eyebrow">韓國 傳統놀이 · 秘密 王</p>
+        <h2>등잔 밑이 어둡다</h2>
+        <p class="proverb">“등잔 밑이 어둡다” — 가장 가까운 곳을 가장 잘 모른다.</p>
+      </div>
+      <p class="intro-lead">
+        4개의 돌 중 하나가 왕입니다. 왕은 일반 돌과 똑같이 생겼고, 똑같이 움직입니다.
+        상대의 왕을 잡는 순간 승리합니다. 누가 왕인지 모르는 채로, 서로의 심리를 읽어야 합니다.
+      </p>
+      <div class="rule-grid">
+        <div class="rule-item">
+          <span class="rule-num">01</span>
+          <div><strong>4×4 · 4돌</strong><p>상하좌우 한 칸씩 이동합니다.</p></div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">02</span>
+          <div><strong>가두면 제거</strong><p>내 돌 사이에 갇힌 상대 돌을 제거합니다. 연속된 돌은 최대 4개까지.</p></div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">03</span>
+          <div><strong>비밀 왕</strong><p>4돌 중 1개가 왕. 외형과 이동 능력은 일반 돌과 같습니다.</p></div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">04</span>
+          <div><strong>3분 승부</strong><p>왕을 잡으면 즉시 승리. 시간 종료 시 남은 돌이 많은 쪽이 승리합니다.</p></div>
+        </div>
+      </div>
+      <div class="gesture-grid">
+        <div class="gesture-item"><span class="gesture-icon">1</span><strong>손바닥</strong><p>4×4 칸 이동</p></div>
+        <div class="gesture-item"><span class="gesture-icon">2</span><strong>주먹</strong><p>돌 잡기</p></div>
+        <div class="gesture-item"><span class="gesture-icon">3</span><strong>다시 손바닥</strong><p>돌 놓기</p></div>
+      </div>
+      <p class="gesture-note">
+        카메라 화면이 4×4 칸으로 나뉘고, 손바닥의 위치가 보드 칸과 대응됩니다.
+        P1은 화면 왼쪽, P2는 오른쪽에서 손을 처음 보여주세요. 한 번 인식되면 화면 전체 4×4 칸을 사용할 수 있습니다.
+        잘못 놓으면 원래 자리로 돌아갑니다.
+      </p>
+      <div class="intro-actions">
+        <button id="btn-start-camera" class="btn primary" type="button">카메라로 시작</button>
+        <button id="btn-start-mouse" class="btn" type="button">마우스로 시작</button>
+        <button id="btn-intro-rules" class="btn ghost" type="button">규칙 자세히</button>
+      </div>
+      <p class="hint">
+        카메라는 localhost 또는 HTTPS에서만 작동합니다. Simple Web Server 사용을 권장합니다.
+        카메라가 없어도 마우스로 플레이할 수 있습니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 카메라 준비 -->
+  <div id="screen-camera" class="screen camera-screen hidden">
+    <div class="camera-setup-card">
+      <p class="eyebrow">CAMERA SETUP</p>
+      <h2>카메라 준비</h2>
+      <p class="setup-lead">
+        브라우저의 카메라 권한을 허용해 주세요. 카메라 화면을 4×4 칸으로 나눕니다.
+        손바닥을 펴서 칸을 이동하고, 주먹을 쥐어 돌을 잡은 뒤, 옮길 칸에서 다시 손바닥을 펴세요.
+      </p>
+      <div class="setup-preview-wrap">
+        <canvas id="camera-preview-setup" width="480" height="360" aria-label="카메라 설정 미리보기"></canvas>
+        <div class="setup-preview-label">4×4 GRID · P1 LEFT / P2 RIGHT</div>
+      </div>
+      <p id="camera-setup-status" class="status-line">대기 중...</p>
+      <div class="setup-actions">
+        <button id="btn-camera-request" class="btn primary" type="button">카메라 연결</button>
+        <button id="btn-camera-continue" class="btn" type="button" disabled>계속</button>
+        <button id="btn-camera-mouse" class="btn ghost" type="button">마우스로 계속</button>
+        <button id="btn-camera-back" class="btn ghost" type="button">뒤로</button>
+      </div>
+      <p class="hint">권한을 거부하거나 카메라가 없어도 게임은 마우스로 진행됩니다.</p>
+    </div>
+  </div>
+
+  <!-- 비공개 왕 지정 -->
+  <div id="screen-privacy" class="screen privacy-screen hidden">
+    <div class="privacy-card" id="privacy-card">
+      <div class="privacy-seal" aria-hidden="true">燈</div>
+      <p class="eyebrow" id="privacy-eyebrow">PRIVATE</p>
+      <h2 id="privacy-title">P1만 화면을 봐주세요</h2>
+      <p id="privacy-text">P2는 잠시 눈을 가려주세요.</p>
+      <button id="btn-privacy-ready" class="btn primary" type="button">준비됨</button>
+      <p class="hint">한 화면을 함께 쓰므로, 왕 지정 동안 서로의 화면을 보지 않는 것이 중요합니다.</p>
+    </div>
+  </div>
+
+  <!-- 게임 종료 -->
+  <div id="screen-gameover" class="screen gameover-screen hidden">
+    <div class="gameover-card">
+      <p class="eyebrow">GAME OVER</p>
+      <h2 id="gameover-title">P1 승리</h2>
+      <p id="gameover-reason" class="gameover-reason">상대의 왕을 제거했습니다.</p>
+      <div class="reveal-grid">
+        <div class="reveal-card p1">
+          <span class="reveal-label">P1의 왕</span>
+          <strong id="p1-king-pos">A3</strong>
+          <span id="p1-king-state" class="reveal-state">생존</span>
+        </div>
+        <div class="reveal-card p2">
+          <span class="reveal-label">P2의 왕</span>
+          <strong id="p2-king-pos">D2</strong>
+          <span id="p2-king-state" class="reveal-state">생존</span>
+        </div>
+      </div>
+      <p id="final-counts" class="final-counts">P1 3개 · P2 2개</p>
+      <div class="gameover-actions">
+        <button id="btn-gameover-rematch" class="btn primary" type="button">재대결</button>
+        <button id="btn-gameover-restart" class="btn ghost" type="button">처음으로</button>
+      </div>
+      <p class="hint">왕의 정체가 공개되었습니다. 같은 자리에서 다시 시작할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- 왕 지정 확인 -->
+  <div id="king-modal" class="modal hidden">
+    <div class="modal-card king-modal-card" role="dialog" aria-modal="true" aria-labelledby="king-modal-title">
+      <p class="eyebrow" id="king-modal-eyebrow">P1 · SECRET KING</p>
+      <h2 id="king-modal-title">이 돌을 왕으로 지정할까요?</h2>
+      <p id="king-modal-text" class="king-modal-text">A1의 돌을 왕으로 지정합니다.</p>
+      <div class="king-modal-actions">
+        <button id="btn-king-modal-confirm" class="btn primary" type="button">확정</button>
+        <button id="btn-king-modal-random" class="btn" type="button">랜덤으로 정하기</button>
+        <button id="btn-king-modal-cancel" class="btn ghost" type="button">다시 선택</button>
+      </div>
+      <p class="hint">확정해도 상대에게 공개되지 않습니다. 왕의 위치를 기억해 주세요.</p>
+    </div>
+  </div>
+
+  <!-- 규칙 모달 -->
+  <div id="rules-modal" class="modal hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <div class="modal-head">
+        <h2 id="rules-title">게임 규칙</h2>
+        <button id="btn-close-rules" class="btn ghost small" type="button">닫기</button>
+      </div>
+      <div class="modal-body">
+        <h3>기본 규칙</h3>
+        <ul>
+          <li>4×4 판에서 각자 4개의 돌을 사용합니다. P1이 먼저 시작합니다.</li>
+          <li>돌은 상하좌우로 한 칸씩만 이동할 수 있습니다. 대각선 이동은 불가능합니다.</li>
+          <li>내 돌 사이에 상대 돌이 끼면 자동으로 제거됩니다. 가로·세로, 여러 방향 동시 포위가 가능합니다.</li>
+          <li>연속된 상대 돌도 한 번에 제거되며, 한 수로 제거되는 돌은 최대 4개입니다.</li>
+          <li>상대의 왕을 제거하면 즉시 승리합니다. 왕은 일반 돌과 외형·이동·공격 능력이 완전히 같습니다.</li>
+          <li>상대가 더 이상 돌을 움직일 수 없어도 승리합니다.</li>
+          <li>3분이 지나면 남은 돌이 많은 플레이어가 승리하고, 같으면 무승부입니다.</li>
+        </ul>
+        <h3>비밀 왕</h3>
+        <ul>
+          <li>게임 시작 전 각자 자신의 돌 하나를 왕으로 지정합니다. 상대에게는 공개되지 않습니다.</li>
+          <li>왕이 이동해도 정체는 해당 돌에 그대로 유지됩니다.</li>
+          <li>일반 돌을 잡아도 게임은 계속됩니다. 왕을 잡는 순간에만 즉시 종료됩니다.</li>
+          <li>게임이 끝나면 양쪽의 왕 위치가 공개됩니다.</li>
+        </ul>
+        <h3>손동작</h3>
+        <ul>
+          <li>카메라 화면이 4×4 칸으로 나뉘고, 손바닥의 위치가 보드 칸과 대응됩니다.</li>
+          <li>손바닥을 편 채로 원하는 돌 위로 이동한 뒤 주먹을 쥐면 돌을 집니다.</li>
+          <li>집은 상태로 옮길 칸으로 이동한 뒤 다시 손바닥을 펴면 그 칸에 놓습니다.</li>
+          <li>이동할 수 없는 칸에 놓으면 돌은 원래 자리로 돌아갑니다.</li>
+          <li>P1은 화면 왼쪽, P2는 오른쪽에서 손을 처음 보여주세요. 한 번 인식되면 화면 전체 4×4 칸을 사용할 수 있습니다.</li>
+          <li>카메라가 없거나 인식이 어려우면 마우스 모드로 전환하세요. 돌을 클릭한 뒤 이동할 칸을 클릭하면 됩니다.</li>
+        </ul>
+        <h3>승리 조건</h3>
+        <ul>
+          <li>상대의 왕 제거 · 상대의 이동 불가 · 시간 종료 시 돌 개수 우세.</li>
+          <li>시간 종료 시 돌 개수가 같으면 무승부입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="cdn-warning" class="cdn-warning hidden">
+    p5.js를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.
+  </div>
+
+  <script>
+    window.addEventListener('load', function () {
+      if (typeof p5 === 'undefined') {
+        var w = document.getElementById('cdn-warning');
+        if (w) w.classList.remove('hidden');
+      }
+    });
+  </script>
+  <script src="sketch.js"></script>
+</body>
+</html>

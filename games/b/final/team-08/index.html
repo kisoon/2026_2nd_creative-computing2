@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해와 달이 된 오누이 — 숨바꼭질</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <div id="stage">
+      <canvas id="game" width="960" height="720" aria-label="게임 화면"></canvas>
+
+      <div id="hud" class="hidden">
+        <div id="toast"></div>
+      </div>
+
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <h2 id="overlay-title"></h2>
+          <p id="overlay-desc"></p>
+          <button id="overlay-btn">다시 하기</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1954,5 +1954,157 @@ window.GAMES = [
       }
     ],
     "camera": true
+  },
+  {
+    "id": "b-final-team-01",
+    "classroom": "B",
+    "round": 5,
+    "title": "당겨",
+    "by": "작품 01",
+    "category": "아케이드",
+    "description": "두 사람이 줄다리기로 겨루는 HEART TUG.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-01/index.html",
+    "art": "assets/previews/b-final-team-01.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-01/index.html",
+        "preview": "assets/previews/b-final-team-01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-02",
+    "classroom": "B",
+    "round": 5,
+    "title": "한정선 하나 주면 안 잡아먹지",
+    "by": "작품 02",
+    "category": "아케이드",
+    "description": "가운데 꽂힌 깃발이 쓰러지지 않게 두 사람이 번갈아 한정선을 떠내는 놀이.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-02/index.html",
+    "art": "assets/previews/b-final-team-02.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-02/index.html",
+        "preview": "assets/previews/b-final-team-02.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-03",
+    "classroom": "B",
+    "round": 5,
+    "title": "닭치고 종강 : 교수님, 무릎 꿇으시죠.",
+    "by": "작품 03",
+    "category": "액션",
+    "description": "교수님과 닭싸움을 벌이는 종강 대결.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-03/index.html",
+    "art": "assets/previews/b-final-team-03.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-03/index.html",
+        "preview": "assets/previews/b-final-team-03.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-04",
+    "classroom": "B",
+    "round": 5,
+    "title": "멈추면 끝",
+    "by": "작품 04",
+    "category": "액션",
+    "description": "사람이 팽이가 되어 회전을 이어가는 대결.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-04/index.html",
+    "art": "assets/previews/b-final-team-04.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-04/index.html",
+        "preview": "assets/previews/b-final-team-04.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-05",
+    "classroom": "B",
+    "round": 5,
+    "title": "떡 하나 주면 안 잡아먹지",
+    "by": "작품 05",
+    "category": "액션",
+    "description": "떡을 던져 호랑이를 막고 줄다리기로 탈출하는 오누이의 이야기.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-05/index.html",
+    "art": "assets/previews/b-final-team-05.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-05/index.html",
+        "preview": "assets/previews/b-final-team-05.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-07",
+    "classroom": "B",
+    "round": 5,
+    "title": "등잔 밑이 어둡다",
+    "by": "작품 07",
+    "category": "퍼즐",
+    "description": "어둠 속에서 말을 옮기며 상대의 왕을 찾는 4×4 고누.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-07/index.html",
+    "art": "assets/previews/b-final-team-07.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-07/index.html",
+        "preview": "assets/previews/b-final-team-07.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-08",
+    "classroom": "B",
+    "round": 5,
+    "title": "해와 달이 된 오누이",
+    "by": "작품 08",
+    "category": "액션",
+    "description": "해와 달이 된 오누이 이야기를 숨바꼭질로 옮긴 게임.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-08/index.html",
+    "art": "assets/previews/b-final-team-08.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-08/index.html",
+        "preview": "assets/previews/b-final-team-08.jpg"
+      }
+    ]
+  },
+  {
+    "id": "b-final-team-09",
+    "classroom": "B",
+    "round": 5,
+    "title": "교수님 눈을 피했습니다.",
+    "by": "작품 09",
+    "category": "아케이드",
+    "description": "대학 강의실에서 교수님의 시선을 피하는 무궁화 꽃이 피었습니다 놀이.",
+    "controls": "작품 시작 화면의 조작 안내를 따라 주세요.",
+    "path": "games/b/final/team-09/index.html",
+    "art": "assets/previews/b-final-team-09.jpg",
+    "versions": [
+      {
+        "label": "기말 제출본",
+        "path": "games/b/final/team-09/index.html",
+        "preview": "assets/previews/b-final-team-09.jpg"
+      }
+    ]
   }
 ];
