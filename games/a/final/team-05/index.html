@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>티끌모아 태산 — 땅따먹기</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="pcard" id="pcard-0">
+      <div class="pav" id="pav-0"></div>
+      <div class="pinfo">
+        <div class="pname" id="pname-0">플레이어 1</div>
+        <div class="pstat"><span id="money-0">2,000</span>원</div>
+        <div class="pstat sub">땅 <b id="land-0">1</b>칸</div>
+      </div>
+    </div>
+
+    <div class="center-hud">
+      <div class="timer" id="timer">03:00</div>
+      <div class="turn" id="turnLabel">시작 전</div>
+      <div class="turn-no" id="turnNo">1턴</div>
+    </div>
+
+    <div class="pcard right" id="pcard-1">
+      <div class="pav" id="pav-1"></div>
+      <div class="pinfo">
+        <div class="pname" id="pname-1">플레이어 2</div>
+        <div class="pstat"><span id="money-1">2,000</span>원</div>
+        <div class="pstat sub">땅 <b id="land-1">1</b>칸</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="boardWrap">
+      <div id="board"></div>
+      <div id="actors"></div>
+    </div>
+
+    <aside id="side">
+      <section class="panel">
+        <h2>땅 종류</h2>
+        <ul class="legend">
+          <li><span class="dot income"></span> 수입 땅 — 밟으면 돈을 법니다</li>
+          <li><span class="dot expense"></span> 지출 땅 — 밟으면 돈을 잃습니다</li>
+          <li><span class="dot labor"></span> 노동 땅 — 과일 받기 미니게임</li>
+          <li><span class="dot normal"></span> 일반 땅 — 효과 없음</li>
+        </ul>
+      </section>
+      <section class="panel grow">
+        <h2>기록</h2>
+        <div id="log"></div>
+      </section>
+      <section class="panel">
+        <h2>조작</h2>
+        <p class="help">방향키 또는 WASD로 인접한 칸으로 한 칸 이동합니다. 땅을 차지하려면 100원(상대 땅 200원)이 듭니다.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <div class="start-panel">
+    <h1>티끌모아 태산</h1>
+    <p class="sub">땅따먹기 — 작은 땅을 모아 큰 부를 만드세요.</p>
+    <ul class="rules">
+      <li>두 플레이어는 각자 <b>2,000원</b>으로 시작합니다.</li>
+      <li>7×7 땅을 번갈아 한 칸씩 이동하며 차지합니다. (빈 땅 100원 / 상대 땅 200원)</li>
+      <li><b>수입 땅</b>은 돈을 벌고, <b>지출 땅</b>은 돈을 잃습니다.</li>
+      <li><b>노동 땅</b>에 도착하면 카메라 과일 받기 미니게임이 열립니다. 과일 1개당 100원!</li>
+      <li>제한 시간 <b>3분</b>, 한 명이 파산하면 즉시 종료됩니다.</li>
+      <li>종료 시 <b>땅이 더 많은 플레이어</b>가 승리합니다.</li>
+    </ul>
+    <button class="btn block" id="startBtn">게임 시작</button>
+    <button class="btn ghost block" id="camTestBtn">카메라 테스트</button>
+    <p class="cam-test-msg" id="camTestMsg"></p>
+  </div>
+</div>
+
+<div class="overlay hidden" id="endOverlay">
+  <div class="start-panel">
+    <h1 id="endTitle">게임 종료</h1>
+    <p class="sub" id="endReason"></p>
+    <div id="endStats" class="end-stats"></div>
+    <button class="btn block" id="restartBtn">다시 시작</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="mgOverlay">
+  <div class="mg-panel">
+    <div class="mg-head">
+      <div class="mg-title" id="mgTitle">과일 받기 미니게임</div>
+      <div class="mg-stats">
+        <span>잡은 과일 <b id="mgCaught">0</b> / 10</span>
+        <span>수입 <b id="mgEarned">0</b>원</span>
+      </div>
+    </div>
+    <div class="mg-stage" id="mgStage">
+      <video id="mgVideo" autoplay playsinline muted></video>
+      <canvas id="mgCanvas"></canvas>
+      <div class="mg-camrow">
+        <div class="mg-cammsg" id="mgCamMsg">카메라 준비 중...</div>
+        <button class="mg-retry hidden" id="mgCamRetry">카메라 다시 시도</button>
+      </div>
+    </div>
+    <div class="mg-foot">
+      <div class="mg-hint" id="mgHint">손을 카메라에 보여 과일을 받아보세요.</div>
+      <button class="btn hidden" id="mgContinue">계속하기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="avatar.js"></script>
+<script src="minigame.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="교수님 얼굴 자리">
+  <rect width="100" height="100" fill="#f2e8d8"/>
+  <circle cx="50" cy="40" r="20" fill="#f0c8a0"/>
+  <path d="M28 36 Q50 8 72 36 Q62 26 50 28 Q38 26 28 36" fill="#6e6e6e"/>
+  <circle cx="42" cy="40" r="7" fill="none" stroke="#333" stroke-width="2"/>
+  <circle cx="58" cy="40" r="7" fill="none" stroke="#333" stroke-width="2"/>
+  <line x1="49" y1="40" x2="51" y2="40" stroke="#333" stroke-width="2"/>
+  <path d="M50 44 L50 51" stroke="#cf9d7c" stroke-width="2"/>
+  <path d="M43 58 Q50 63 57 58" fill="none" stroke="#9d5a5a" stroke-width="2"/>
+  <path d="M18 100 Q22 72 40 69 L60 69 Q78 72 82 100 Z" fill="#2f5d8c"/>
+  <path d="M41 70 L50 88 L59 70 Z" fill="#ffffff"/>
+  <path d="M50 76 L46 90 L50 100 L54 90 Z" fill="#8b2e2e"/>
+</svg>

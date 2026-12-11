@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ICARUS — TOO CLOSE TO THE SUN</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<!-- ================= HUD ================= -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hud-block">
+      <div class="label">ALTITUDE</div>
+      <div class="value"><span id="alt-val">0</span><small>m</small></div>
+      <div class="sub">MAX <span id="alt-max">0</span> m</div>
+    </div>
+    <div class="hud-top-center">
+      <div class="wordmark">ICARUS</div>
+      <div class="stage-label" id="stage-label">FLIGHT</div>
+      <div class="sun-dist">SUN <span id="sun-dist">4,000</span> m</div>
+    </div>
+    <div class="hud-block right">
+      <div class="label">SCORE</div>
+      <div class="value" id="score-val">0</div>
+      <div class="sub">TIME <span id="time-val">1:00</span> LEFT · <button id="btn-mute" class="mute" type="button">SOUND ON</button></div>
+    </div>
+  </div>
+
+  <div id="flash" class="flash"></div>
+
+  <div class="hud-bottom">
+    <div class="player-panel" id="p1-panel">
+      <div class="p-name"><span class="dot p1"></span>PLAYER 1 <span class="p-side">LEFT WING</span><span class="head-tag">HEAD OUT</span></div>
+      <div class="p-meter"><i id="p1-bar"></i></div>
+      <div class="p-sub"><span id="p1-count">0</span> FLAPS</div>
+    </div>
+
+    <div class="center-panel">
+      <div id="hint" class="hint"></div>
+      <div class="wing-row">
+        <div class="wing"><span>L</span><div class="bar"><i id="wing-l"></i></div></div>
+        <div class="wing"><span>R</span><div class="bar"><i id="wing-r"></i></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter">
+          <label>SYNC</label>
+          <div class="bar"><i id="rhythm-bar"></i></div>
+        </div>
+        <div class="meter">
+          <label>BALANCE</label>
+          <div class="balance"><em></em><i class="mark" id="balance-mark"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-panel right" id="p2-panel">
+      <div class="p-name"><span class="p-side">RIGHT WING</span> PLAYER 2 <span class="dot p2"></span><span class="head-tag">HEAD OUT</span></div>
+      <div class="p-meter"><i id="p2-bar"></i></div>
+      <div class="p-sub"><span id="p2-count">0</span> FLAPS</div>
+    </div>
+  </div>
+
+  <div class="cam-panel">
+    <canvas id="cam-mini"></canvas>
+    <div class="cam-tag">LIVE <span id="cam-mode">POSE</span></div>
+  </div>
+
+  <div id="pause" class="pause hidden">
+    <div class="pause-box">
+      <div class="pause-title" id="pause-title">PAUSED</div>
+      <div class="pause-sub" id="pause-sub">두 플레이어가 모두 카메라에 보여야 합니다</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TITLE ================= -->
+<section id="screen-title" class="screen">
+  <div class="screen-inner">
+    <div class="kicker">A TWO-PLAYER MEDIA ART · 웹캠 신체 인터랙션</div>
+    <h1>ICARUS</h1>
+    <div class="sub-title">TOO CLOSE TO THE SUN</div>
+    <p class="lede">
+      널뛰기처럼, 둘이 함께 뛰어 하나의 날개를 움직인다.<br />
+      더 높이 오르는 것은 성공일까.
+    </p>
+    <div class="meta">2 PLAYERS · 1분 안에 성공 혹은 실패 · 웹캠 필요</div>
+    <div class="actions">
+      <button id="btn-start" class="btn primary" type="button">START</button>
+      <button class="btn ghost btn-keyboard" type="button">개발자 모드 (키보드)</button>
+    </div>
+    <p class="fine">웹캠 영상은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section id="screen-setup" class="screen hidden">
+  <div class="panel">
+    <div class="panel-kicker">STAGE 1 — PREPARE</div>
+    <h2>두 사람을 인식합니다</h2>
+    <p id="setup-status" class="panel-text">카메라를 준비하는 중…</p>
+    <div class="checks">
+      <div class="check" id="check-p1"><span class="dot p1"></span>PLAYER 1 · LEFT <b>NOT DETECTED</b></div>
+      <div class="check" id="check-p2"><span class="dot p2"></span>PLAYER 2 · RIGHT <b>NOT DETECTED</b></div>
+    </div>
+    <div class="panel-actions">
+      <button id="btn-cal" class="btn primary" type="button" disabled>CALIBRATE</button>
+      <button id="btn-retry" class="btn ghost small" type="button">카메라 다시 연결</button>
+      <button class="btn ghost small btn-keyboard" type="button">키보드 모드</button>
+    </div>
+    <p id="setup-error" class="error"></p>
+  </div>
+</section>
+
+<!-- ================= CALIBRATION ================= -->
+<section id="screen-cal" class="screen hidden">
+  <div class="panel narrow">
+    <div class="panel-kicker">CALIBRATION</div>
+    <h2>가만히 서 주세요</h2>
+    <p class="panel-text">두 사람 모두 <strong>3초</strong> 동안 편하게 서서 카메라를 바라봅니다.</p>
+    <div class="count" id="cal-count">3</div>
+    <p id="cal-hint" class="panel-text dim">기준 자세를 측정하는 중입니다</p>
+    <button id="btn-cal-cancel" class="btn ghost small" type="button">취소</button>
+  </div>
+</section>
+
+<!-- ================= TUTORIAL ================= -->
+<section id="screen-tutorial" class="screen hidden">
+  <div class="panel wide">
+    <div class="panel-kicker">NEOLTTWIGI — 널뛰기</div>
+    <h2>둘 다 함께 뛰세요</h2>
+    <div class="tutorial-grid">
+      <div class="diagram">
+        <svg viewBox="0 0 420 240" aria-hidden="true">
+          <line x1="30" y1="204" x2="390" y2="204" class="ground" />
+          <polygon points="210,160 228,204 192,204" class="fulcrum" />
+          <g class="plank">
+            <rect x="60" y="152" width="300" height="8" rx="4" />
+          </g>
+          <g class="fig left">
+            <circle cx="120" cy="98" r="10" />
+            <line x1="120" y1="108" x2="120" y2="152" />
+            <line x1="120" y1="120" x2="104" y2="100" />
+            <line x1="120" y1="120" x2="136" y2="100" />
+            <line x1="120" y1="152" x2="112" y2="166" />
+            <line x1="120" y1="152" x2="130" y2="166" />
+          </g>
+          <g class="fig right">
+            <circle cx="300" cy="98" r="10" />
+            <line x1="300" y1="108" x2="300" y2="152" />
+            <line x1="300" y1="120" x2="284" y2="100" />
+            <line x1="300" y1="120" x2="316" y2="100" />
+            <line x1="300" y1="152" x2="292" y2="166" />
+            <line x1="300" y1="152" x2="310" y2="166" />
+          </g>
+          <path class="arrow a1" d="M96 74 L96 50" />
+          <path class="arrow a1" d="M90 58 L96 50 L102 58" />
+          <path class="arrow a2" d="M324 74 L324 50" />
+          <path class="arrow a2" d="M318 58 L324 50 L330 58" />
+        </svg>
+        <p class="diagram-cap">두 사람의 움직임 횟수가 같아야 균형이 맞습니다.</p>
+      </div>
+      <ul class="rules">
+        <li><b>함께</b> 두 사람 모두 뛰어야 날개가 함께 오릅니다.</li>
+        <li><b>균형</b> 왼쪽·오른쪽 움직임 횟수가 같아야 균형이 유지됩니다.</li>
+        <li><b>불균형</b> 한 사람이 20회 더 움직이면 이카로스가 즉시 추락합니다.</li>
+        <li><b>머리</b> 크게 뛰어 머리가 화면 위로 나가면 <b style="display:inline">+80</b> 보너스.</li>
+        <li><b>태양</b> 높이 오를수록 밀랍이 녹아 날개가 망가집니다.</li>
+        <li><b>급강하</b> 둘 다 무릎을 깊이 굽히면 빠르게 하강합니다.</li>
+      </ul>
+    </div>
+    <div class="panel-actions">
+      <button id="btn-flight" class="btn primary" type="button">FLIGHT START</button>
+      <span class="clap-hint" id="clap-hint">또는 양손을 모아 <b>박수</b>!</span>
+      <span class="key-note hidden" id="keyboard-note">키보드: A = PLAYER 1 · L = PLAYER 2 · S / K = 급강하</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENDING ================= -->
+<section id="screen-ending" class="screen hidden">
+  <div class="panel ending-panel">
+    <div id="end-result" class="end-result">SUCCESS</div>
+    <div class="panel-kicker" id="end-kicker">ENDING</div>
+    <h2 id="end-title">자유</h2>
+    <blockquote id="end-quote">Sometimes, success means knowing when to stop.</blockquote>
+    <p class="end-sub" id="end-sub">때로는 멈출 줄 아는 것이 성공이다.</p>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="panel-actions">
+      <button id="btn-restart" class="btn primary" type="button">다시 시작</button>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

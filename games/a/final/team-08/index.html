@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>팽이 공방 — 손으로 깎는 겨울 팽이</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+<script src="https://unpkg.com/ml5@1.5.1/dist/ml5.min.js"></script>
+</head>
+<body>
+  <svg class="svgDefs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="tool-hammer" viewBox="0 0 64 64">
+        <g transform="rotate(-45 32 32)">
+          <rect x="28" y="6" width="8" height="44" rx="4" fill="#96623a"/>
+          <rect x="28" y="6" width="3" height="44" rx="1.5" fill="#b98552"/>
+          <rect x="14" y="2" width="36" height="14" rx="4" fill="#574333"/>
+          <rect x="14" y="2" width="36" height="4" rx="2" fill="#7c6349"/>
+          <rect x="44" y="2" width="6" height="14" rx="2" fill="#9aa1a8"/>
+          <rect x="18" y="12" width="22" height="2" rx="1" fill="#3f3025" opacity="0.5"/>
+        </g>
+      </symbol>
+      <symbol id="tool-chisel" viewBox="0 0 64 64">
+        <g transform="rotate(-45 32 32)">
+          <rect x="26" y="28" width="12" height="30" rx="6" fill="#8a5a34"/>
+          <rect x="26" y="28" width="4" height="30" rx="2" fill="#ad7746"/>
+          <rect x="25" y="23" width="14" height="7" rx="1.5" fill="#a7aeb5"/>
+          <rect x="28" y="8" width="8" height="18" rx="1" fill="#c9d0d6"/>
+          <polygon points="28,8 36,8 32,1" fill="#e6ebef"/>
+          <line x1="32" y1="10" x2="32" y2="23" stroke="#8b939a" stroke-width="1.2"/>
+          <circle cx="32" cy="44" r="1.6" fill="#63401f" opacity="0.6"/>
+        </g>
+      </symbol>
+      <symbol id="tool-sand" viewBox="0 0 64 64">
+        <g transform="rotate(-8 32 34)">
+          <rect x="12" y="25" width="40" height="26" rx="4" fill="#6f4b2e"/>
+          <rect x="9" y="19" width="42" height="26" rx="3" fill="#d3ad76"/>
+          <rect x="9" y="19" width="42" height="6" rx="2" fill="#e4c391"/>
+          <g fill="#a98352">
+            <circle cx="17" cy="31" r="1.1"/><circle cx="24" cy="29" r="1.1"/>
+            <circle cx="31" cy="32" r="1.1"/><circle cx="38" cy="30" r="1.1"/>
+            <circle cx="45" cy="33" r="1.1"/><circle cx="20" cy="38" r="1.1"/>
+            <circle cx="27" cy="39" r="1.1"/><circle cx="34" cy="37" r="1.1"/>
+            <circle cx="41" cy="40" r="1.1"/><circle cx="46" cy="37" r="1"/>
+          </g>
+          <path d="M43 45 L50 38 L50 45 Z" fill="#b8925c"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="hud">
+
+    <header id="topbar">
+      <div class="brand">
+        <span class="brandMark"></span>
+        <div>
+          <strong>팽이 공방</strong>
+          <small>겨울 목공방</small>
+        </div>
+      </div>
+      <div id="phaseLabel" class="phaseLabel">준비</div>
+      <div class="topRight">
+        <div id="dots" class="dots">
+          <span data-step="1">1P 제작</span>
+          <span data-step="2">2P 제작</span>
+          <span data-step="3">겨울 연못</span>
+        </div>
+        <div id="timerLabel" class="timer">--</div>
+      </div>
+    </header>
+
+    <!-- left: tools -->
+    <aside id="leftPanel" class="panel leftPanel hidden">
+      <div class="panelHead">도구 <span class="panelSub">손모양으로 자동 전환</span></div>
+      <div class="tool" data-tool="hammer">
+        <svg class="toolImg" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-hammer"></use></svg>
+        <span class="toolText"><b>망치</b><small>주먹 · 넓게 두드리기</small></span>
+      </div>
+      <div class="tool" data-tool="chisel">
+        <svg class="toolImg" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-chisel"></use></svg>
+        <span class="toolText"><b>조각칼</b><small>가위 · 좁고 정밀하게</small></span>
+      </div>
+      <div class="tool" data-tool="sand">
+        <svg class="toolImg" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-sand"></use></svg>
+        <span class="toolText"><b>사포</b><small>보 · 표면 다듬기</small></span>
+      </div>
+      <div class="hint">손모양을 바꾸면 도구가 자동으로 바뀝니다. 표면에 가까이 대고 문질러야 깎입니다.</div>
+    </aside>
+
+    <!-- right: camera + live stats -->
+    <aside id="rightPanel" class="rightPanel hidden">
+      <div id="camPanel" class="panel camPanel">
+        <div class="camWrap">
+          <canvas id="camCanvas" width="192" height="144"></canvas>
+          <span id="gestureBadge" class="gestureBadge">–</span>
+        </div>
+        <div id="camStatus" class="camStatus">카메라를 준비합니다.</div>
+        <button id="camRetry" class="camRetry hidden">카메라 다시 연결</button>
+      </div>
+      <div class="panel statsPanel">
+        <div class="panelHead">팽이 성질</div>
+        <div class="stat"><span>무게</span><div class="bar"><i id="barMass"></i></div><em id="valMass">60</em></div>
+        <div class="stat"><span>회전력</span><div class="bar"><i id="barSpin"></i></div><em id="valSpin">60</em></div>
+        <div class="stat"><span>충돌력</span><div class="bar"><i id="barPower"></i></div><em id="valPower">60</em></div>
+        <div class="stat"><span>안정성</span><div class="bar"><i id="barStab"></i></div><em id="valStab">60</em></div>
+        <div class="statNote">깎는 모양이 그대로 성질이 됩니다.</div>
+      </div>
+    </aside>
+
+    <div id="prompt" class="prompt"></div>
+
+    <div id="actions" class="actions hidden">
+      <button id="mainBtn" class="primary small">팽이 완성하기</button>
+    </div>
+
+    <!-- paint -->
+    <section id="paintPanel" class="panel paintPanel hidden">
+      <div class="paintRow">
+        <span class="paintLabel">색</span>
+        <div class="swatches">
+          <button class="swatch" data-color="#c79a63" style="--sw:#c79a63" aria-label="원목"></button>
+          <button class="swatch" data-color="#a8452c" style="--sw:#a8452c" aria-label="단청"></button>
+          <button class="swatch" data-color="#2f6f7a" style="--sw:#2f6f7a" aria-label="쪽빛"></button>
+          <button class="swatch" data-color="#d9a72e" style="--sw:#d9a72e" aria-label="황"></button>
+          <button class="swatch" data-color="#3b322c" style="--sw:#3b322c" aria-label="먹"></button>
+          <button class="swatch" data-color="#6e8b5a" style="--sw:#6e8b5a" aria-label="솔잎"></button>
+        </div>
+      </div>
+      <div class="paintRow">
+        <span class="paintLabel">문양</span>
+        <div class="patterns">
+          <button class="pattern" data-pattern="none">없음</button>
+          <button class="pattern" data-pattern="stripe">띠</button>
+          <button class="pattern" data-pattern="wave">물결</button>
+          <button class="pattern" data-pattern="dot">점</button>
+          <button class="pattern" data-pattern="flower">꽃</button>
+        </div>
+        <button id="paintDone" class="primary small paintDone">색 입히기 완료</button>
+      </div>
+    </section>
+
+    <!-- first-time tutorial -->
+    <div id="tutorialScreen" class="overlay hidden">
+      <div class="card tutorialCard">
+        <p class="eyebrow">처음 오셨나요?</p>
+        <h2>손으로 도구를 바꿔요</h2>
+        <p class="lead tutorialLead">
+          카메라에 손을 보이면 손가락 모양을 읽어 도구를 바꿔 줍니다.<br />
+          아래 세 가지 중 하나를 해 보면 공방에 들어갈 수 있어요.
+        </p>
+        <div class="tutorialGrid">
+          <div class="tutorialCamBox">
+            <div class="tutorialCamWrap">
+              <canvas id="tutorialCam" width="360" height="270"></canvas>
+            </div>
+            <div id="tutorialStatus" class="tutorialStatus">카메라를 준비하고 있어요…</div>
+            <button id="tutorialRetry" class="camRetry hidden">카메라 다시 연결</button>
+          </div>
+          <div class="tutorialRight">
+            <div class="gestureList">
+              <div class="gestureCard" data-gesture="rock">
+                <div class="gTop">
+                  <span class="gHand">✊</span>
+                  <span class="gArrow">→</span>
+                  <svg class="toolImg toolImgTut" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-hammer"></use></svg>
+                </div>
+                <b>망치</b>
+                <em>주먹</em>
+              </div>
+              <div class="gestureCard" data-gesture="scissors">
+                <div class="gTop">
+                  <span class="gHand">✌️</span>
+                  <span class="gArrow">→</span>
+                  <svg class="toolImg toolImgTut" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-chisel"></use></svg>
+                </div>
+                <b>조각칼</b>
+                <em>가위</em>
+              </div>
+              <div class="gestureCard" data-gesture="paper">
+                <div class="gTop">
+                  <span class="gHand">✋</span>
+                  <span class="gArrow">→</span>
+                  <svg class="toolImg toolImgTut" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-sand"></use></svg>
+                </div>
+                <b>사포</b>
+                <em>보</em>
+              </div>
+            </div>
+            <p class="tutorialTip">
+              손모양이 바뀌면 도구도 자동으로 바뀝니다.<br />
+              깎을 때는 도구를 팽이 표면에 가까이 대 주세요.
+            </p>
+          </div>
+        </div>
+        <div class="tutorialActions">
+          <button id="tutorialSkipBtn" class="ghost">건너뛰기</button>
+          <button id="tutorialStartBtn" class="primary">공방 시작하기</button>
+        </div>
+        <p class="fine">카메라 영상은 브라우저 안에서만 처리됩니다.</p>
+      </div>
+    </div>
+
+    <!-- start -->
+    <div id="startScreen" class="overlay">
+      <div class="card startCard">
+        <p class="eyebrow">전통 목공방 · 겨울 연못</p>
+        <h1>팽이 공방</h1>
+        <p class="lead">
+          손모양을 바꿔 도구를 바꾸고, 손으로 직접 깎는다.<br />
+          웹캠 앞에서 손을 움직여 나무 팽이를 만들고,<br class="wideOnly" />
+          겨울 연못에서 친구와 겨루세요.
+        </p>
+        <div class="legend">
+          <div>
+            <div class="legendPair">
+              <span class="gestureIcon">✊</span>
+              <span class="legendArrow">→</span>
+              <svg class="toolImg toolImgLegend" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-hammer"></use></svg>
+            </div>
+            <b>망치</b><span>주먹 손모양</span>
+          </div>
+          <div>
+            <div class="legendPair">
+              <span class="gestureIcon">✌️</span>
+              <span class="legendArrow">→</span>
+              <svg class="toolImg toolImgLegend" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-chisel"></use></svg>
+            </div>
+            <b>조각칼</b><span>가위 손모양</span>
+          </div>
+          <div>
+            <div class="legendPair">
+              <span class="gestureIcon">✋</span>
+              <span class="legendArrow">→</span>
+              <svg class="toolImg toolImgLegend" viewBox="0 0 64 64" aria-hidden="true"><use href="#tool-sand"></use></svg>
+            </div>
+            <b>사포</b><span>보 손모양</span>
+          </div>
+        </div>
+        <p class="meta">3~4분 · 2인 · 웹캠 필수</p>
+        <button id="startBtn" class="primary">공방 열기</button>
+        <p class="fine">카메라 영상은 브라우저 안에서만 처리됩니다.</p>
+      </div>
+    </div>
+
+    <!-- result -->
+    <div id="resultScreen" class="overlay hidden">
+      <div class="card resultCard">
+        <p class="eyebrow" id="resultEyebrow">대결 결과</p>
+        <h2 id="resultTitle">1P 승리</h2>
+        <p class="lead" id="resultReason"></p>
+        <div class="compare" id="compareTable"></div>
+        <div class="resultActions">
+          <button id="rematchBtn" class="primary">같은 팽이로 다시 대결</button>
+          <button id="restartBtn" class="ghost">새 팽이 만들기</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/top.js"></script>
+  <script src="js/hands.js"></script>
+  <script src="js/craft.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>무궁화 꽃이 피었습니다: 엄마가 오기 전까지</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 자리 안내용 카메라 (게임 중에는 숨김) -->
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="scrim"></div>
+    <div class="zones" id="zones">
+      <div class="zone"><span class="zone-tag">P1</span></div>
+      <div class="zone"><span class="zone-tag">P2</span></div>
+    </div>
+
+    <!-- ===== 따뜻한 가정집 + 아이 술래 ===== -->
+    <div id="room" aria-hidden="true">
+      <div class="room-wall"></div>
+      <div class="room-floor"></div>
+
+      <div class="window"><div class="moon"></div><div class="rain"></div></div>
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
+
+      <div class="frame f1"></div>
+      <div class="frame f2"></div>
+
+      <div class="couch">
+        <div class="couch-back"></div>
+        <div class="couch-seat"></div>
+        <div class="cushion c1"></div>
+        <div class="cushion c2"></div>
+      </div>
+
+      <div class="plant">
+        <div class="pot"></div>
+        <div class="leaves"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="lamp">
+        <div class="lamp-glow"></div>
+        <div class="lamp-pole"></div>
+        <div class="lamp-shade"></div>
+      </div>
+
+      <div class="rug"></div>
+
+      <div class="ai-chip" id="aiChip"><span class="dot"></span> AI 술래 · 판정 중</div>
+
+      <div class="kid-stage idle" id="kidStage">
+        <div class="speech">
+          <div class="chant" id="chant"></div>
+          <div class="shout" id="shout">돌아봤다!</div>
+        </div>
+        <div class="kid">
+          <div class="kid-inner">
+            <div class="kid-side kid-back"></div>
+            <div class="kid-side kid-front"></div>
+          </div>
+        </div>
+        <div class="kid-hint hint" id="hint">술래가 뒤돌아 있어요</div>
+      </div>
+    </div>
+
+    <div class="danger-vignette" id="dangerVignette"></div>
+
+    <!-- ===== 플레이 HUD ===== -->
+    <div id="hud">
+      <div class="topbar">
+        <span class="stage-label" id="stageLabel"></span>
+        <div class="hearts" id="hearts"></div>
+        <button class="quit" id="quitBtn">나가기</button>
+      </div>
+
+      <div class="hud-cards">
+        <section class="card" id="card-p1">
+          <div class="card-head">
+            <span class="name">P1</span>
+            <span class="caught" id="caught-p1">잡힘 0</span>
+          </div>
+          <div class="track"><i id="fill-p1"></i></div>
+          <div class="card-foot">
+            <span class="pct" id="pct-p1">0%</span>
+            <span class="meter"><i id="meter-p1"></i></span>
+          </div>
+        </section>
+
+        <section class="card" id="card-p2">
+          <div class="card-head">
+            <span class="name">P2</span>
+            <span class="caught" id="caught-p2">잡힘 0</span>
+          </div>
+          <div class="track"><i id="fill-p2"></i></div>
+          <div class="card-foot">
+            <span class="pct" id="pct-p2">0%</span>
+            <span class="meter"><i id="meter-p2"></i></span>
+          </div>
+        </section>
+      </div>
+
+      <div class="center" id="center">
+        <div class="cm-text" id="cmText"></div>
+        <div class="cm-sub" id="cmSub"></div>
+        <div class="cm-bar"><i id="cmFill"></i></div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <!-- ===== 화면들 ===== -->
+    <section class="screen active" id="titleScreen">
+      <div class="menu title-menu">
+        <div class="title-kid" id="titleKid"></div>
+        <p class="eyebrow">2인용 · 카메라 움직임 판정</p>
+        <h1 class="game-title">무궁화 꽃이<br />피었습니다</h1>
+        <p class="tagline">엄마가 오기 전까지</p>
+
+        <div class="challenge">
+          <div class="challenge-head">
+            <span class="challenge-kicker">CHALLENGE</span>
+            <span class="challenge-lv">🔥 Lv.3 – Lv.4</span>
+          </div>
+          <p class="challenge-title">중수까지는 워밍업.<br /><em>고수판부터 진짜 어렵습니다.</em></p>
+          <div class="challenge-meter" aria-hidden="true">
+            <span class="chal-seg s1"></span>
+            <span class="chal-seg s2"></span>
+            <span class="chal-seg s3"></span>
+            <span class="chal-seg s4"></span>
+          </div>
+          <div class="challenge-labels" aria-hidden="true">
+            <span>초보</span><span>중수</span><span class="hard">고수</span><span class="hard">초고수</span>
+          </div>
+          <p class="challenge-sub">가짜 턴, 예고 없는 턴, 짧아지는 챈트. <b>끝까지 살아남는 사람이 진짜 고수!</b></p>
+        </div>
+
+        <button class="btn" id="startBtn">이야기 시작</button>
+        <p class="fine">카메라 영상은 저장되지 않고 브라우저 안에서만 처리됩니다.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="storyScreen">
+      <div class="scene" aria-hidden="true">
+        <div class="room-wall"></div>
+        <div class="room-floor"></div>
+        <div class="window"><div class="moon"></div><div class="rain"></div></div>
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+        <div class="frame f1"></div>
+        <div class="frame f2"></div>
+        <div class="couch">
+          <div class="couch-back"></div>
+          <div class="couch-seat"></div>
+          <div class="cushion c1"></div>
+          <div class="cushion c2"></div>
+        </div>
+        <div class="plant">
+          <div class="pot"></div>
+          <div class="leaves"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="lamp">
+          <div class="lamp-glow"></div>
+          <div class="lamp-pole"></div>
+          <div class="lamp-shade"></div>
+        </div>
+        <div class="rug"></div>
+        <div class="story-kid" id="storyKid"></div>
+      </div>
+      <div class="story">
+        <div class="dialogue" id="dialogue">
+          <div class="speaker" id="speaker"></div>
+          <p class="line" id="line"></p>
+          <div class="story-actions">
+            <button class="ghost-btn" id="storySkip">SKIP</button>
+            <button class="btn small" id="storyNext">다음 ▸</button>
+          </div>
+        </div>
+        <p class="story-hint">화면을 클릭하거나 Enter</p>
+      </div>
+    </section>
+
+    <section class="screen" id="stageSelectScreen">
+      <div class="menu wide">
+        <p class="eyebrow">엄마가 오기 전까지</p>
+        <h2>단계를 선택하세요</h2>
+        <p class="sub">두 사람이 <b class="ok">함께</b> 결승선에 도착해야 다음 단계로 갈 수 있어요.</p>
+        <div class="stage-grid" id="stageGrid"></div>
+        <button class="ghost-btn" id="stageBack">← 처음으로</button>
+      </div>
+    </section>
+
+    <section class="screen" id="introScreen">
+      <div class="menu narrow">
+        <p class="eyebrow" id="introStageName"></p>
+        <h2 id="introSubtitle"></h2>
+        <div class="bubble">
+          <span class="avatar" id="introKid"></span>
+          <p id="introLine"></p>
+        </div>
+        <button class="btn" id="introStart">시작하기</button>
+        <button class="ghost-btn" id="introBack">← 단계 선택</button>
+      </div>
+    </section>
+
+    <section class="screen" id="setupScreen">
+      <div class="menu narrow">
+        <h2>자리를 잡아 주세요</h2>
+        <p class="sub">화면 기준 <b class="ok">왼쪽 = P1</b>, <b class="ok">오른쪽 = P2</b>.<br />두 사람이 서로 겹치지 않게 나란히 서 주세요.</p>
+        <div class="setup-status" id="setupStatus">카메라 준비 중…</div>
+        <button class="btn" id="setupStart" disabled>준비됐어요 · 시작</button>
+        <button class="ghost-btn" id="setupBack">← 단계 선택</button>
+        <p class="fine">상대 몸이 내 쪽 박스로 넘어오면 오탐이 생길 수 있어요.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="menu narrow">
+        <p class="eyebrow" id="resultEyebrow"></p>
+        <h2 id="resultTitle"></h2>
+        <p class="sub" id="resultSub"></p>
+        <div class="result-hearts" id="resultHearts"></div>
+        <button class="btn" id="resultPrimary"></button>
+        <button class="ghost-btn" id="resultSecondary"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="endingScreen">
+      <div class="menu narrow ending">
+        <p class="eyebrow">THE END</p>
+        <div class="ending-kid" id="endingKid"></div>
+        <h1 class="game-title small">무궁화 꽃이<br />피었습니다</h1>
+        <p class="tagline">함께 놀아줘서 고마워요.</p>
+        <button class="btn" id="endingRestart">처음으로</button>
+      </div>
+    </section>
+
+    <section class="screen" id="errorScreen">
+      <div class="menu narrow">
+        <p class="eyebrow bad">카메라 오류</p>
+        <h2>카메라를 켤 수 없어요</h2>
+        <p class="sub" id="errorText"></p>
+        <p class="fine">카메라는 <b>localhost</b> 또는 <b>https</b>에서만 열 수 있어요.<br />터미널에서 <code>python3 -m http.server</code> 실행 후<br /><code>http://localhost:8000</code>으로 접속해 주세요.</p>
+        <button class="btn" id="retryBtn">다시 시도</button>
+      </div>
+    </section>
+
+    <button class="mute" id="muteBtn" title="소리 켜기/끄기">🔊</button>
+  </div>
+
+  <script src="motion.js"></script>
+  <script src="data/stages.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

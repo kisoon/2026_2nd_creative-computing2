@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>졸업까지 2분 30초 · SEOUL ARTS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="campus-bg" aria-hidden="true"></div>
+  <div class="page-flame" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="hud">
+      <div class="title-block">
+        <div class="brand">
+          <span class="brand-flame">🔥</span>
+          <span>SEOUL ARTS</span>
+          <span class="brand-divider">·</span>
+          <span class="brand-kr">서울예술대학교</span>
+        </div>
+        <h1>졸업까지 <span>2분 30초</span></h1>
+        <p>마감에 쫓기는 예대인의 마지막 학기</p>
+      </div>
+      <div class="hud-right">
+        <div class="stats">
+          <div class="stat" id="timerStat">
+            <span class="stat-label">남은 시간</span>
+            <strong id="timer">2:30</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">이수 학점</span>
+            <strong id="credits">100 / 150</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">재수강</span>
+            <strong id="retakes">0 / 3</strong>
+          </div>
+        </div>
+        <button id="soundBtn" class="sound-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel">
+        <div class="board-head">
+          <span class="board-title"><span class="board-brand">SEOUL ARTS</span> 졸업 윷판 · 29칸</span>
+          <div class="legend" aria-label="발판 색상 안내">
+            <span class="legend-item"><i class="flame-dot dept-performance"></i>공연 <em>일반</em></span>
+            <span class="legend-item"><i class="flame-dot dept-design"></i>디자인 <em>행운</em></span>
+            <span class="legend-item"><i class="flame-dot dept-literature"></i>문예 <em>불행</em></span>
+            <span class="legend-item"><i class="flame-dot dept-film"></i>영상 <em>퀴즈</em></span>
+            <span class="legend-special">🏫 입학</span>
+            <span class="legend-special">🎓 졸업</span>
+          </div>
+        </div>
+
+        <div class="board-ribbon">🎀 오늘의 목표: 무사 졸업 🎀</div>
+
+        <div id="board" class="board">
+          <div class="board-deco" aria-hidden="true">
+            <span class="deco-cloud c1">☁️</span>
+            <span class="deco-cloud c2">☁️</span>
+            <span class="deco-star st1">✦</span>
+            <span class="deco-star st2">✦</span>
+            <span class="deco-heart dh1">💗</span>
+            <span class="deco-heart dh2">💛</span>
+          </div>
+          <div class="goal-stage" aria-hidden="true"></div>
+          <svg class="board-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="10" y="10" width="80" height="80" rx="5" />
+            <line x1="10" y1="10" x2="50" y2="50" />
+            <line x1="90" y1="10" x2="50" y2="50" />
+            <line x1="90" y1="90" x2="50" y2="50" />
+            <line x1="10" y1="90" x2="50" y2="50" />
+          </svg>
+          <div id="tileLayer" class="tile-layer"></div>
+          <div id="tokenLayer" class="token-layer">
+            <div id="studentPiece" class="piece student">
+              <div class="piece-photo"><img src="assets/professor.png" alt="학생" /></div>
+              <span class="piece-heart">💛</span>
+            </div>
+            <div id="professorPiece" class="piece professor">
+              <div class="piece-photo"><img src="assets/professor.png" alt="교수님" /></div>
+              <span class="piece-heart">💗</span>
+            </div>
+          </div>
+          <div id="profBubble" class="prof-bubble" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="turn-card">
+          <p id="turnText" class="turn-text">준비 중...</p>
+          <div id="sticks" class="sticks" aria-hidden="true"></div>
+          <button id="rollBtn" class="btn primary" type="button">윷 던지기</button>
+        </div>
+        <div class="log-card">
+          <h2>진행 기록</h2>
+          <div id="log" class="log"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal" class="modal"></div>
+  </div>
+
+  <div id="cinematic" class="cinematic hidden" role="dialog" aria-modal="true"></div>
+
+  <script src="audio.js"></script>
+  <script src="cinematic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

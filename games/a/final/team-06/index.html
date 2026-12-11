@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실뜨기 · 두 손이 풀어야 한다</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='6' fill='none' stroke='%23cf1f33' stroke-width='1.6' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="cam" playsinline autoplay muted></video>
+<canvas id="stage"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div id="hud" class="hud hidden">
+  <div class="hud-top">
+    <div class="timer-wrap">
+      <div class="timer-label">남은 시간</div>
+      <div class="timer" id="timer">04:00</div>
+    </div>
+    <div class="knot-counter">
+      <div class="knot-pips" id="knotPips"></div>
+      <div class="knot-name" id="knotName">첫째 매듭</div>
+    </div>
+    <div class="strain-wrap" id="strainWrap">
+      <div class="strain-label" id="syncLabel">동작 일치</div>
+      <div class="strain-track"><i id="strainFill"></i></div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <section class="gauge" id="gaugeP1">
+      <header><span class="who">PLAYER 1</span><span class="role">왼손</span></header>
+      <div class="gesture-line">
+        <i class="gesture-dot" id="p1Dot"></i>
+        <span class="gesture-state" id="p1State">손을 찾는 중</span>
+      </div>
+      <div class="gauge-foot"><span>주먹 쥐기 / 손 펴기</span><span id="p1Value">—</span></div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">매듭을 푸는 중</div>
+      <div class="progress-track"><i id="progressFill"></i></div>
+    </div>
+
+    <section class="gauge" id="gaugeP2">
+      <header><span class="who">PLAYER 2</span><span class="role">오른손</span></header>
+      <div class="gesture-line">
+        <i class="gesture-dot" id="p2Dot"></i>
+        <span class="gesture-state" id="p2State">손을 찾는 중</span>
+      </div>
+      <div class="gauge-foot"><span>엄지-검지 붙이기 / 떼기</span><span id="p2Value">—</span></div>
+    </section>
+  </div>
+
+  <div class="hint" id="hint">두 손을 카메라 안에 보여주세요</div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div class="screen title-screen" id="screenTitle">
+  <div class="title-inner">
+    <p class="eyebrow">A TWO-HAND CO-OP RITUAL</p>
+    <h1 class="title">실뜨기</h1>
+    <p class="subtitle">두 손이 함께 풀어야 한다</p>
+
+    <div class="roles">
+      <div class="role-card">
+        <span class="role-index">PLAYER 1</span>
+        <h3>왼손</h3>
+        <p>주먹을 쥐었다 펴며 신호를 만든다.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-index">PLAYER 2</span>
+        <h3>오른손</h3>
+        <p>엄지와 검지를 붙였다 떼며 신호를 만든다.</p>
+      </div>
+    </div>
+
+    <p class="brief">4분 안에 열 개의 매듭을 함께 풀어라.<br>P1의 손 모양에 P2가 맞춰 1.2초 유지한다.<br>동작이 어긋나면 20초를 잃는다.</p>
+    <button class="btn primary" id="btnStart">카메라 켜고 시작</button>
+    <p class="fineprint">카메라 필요 · Chrome 권장 · 밝은 곳에서 두 손을 화면에</p>
+  </div>
+</div>
+
+<div class="screen center-screen hidden" id="screenLoading">
+  <div class="loading-inner">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="eyebrow">PREPARING</p>
+    <p class="loading-text" id="loadingText">카메라를 여는 중…</p>
+  </div>
+</div>
+
+<div class="screen center-screen hidden" id="screenError">
+  <div class="plate">
+    <p class="eyebrow">NO SIGNAL</p>
+    <h2>카메라를 열 수 없습니다</h2>
+    <p class="error-msg" id="errorMsg"></p>
+    <button class="btn" id="btnRetry">다시 시도</button>
+  </div>
+</div>
+
+<div class="screen calibrate-screen hidden" id="screenCalibrate">
+  <div class="top-note">
+    <p class="eyebrow">CAMERA CHECK</p>
+    <h2>두 손을 화면에 보여주세요</h2>
+    <p>왼쪽 절반은 PLAYER 1 · 오른쪽 절반은 PLAYER 2</p>
+    <p class="sub-note">카메라에서 40~70cm 떨어져 손 전체가 보이게 해주세요</p>
+    <div class="detect-row">
+      <span class="detect" id="calP1">P1 · 왼손</span>
+      <span class="detect" id="calP2">P2 · 오른손</span>
+    </div>
+    <div class="cal-progress"><i id="calFill"></i></div>
+    <p class="cal-hint" id="calHint">두 손을 좌우로 벌려 보여주세요</p>
+  </div>
+</div>
+
+<div class="screen countdown-screen hidden" id="screenCountdown">
+  <div class="count-number" id="countNumber">3</div>
+  <p class="count-note">실이 팽팽해진다</p>
+</div>
+
+<div class="screen result-screen hidden" id="screenResult">
+  <div class="result-inner">
+    <p class="eyebrow" id="resultEyebrow">TRAPPED</p>
+    <h2 class="result-title" id="resultTitle">갇혔다</h2>
+    <p class="result-sub" id="resultSub">실이 두 손을 놓아주지 않는다.</p>
+    <p class="result-stats" id="resultStats"></p>
+    <button class="btn primary" id="btnAgain">다시 하기</button>
+  </div>
+</div>
+
+<div class="debug hidden" id="debug"></div>
+
+<script src="https://unpkg.com/ml5@1.5.1/dist/ml5.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

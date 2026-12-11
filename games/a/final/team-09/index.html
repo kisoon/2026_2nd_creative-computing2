@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>토끼와 거북이의 투호 대결</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>토끼와 거북이의 투호 대결</h1>
+        <div class="round-info">라운드 <b id="roundLabel">1 / 3</b></div>
+      </div>
+
+      <div class="top-score" aria-label="현재 점수">
+        <span class="top-score-name p1c">거북이</span>
+        <b class="top-score-num p1c" id="topScore1">0</b>
+        <span class="top-score-colon">:</span>
+        <b class="top-score-num p2c" id="topScore2">0</b>
+        <span class="top-score-name p2c">토끼</span>
+      </div>
+
+      <div class="timer-box" id="timer">1:30</div>
+    </header>
+
+    <main class="game">
+      <section class="stage">
+        <canvas id="stage" width="800" height="460"></canvas>
+        <div class="fever-banner" id="feverBanner">
+          <span class="fever-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <defs>
+                <linearGradient id="feverFlameGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd54f"></stop>
+                  <stop offset="0.55" stop-color="#ff6d00"></stop>
+                  <stop offset="1" stop-color="#e60073"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M12 2.2c.8 4.4-2.8 6.2-2.8 9.7 0 1.5 1 2.6 2.3 3.1-.2-2.8 1.2-4.4 2.8-5.7 1.2 2.6 3.1 4.4 3.1 7.3a5.4 5.4 0 0 1-10.8 0c0-3.7 2.8-6.5 5.4-14.4Z" fill="url(#feverFlameGrad)"></path>
+            </svg>
+          </span>
+          <div class="fever-copy">
+            <div class="fever-main">
+              <span class="fever-text">FEVER TIME</span>
+              <span class="fever-count" id="feverCount">20.0</span>
+              <span class="fever-unit">초</span>
+            </div>
+            <div class="fever-sub">피버타임 · 거북이 장전 3배 · 토끼 오차 1/3</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="powerbar">
+      <div class="power-title">
+        <span class="power-name">피버타임</span>
+        <span class="power-state" id="powerState">마이크를 켜면 사용할 수 있어요</span>
+      </div>
+      <div class="mic-wrap">
+        <div class="mic-meter" id="micMeter">
+          <div class="mic-fill" id="micFill"></div>
+          <div class="mic-threshold" id="micThreshold"></div>
+        </div>
+        <span class="mic-db" id="micDb">-</span>
+      </div>
+      <div class="power-timer" id="powerTimer">준비</div>
+      <button class="mic-btn" id="micBtn" type="button">마이크 켜기</button>
+    </section>
+
+    <footer class="bottombar">
+      <div>라운드 승리 <b class="p1c" id="footWins1">0</b> : <b class="p2c" id="footWins2">0</b></div>
+      <div id="status">대기 중</div>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

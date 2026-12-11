@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마법 딱지문</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header id="hud">
+    <div class="brand">
+      <span class="eyebrow">말이 씨가 되는 1:1 딱지치기</span>
+      <h1>마법 딱지문</h1>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-card" id="score-p1">
+        <div class="avatar" id="avatar-p1">1</div>
+        <div class="score-name" id="name-p1">플레이어 1</div>
+        <div class="score-points" id="points-p1">0</div>
+        <div class="role-tag" id="role-p1"></div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="score-card" id="score-p2">
+        <div class="avatar" id="avatar-p2">2</div>
+        <div class="score-name" id="name-p2">플레이어 2</div>
+        <div class="score-points" id="points-p2">0</div>
+        <div class="role-tag" id="role-p2"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="round-badge">라운드 1 · 먼저 3점</div>
+
+  <aside id="camera-panel">
+    <div class="cam-frame" id="cam-frame">
+      <video id="cam" autoplay muted playsinline></video>
+      <canvas id="cam-overlay" width="96" height="72"></canvas>
+      <div class="cam-grid"></div>
+      <div class="cam-badge" id="cam-badge">대기</div>
+      <div class="cam-swing-guide" aria-hidden="true">
+        <span>위</span><i></i><span>아래</span>
+      </div>
+      <div class="cam-label" id="cam-status">카메라 꺼짐</div>
+    </div>
+    <div class="meter"><div class="meter-fill" id="motion-bar"></div></div>
+    <div class="meter-label"><span>동작 인식</span><span id="motion-value">0%</span></div>
+    <div class="cam-hint" id="cam-hint">동작이 감지되면 초록빛으로 표시됩니다</div>
+  </aside>
+
+  <section id="panel">
+    <div id="panel-body"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

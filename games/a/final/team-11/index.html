@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>웃는 얼굴 — 무궁화 꽃이 피었습니다</title>
+  <meta name="description" content="1~2인이 앞으로 나아가며, 술래가 돌아볼 때마다 정해진 표정을 지켜야 하는 약 2분 표정 게임. 카메라 표정 인식과 키보드 조작을 사용합니다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="웃는 얼굴 — 2인 협동 무궁화 꽃이 피었습니다">
+  <canvas id="game" width="1000" height="620"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <p class="hud-kicker">턴 <b id="turnLabel">1 / 7</b></p>
+        <div id="petals" class="petals" aria-label="남은 꽃잎"></div>
+      </div>
+      <div class="hud-right">
+        <p class="hud-kicker">꽃까지 <b id="goalLabel">0 / 5</b></p>
+        <div class="goal-bar"><i id="goalFill"></i></div>
+      </div>
+    </div>
+
+    <div id="demoBadge" class="demo-badge hidden">DEMO · 표정 자동 통과</div>
+
+    <div id="banner" class="banner">
+      <p id="bannerKicker" class="banner-kicker">술래가 노래한다</p>
+      <p id="bannerText" class="banner-text">무궁화 꽃이 피었습니다</p>
+      <p id="bannerSub" class="banner-sub"></p>
+      <div class="banner-timer"><i id="bannerTimer"></i></div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="cam-block">
+        <div class="cam-frame">
+          <canvas id="camView" width="480" height="360"></canvas>
+        </div>
+        <div class="cam-cap"><span id="camState">카메라</span><span id="faceCount">0 / 2</span></div>
+      </div>
+
+      <div class="cmd-block">
+        <p class="cmd-kicker">이번 지령</p>
+        <p class="cmd-expr"><span id="cmdExprVerb">웃어라</span><em id="cmdExprLabel">미소</em></p>
+        <p class="cmd-move"><span id="cmdMove">앞으로</span><span id="cmdKeys" class="cmd-keys"></span></p>
+        <p class="cmd-note" id="cmdNote">초록불 동안 지령대로 움직이고, 빨간불에는 멈춰 표정을 지으세요.</p>
+      </div>
+
+      <div class="status-block">
+        <div class="p-row" id="row0">
+          <span class="p-name">1P</span>
+          <span class="p-role expr" id="role0">표정</span>
+          <span class="p-move hidden" id="move0">—</span>
+          <span class="p-gauge" id="gauge0"><i><b id="expr0"></b></i></span>
+          <span class="p-ready" id="ready0">·</span>
+        </div>
+        <div class="p-row" id="row1">
+          <span class="p-name">2P</span>
+          <span class="p-role move" id="role1">움직임</span>
+          <span class="p-move" id="move1">—</span>
+          <span class="p-gauge hidden" id="gauge1"><i><b id="expr1"></b></i></span>
+          <span class="p-ready" id="ready1">·</span>
+        </div>
+        <p class="status-note" id="statusNote">표정 담당과 움직임 담당, 둘 다 통과해야 다음 걸음.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 표지 -->
+  <section id="screen-title" class="screen title-screen">
+    <div class="title-wrap">
+      <p class="eyebrow">전통 놀이 · 무궁화 꽃이 피었습니다</p>
+      <h1>웃는 얼굴</h1>
+      <p class="lede">멈추고, 표정을 지어라.</p>
+      <p class="desc">
+        술래가 노래하는 동안 우리는 앞으로 나아간다.<br>
+        술래가 돌아보면, 멈추고, 원하는 표정을 지어야 한다.<br>
+        웃어라. 놀라라. 입을 삐죽여라.<br>
+        꽃에 닿을 때까지, 얼굴을 잃지 마라.
+      </p>
+      <p class="quote">“감정은 언제부터, 지켜야 하는 것이 되었을까.”</p>
+      <div class="player-mode" role="group" aria-label="플레이 인원">
+        <button type="button" id="modeSolo" class="mode-btn">
+          <b>1명</b><em>카메라만</em>
+        </button>
+        <button type="button" id="modeDuo" class="mode-btn active">
+          <b>2명</b><em>함께</em>
+        </button>
+      </div>
+      <div class="btn-row">
+        <button id="btnGuide" class="btn primary">게임 방법 보기</button>
+      </div>
+      <p id="playMeta" class="status">2인 협동 · 약 2분 · 표정 인식 모델은 인터넷에서 한 번 내려받습니다.<br>영상은 이 브라우저 밖으로 나가지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 게임 방법 -->
+  <section id="screen-guide" class="screen hidden">
+    <div class="guide-wrap">
+      <div class="guide-head">
+        <div>
+          <p class="eyebrow">게임 방법</p>
+          <h2>이렇게 플레이합니다</h2>
+        </div>
+        <span id="guideMode" class="guide-mode">2인 · 함께</span>
+      </div>
+
+      <div class="guide-steps">
+        <article class="guide-step">
+          <span class="step-no">1</span>
+          <h3 id="guideStep1Title">역할을 나눕니다</h3>
+          <p id="guideStep1Body">한 사람은 표정을, 한 사람은 움직임을 맡습니다. 시작 전에 역할을 바꿀 수 있습니다.</p>
+          <div id="guideRoleChips" class="guide-chips">
+            <span class="chip expr">표정 · 카메라</span>
+            <span class="chip move">움직임 · 키보드</span>
+          </div>
+        </article>
+
+        <article class="guide-step">
+          <span class="step-no">2</span>
+          <h3 id="guideStep2Title">초록불 — 노래가 끝나기 전에</h3>
+          <p id="guideStep2Body">움직임 담당이 아래 키를 한 번 누르면 캐릭터가 바로 한 걸음 움직입니다.</p>
+          <div id="guideKeys" class="guide-keys">
+            <span class="key big">F</span>
+            <span class="key big">J</span>
+          </div>
+        </article>
+
+        <article class="guide-step red">
+          <span class="step-no">3</span>
+          <h3 id="guideStep3Title">빨간불 — 술래가 돌아보면</h3>
+          <p class="guide-cue">표정을 지어라</p>
+          <p id="guideStep3Body">키보드에서 손을 떼고, 화면에 나온 표정을 1초 동안 유지합니다.</p>
+        </article>
+      </div>
+
+      <p class="guide-rule">틀리면 꽃잎 1장이 떨어집니다. 꽃잎 3장이 다 떨어지면 꽃은 피지 않습니다. · 목표 5걸음</p>
+
+      <div class="btn-row">
+        <button id="btnGuideCamera" class="btn primary">카메라 켜고 시작</button>
+        <button id="btnGuideDemo" class="btn ghost">카메라 없이 데모</button>
+        <button id="btnGuideBack" class="btn ghost small">뒤로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 로딩 -->
+  <section id="screen-loading" class="screen hidden">
+    <div class="load-panel">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="eyebrow">카메라 준비</p>
+      <h2 id="loadTitle">카메라를 준비하는 중…</h2>
+      <p id="loadDesc" class="status">브라우저 상단의 권한 요청을 허용해 주세요.</p>
+      <p id="loadError" class="error hidden"></p>
+      <div id="loadActions" class="btn-row hidden">
+        <button id="btnRetry" class="btn primary">다시 시도</button>
+        <button id="btnDemo2" class="btn ghost">데모로 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 카메라 확인 -->
+  <section id="screen-setup" class="screen hidden">
+    <div class="setup-wrap">
+      <div class="setup-cam">
+        <canvas id="setupView" width="480" height="360"></canvas>
+        <span id="setupFace" class="face-badge">0 / 2 얼굴</span>
+      </div>
+      <div class="setup-info">
+        <p class="eyebrow">카메라 확인</p>
+        <h2 id="setupTitle">두 얼굴이 보여야 합니다</h2>
+        <p class="desc" id="setupDesc">왼쪽 1P, 오른쪽 2P. 두 얼굴이 모두 보이게 나란히 앉고, 표정은 크게 지어 주세요.</p>
+        <ul class="rule-list" id="rules2">
+          <li><b>역할</b> 한 사람은 표정, 한 사람은 움직임을 맡습니다.</li>
+          <li><b>초록불</b> 움직임 담당이 <b>F 또는 J</b>를 한 번 누릅니다.</li>
+          <li><b>빨간불</b> 움직임은 손을 떼고, 표정은 1초 유지합니다.</li>
+          <li><b>실패</b> 꽃잎 1장(총 3장)이 떨어집니다. 걸음은 그대로. 목표 5걸음.</li>
+        </ul>
+        <ul class="rule-list hidden" id="rules1">
+          <li><b>혼자</b> 키보드 없이 카메라 표정만 사용합니다.</li>
+          <li><b>초록불</b> 다음 표정을 미리 준비합니다.</li>
+          <li><b>빨간불</b> 지정 표정을 1초 유지합니다.</li>
+          <li><b>실패</b> 꽃잎 1장(총 3장)이 떨어집니다. 목표 5걸음.</li>
+        </ul>
+        <p id="soloNote" class="solo-note hidden">혼자 모드에서는 키보드를 사용하지 않습니다. 표정만으로 꽃까지 걸어갑니다.</p>
+        <div class="role-pick" id="rolePick">
+          <div class="role-card expr">
+            <span class="rc-label">표정</span>
+            <b id="roleExprName">1P</b>
+            <em>카메라</em>
+          </div>
+          <div class="role-card move">
+            <span class="rc-label">움직임</span>
+            <b id="roleMoveName">2P</b>
+            <em id="roleMoveKeys">J · K</em>
+          </div>
+          <button id="btnSwapRoles" type="button" class="btn ghost tiny">역할 바꾸기</button>
+        </div>
+        <button id="btnStart" class="btn primary">무궁화밭으로</button>
+        <p id="setupStatus" class="status">두 얼굴을 맞춰 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 턴 결과 -->
+  <section id="screen-result" class="screen hidden">
+    <div class="result-card" id="resultCard">
+      <p class="eyebrow" id="resKicker"></p>
+      <h2 id="resTitle"></h2>
+      <p class="res-line" id="resLine"></p>
+      <p class="res-meta" id="resMeta"></p>
+      <p class="res-next">잠시 후, 다음 지령</p>
+    </div>
+  </section>
+
+  <!-- 엔딩 -->
+  <section id="screen-ending" class="screen ending-screen hidden">
+    <div class="ending">
+      <p class="eyebrow" id="endKicker"></p>
+      <h2 id="endTitle"></h2>
+      <div class="end-body" id="endBody"></div>
+      <div class="stats" id="endStats"></div>
+      <button id="btnAgain" class="btn primary">다시, 두 사람</button>
+      <p class="status">새로 시작하면 카메라 권한을 다시 묻습니다.</p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
