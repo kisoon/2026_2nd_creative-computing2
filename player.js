@@ -44,6 +44,7 @@ if (!game) {
   nameLabel.textContent = game.title;
   frame.title = game.title + ' 실행 화면';
   setupProjects();
+  if (game.external) document.querySelector('#direct').textContent = '원본 열기 ↗';
   if (game.slides) {
     const slides = document.querySelector('#slides');
     slides.href = game.slides;
@@ -54,7 +55,10 @@ if (!game) {
   const requested = Number(params.get('version'));
   version.value = Number.isInteger(requested) && requested >= 0 && requested < game.versions.length ? requested : 0;
   frame.addEventListener('load', () => {
-    loading.hidden = true;
+    loading.hidden = !game.external;
+    if (game.external) {
+      loading.textContent = 'p5.js 화면이 비어 있으면 상단의 ‘원본 열기’를 눌러 주세요.';
+    }
     frame.focus();
   });
   version.addEventListener('change', () => {
