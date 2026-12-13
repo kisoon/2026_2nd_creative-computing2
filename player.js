@@ -8,15 +8,17 @@ const nameLabel = document.querySelector('#name');
 function setupProjects() {
   const picker = document.querySelector('#project');
   const peers = GAMES.filter(g => g.category === game.category && g.id !== game.id);
-  if (!peers.length) return;
-
-  picker.add(new Option(`${game.category} · 다른 프로젝트`, ''));
-  picker.options[0].disabled = true;
+  picker.disabled = !peers.length;
+  picker.title = game.category + ' 장르의 다른 프로젝트';
+  if (!peers.length) {
+    picker.options[0].textContent = '같은 장르의 다른 작품 없음';
+    return;
+  }
   for (const g of peers) {
     const round = ARCHIVE.rounds.find(r => r.id === g.round);
     picker.add(new Option(`${g.title} · ${g.classroom}반 · ${round.label}`, g.id));
   }
-  picker.hidden = false;
+
   picker.addEventListener('change', () => {
     const id = picker.value;
     picker.selectedIndex = 0;
@@ -37,7 +39,7 @@ function launch() {
 if (!game) {
   document.querySelector('#error').hidden = false;
   frame.hidden = loading.hidden = true;
-  document.querySelectorAll('.player-bar button, .player-bar select, #direct').forEach(e => e.hidden = true);
+  document.querySelectorAll('.player-bar button, .player-bar select, #version, #direct').forEach(e => e.hidden = true);
   nameLabel.textContent = '게임을 찾을 수 없어요';
 } else {
   document.title = game.title + ' · 플레이 아카이브';

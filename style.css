@@ -18,5 +18,15 @@
 .player-bar .game-name { min-width: 0; overflow-wrap: anywhere; }
 @media (max-height: 500px) {
   .player-bar { padding: 5px 10px; gap: 6px; }
-  .player-note { display: none; }
+  .player-note > span { display: none; }
+}
+
+.player-bar #project { width: 210px; margin-right: auto; font-weight: 600; }
+body .player-note { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.player-note #controls { flex: 1 1 240px; }
+.player-note select { max-width: 100%; border-radius: 4px; }
+.open-game { white-space: nowrap; }
+@media (max-width: 640px) {
+  .player-bar #project { width: 156px; margin-right: 0; }
+  .player-note > span:first-child { display: none; }
 }
