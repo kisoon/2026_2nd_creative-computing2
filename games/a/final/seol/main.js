@@ -237,14 +237,15 @@
     } catch (e) { micReady = false; }
   }
 
-  function initFaceMesh() {
+  async function initFaceMesh() {
     if (!window.ml5 || typeof ml5.faceMesh !== 'function') {
       camInfo.textContent = '카메라 준비됨 (분석 없음)';
       return;
     }
     try {
-      faceMesh = ml5.faceMesh({ maxFaces: 2, flipHorizontal: true });
-      faceMesh.detectStart(video, (results) => {
+      camInfo.textContent = '얼굴 인식 모델 준비 중…';
+      faceMesh = await ml5.faceMesh({ maxFaces: 2, flipHorizontal: true });
+      await Ml5Runtime.start(faceMesh, video, (results) => {
         faces = Array.isArray(results) ? results : [];
         updateFaceMetrics();
       });
@@ -1409,6 +1410,8 @@
   }
 
   startBtn.addEventListener('click', startExperience);
+  startBtn.textContent = '입장하기';
+  startBtn.disabled = false;
   [name1El, name2El].forEach((el) => {
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
