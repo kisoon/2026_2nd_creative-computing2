@@ -163,45 +163,6 @@
     makePlayer(1, '여', 'f', '#ff93a6', '#8e3b4c'),
   ];
 
-  /* 배경 이미지: assets/office.png, assets/subway.png, assets/classroom.png
-   * (png → jpg → jpeg → webp 순서로 자동 탐색, 없으면 절차적 배경 사용) */
-  function loadAsset(name) {
-    const exts = ['png', 'jpg'];
-    const img = new Image();
-    img.ready = false;
-    let i = 0;
-    const next = () => {
-      if (i >= exts.length) return;
-      img.src = 'assets/' + name + '.' + exts[i++];
-    };
-    img.addEventListener('load', () => {
-      img.ready = true;
-    });
-    img.addEventListener('error', next);
-    next();
-    return img;
-  }
-
-  const ASSETS = {
-    office: loadAsset('office'),
-    subway: loadAsset('subway'),
-    classroom: loadAsset('classroom'),
-  };
-
-  function drawAssetBg(img, g, W, H, t) {
-    if (!img || !img.ready) return false;
-    const iw = img.naturalWidth || 1600;
-    const ih = img.naturalHeight || 900;
-    const scale = Math.max(W / iw, H / ih) * 1.03;
-    const dw = iw * scale;
-    const dh = ih * scale;
-    const drift = Math.sin(t * 0.1) * 8;
-    g.drawImage(img, (W - dw) / 2 + drift, (H - dh) / 2 - H * 0.015, dw, dh);
-    g.fillStyle = 'rgba(4, 7, 14, 0.32)';
-    g.fillRect(0, 0, W, H);
-    return true;
-  }
-
   /* ───────────── DOM ───────────── */
   const ui = {
     title: $('#title-screen'),
@@ -975,7 +936,6 @@
   }
 
   function sceneOffice(g, W, H, t, phase) {
-    if (drawAssetBg(ASSETS.office, g, W, H, t)) return;
 
     // 벽
     g.fillStyle = lg(g, 0, 0, 0, H, [[0, '#435b7a'], [0.42, '#2b3d57'], [1, '#101927']]);
@@ -1080,7 +1040,6 @@
   }
 
   function sceneSubway(g, W, H, t, phase) {
-    if (drawAssetBg(ASSETS.subway, g, W, H, t)) return;
 
     g.fillStyle = lg(g, 0, 0, 0, H, [[0, '#48505f'], [0.45, '#2c303b'], [1, '#0c0e13']]);
     g.fillRect(0, 0, W, H);
@@ -1488,7 +1447,6 @@
   }
 
   function sceneSchool(g, W, H, t, phase) {
-    if (drawAssetBg(ASSETS.classroom, g, W, H, t)) return;
 
     g.fillStyle = lg(g, 0, 0, 0, H, [[0, '#3c5560'], [0.5, '#243942'], [1, '#0b1216']]);
     g.fillRect(0, 0, W, H);

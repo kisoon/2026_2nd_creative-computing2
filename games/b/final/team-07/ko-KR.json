@@ -1,0 +1,6 @@
+{
+  "4lplbdw1xp": "파일",
+  "dl8q3ezp00": "JSON 파일",
+  "99dup7cw27": "텍스트 파일",
+  "vzls8t7bw4": "${errorFileType} 불러오기에 실패했습니다. 경로(${path})와 서버 연결을 확인하세요. 자세한 정보는 ${infoURL}에서 확인하세요."
+}
