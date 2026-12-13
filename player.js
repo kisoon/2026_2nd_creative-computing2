@@ -1,4 +1,77 @@
-const params=new URLSearchParams(location.search);const game=GAMES.find(g=>g.id===params.get('game'));const frame=document.querySelector('#game'), select=document.querySelector('#version'), loading=document.querySelector('#loading');
-if(!game){document.querySelector('#error').hidden=false;frame.hidden=true;loading.hidden=true;document.querySelector('.player-bar').querySelectorAll('button,select,#direct').forEach(e=>e.hidden=true);document.querySelector('#name').textContent='게임을 찾을 수 없어요';}else{
-document.title=game.title+' · 플레이 아카이브';document.querySelector('#name').textContent=game.title;document.querySelector('#controls').textContent=game.controls+(game.camera?' · 카메라 권한을 허용해 주세요. 모델 로딩에 시간이 걸릴 수 있어요.':'');frame.title=game.title+' 실행 화면';select.replaceChildren(...game.versions.map((v,i)=>new Option(v.label,i)));select.hidden=game.versions.length===1;let requested=Number(params.get('version')||0);select.value=Number.isInteger(requested)&&requested>=0&&requested<game.versions.length?requested:0;
-function launch(){document.querySelector('#controls').textContent=game.versions[Number(select.value)].controls||game.controls;document.querySelector('#controls').textContent+=(game.camera?' · 카메라 권한을 허용해 주세요. 모델 로딩에 시간이 걸릴 수 있어요.':'');loading.hidden=false;frame.src=game.versions[Number(select.value)].path;document.querySelector('#direct').href=frame.src;}frame.addEventListener('load',()=>{loading.hidden=true;frame.focus()});select.addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('version',select.value);history.replaceState(null,'',url);launch()});document.querySelector('#restart').addEventListener('click',launch);document.querySelector('#fullscreen').addEventListener('click',async()=>{if(frame.requestFullscreen){try{await frame.requestFullscreen();frame.focus()}catch{loading.textContent='전체 화면을 사용할 수 없으면 새 탭에서 실행해 주세요.';loading.hidden=false}}else{loading.textContent='이 브라우저에서는 새 탭에서 실행해 주세요.';loading.hidden=false}});launch();}
+const params = new URLSearchParams(location.search);
+const game = GAMES.find(g => g.id === params.get('game'));
+const frame = document.querySelector('#game');
+const version = document.querySelector('#version');
+const loading = document.querySelector('#loading');
+const nameLabel = document.querySelector('#name');
+
+function setupProjects() {
+  const picker = document.querySelector('#project');
+  const peers = GAMES.filter(g => g.category === game.category && g.id !== game.id);
+  if (!peers.length) return;
+
+  picker.add(new Option(`${game.category} · 다른 프로젝트`, ''));
+  picker.options[0].disabled = true;
+  for (const g of peers) {
+    const round = ARCHIVE.rounds.find(r => r.id === g.round);
+    picker.add(new Option(`${g.title} · ${g.classroom}반 · ${round.label}`, g.id));
+  }
+  picker.hidden = false;
+  picker.addEventListener('change', () => {
+    const id = picker.value;
+    picker.selectedIndex = 0;
+    if (id) location.assign('play.html?game=' + encodeURIComponent(id));
+  });
+}
+
+function launch() {
+  const current = game.versions[Number(version.value)];
+  document.querySelector('#controls').textContent = (current.controls || game.controls)
+    + (game.camera ? ' · 카메라 권한을 허용해 주세요. 모델 로딩에 시간이 걸릴 수 있어요.' : '');
+  loading.textContent = '게임을 불러오고 있어요.';
+  loading.hidden = false;
+  frame.src = current.path;
+  document.querySelector('#direct').href = frame.src;
+}
+
+if (!game) {
+  document.querySelector('#error').hidden = false;
+  frame.hidden = loading.hidden = true;
+  document.querySelectorAll('.player-bar button, .player-bar select, #direct').forEach(e => e.hidden = true);
+  nameLabel.textContent = '게임을 찾을 수 없어요';
+} else {
+  document.title = game.title + ' · 플레이 아카이브';
+  nameLabel.textContent = game.title;
+  frame.title = game.title + ' 실행 화면';
+  setupProjects();
+  if (game.slides) {
+    const slides = document.querySelector('#slides');
+    slides.href = game.slides;
+    slides.hidden = false;
+  }
+  version.replaceChildren(...game.versions.map((v, i) => new Option(v.label, i)));
+  version.hidden = game.versions.length === 1;
+  const requested = Number(params.get('version'));
+  version.value = Number.isInteger(requested) && requested >= 0 && requested < game.versions.length ? requested : 0;
+  frame.addEventListener('load', () => {
+    loading.hidden = true;
+    frame.focus();
+  });
+  version.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('version', version.value);
+    history.replaceState(null, '', url);
+    launch();
+  });
+  document.querySelector('#restart').addEventListener('click', launch);
+  document.querySelector('#fullscreen').addEventListener('click', async () => {
+    try {
+      await frame.requestFullscreen();
+      frame.focus();
+    } catch {
+      loading.textContent = '전체 화면을 사용할 수 없으면 새 탭에서 실행해 주세요.';
+      loading.hidden = false;
+    }
+  });
+  launch();
+}
