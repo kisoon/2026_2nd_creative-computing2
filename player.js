@@ -7,9 +7,18 @@ const nameLabel = document.querySelector('#name');
 
 function setupProjects() {
   const picker = document.querySelector('#project');
-  const peers = GAMES.filter(g => g.category === game.category && g.id !== game.id);
+  const isFinal = game.round === 5;
+  const classOnly = isFinal && params.get('class') === game.classroom;
+  const peers = GAMES.filter(g =>
+    g.id !== game.id && g.category === game.category &&
+    (!isFinal || g.round === game.round) &&
+    (!classOnly || g.classroom === game.classroom)
+  );
   picker.disabled = !peers.length;
-  picker.title = game.category + ' 장르의 다른 프로젝트';
+  const scope = [classOnly && game.classroom + '반', isFinal && '기말 결과물', game.category]
+    .filter(Boolean).join(' · ');
+  picker.title = scope + ' · 다른 프로젝트 선택';
+  picker.setAttribute('aria-label', picker.title);
   if (!peers.length) {
     picker.options[0].textContent = '같은 장르의 다른 작품 없음';
     return;
@@ -22,7 +31,10 @@ function setupProjects() {
   picker.addEventListener('change', () => {
     const id = picker.value;
     picker.selectedIndex = 0;
-    if (id) location.assign('play.html?game=' + encodeURIComponent(id));
+    if (!peers.some(g => g.id === id)) return;
+    const query = new URLSearchParams({ game: id });
+    if (classOnly) query.set('class', game.classroom);
+    location.assign('play.html?' + query);
   });
 }
 

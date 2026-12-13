@@ -21,7 +21,9 @@ function renderCard(g) {
   if (g.external) {
     return `<article class="card external-card"><div class="card-body">${cohort}<h3>${esc(g.title)}</h3><p class="by">${esc(g.by)}</p><p class="description">작은 화면을 눌러 새 창에서 플레이하세요.</p><div class="p5-previews">${g.versions.map((v, i) => `<a class="p5-preview" href="play.html?game=${encodeURIComponent(g.id)}&amp;version=${i}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.title)} ${esc(v.label)} 새 창에서 실행">${v.preview ? `<img src="${esc(v.preview)}" alt="${esc(g.title)} ${esc(v.label)} 실제 실행 화면" loading="lazy" width="140" height="95">` : '<span class="preview-pending">실행 화면 없음</span>'}${esc(v.label)} ↗${v.available === false ? '<br><span class="link-state">실행 화면 로딩 확인 필요</span>' : ''}</a>`).join('')}</div></div></article>`;
   }
-  const url = `play.html?game=${encodeURIComponent(g.id)}`;
+  const query = new URLSearchParams({ game: g.id });
+  if (g.round === 5 && classSelect.value !== 'all') query.set('class', g.classroom);
+  const url = 'play.html?' + esc(query.toString());
   return `<article class="card"><a class="cover" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.title)} 새 창에서 실행"><img src="${esc(g.art)}" alt="${esc(g.title)} 실제 실행 첫 화면" loading="lazy" width="1280" height="800"><span class="chip">${esc(g.category)}</span></a><div class="card-body">${cohort}<h3><a href="${url}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a></h3><p class="by">${esc(g.by)}${g.supplemented ? ` · ${esc(g.supplemented)}` : ''}</p><p class="description">${esc(g.description)}</p><p class="controls">${esc(g.controls)}</p><div class="card-bottom">${slides || `<span class="versions">${g.versions.length > 1 ? g.versions.length + '개 버전' : '수업 활동 작품'}</span>`}<a class="play" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.title)} 새 창에서 플레이">플레이 ↗</a></div></div></article>`;
 }
 function render() {
