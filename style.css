@@ -10,3 +10,13 @@
 /* 작은 실제 화면을 통해 원본을 새 창에서 엽니다. */
 .cover{padding:18px;background:#eef1f4}.cover img{width:160px;height:100px;margin:auto;object-fit:contain;aspect-ratio:auto}.cover .chip{top:auto;bottom:8px;left:10px;font-size:11px}.external-card .card-body{padding:20px}.p5-previews{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.p5-preview{width:140px;font-size:12px;font-weight:650;line-height:1.5}.p5-preview img{display:block;width:140px;height:95px;object-fit:contain;background:#eef1f4;border-radius:6px;margin-bottom:5px}.p5-preview:hover{color:#5065bc}.link-state{font-size:11px;font-weight:400;color:var(--muted)}
 .preview-pending{display:grid;place-items:center;width:140px;height:95px;background:#eef1f4;color:#67717c;border-radius:6px;font-weight:400;margin-bottom:5px}.archive-selectors select{min-width:190px}@media(max-width:640px){.archive-selectors label{flex:auto}.archive-selectors select{min-width:0}.archive-selectors label:last-child{flex-basis:100%}}
+
+.card-bottom { flex-wrap: wrap; }
+.card .slides, .player-bar .slides { background: var(--lime); font-weight: 700; }
+.slides:hover { text-decoration: underline; }
+.player-bar #project { max-width: min(320px, 100%); cursor: pointer; }
+.player-bar .game-name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-height: 500px) {
+  .player-bar { padding: 5px 10px; gap: 6px; }
+  .player-note { display: none; }
+}
