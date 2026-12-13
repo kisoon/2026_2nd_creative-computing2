@@ -2,6 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+<script>
+  // Direct links use the archive player. Embedded games stay in the frame.
+  if (window.self === window.top && location.protocol !== 'file:') {
+    location.replace('../../../../play.html?game=a-final-team-03&class=A&v=menu5');
+  }
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#a9dcf5">
   <meta name="description" content="무궁화꽃이 피었습니다 : 사라지는 나 — 기억을 되찾고 먼저 출구에 도착하는 2인 경쟁 인터랙티브 게임">

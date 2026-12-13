@@ -2,6 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+  // Direct links use the archive player. Embedded games stay in the frame.
+  if (window.self === window.top && location.protocol !== 'file:') {
+    location.replace('../../../../play.html?game=a-final-team-06&class=A&v=menu5');
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>실뜨기 · 두 손이 풀어야 한다</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='6' fill='none' stroke='%23cf1f33' stroke-width='1.6' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">

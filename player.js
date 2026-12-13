@@ -17,6 +17,8 @@ function setupProjects() {
   picker.setAttribute('aria-label', picker.title);
   if (isFinal) {
     // Keep the gallery order, including the current project.
+    const number = String(peers.indexOf(game) + 1).padStart(2, '0');
+    nameLabel.textContent = `${game.classroom}반 ${number}/${peers.length} · ${game.title}`;
     picker.replaceChildren(...peers.map((g, i) =>
       new Option(String(i + 1).padStart(2, '0') + ' · ' + g.title, g.id, g === game, g === game)
     ));
@@ -36,7 +38,10 @@ function setupProjects() {
     picker.value = isFinal ? game.id : '';
     if (!peers.some(g => g.id === id)) return;
     const query = new URLSearchParams({ game: id });
-    if (isFinal) query.set('class', game.classroom);
+    if (isFinal) {
+      query.set('class', game.classroom);
+      query.set('v', 'menu5');
+    }
     location.assign('play.html?' + query);
   });
 }
