@@ -8,32 +8,35 @@ const nameLabel = document.querySelector('#name');
 function setupProjects() {
   const picker = document.querySelector('#project');
   const isFinal = game.round === 5;
-  const classOnly = isFinal && params.get('class') === game.classroom;
-  const peers = GAMES.filter(g =>
-    g.id !== game.id && g.category === game.category &&
-    (!isFinal || g.round === game.round) &&
-    (!classOnly || g.classroom === game.classroom)
+  const peers = GAMES.filter(g => isFinal
+    ? g.round === game.round && g.classroom === game.classroom
+    : g.id !== game.id && g.category === game.category
   );
-  picker.disabled = !peers.length;
-  const scope = [classOnly && game.classroom + '반', isFinal && '기말 결과물', game.category]
-    .filter(Boolean).join(' · ');
-  picker.title = scope + ' · 다른 프로젝트 선택';
+  const scope = isFinal ? game.classroom + '반 기말 결과물' : game.category;
+  picker.title = scope + ' · 프로젝트 선택';
   picker.setAttribute('aria-label', picker.title);
-  if (!peers.length) {
-    picker.options[0].textContent = '같은 장르의 다른 작품 없음';
-    return;
-  }
-  for (const g of peers) {
-    const round = ARCHIVE.rounds.find(r => r.id === g.round);
-    picker.add(new Option(`${g.title} · ${g.classroom}반 · ${round.label}`, g.id));
+  if (isFinal) {
+    // Keep the gallery order, including the current project.
+    picker.replaceChildren(...peers.map((g, i) =>
+      new Option(String(i + 1).padStart(2, '0') + ' · ' + g.title, g.id, g === game, g === game)
+    ));
+    document.querySelector('.back').href =
+      `index.html?class=${game.classroom}&round=5#collection`;
+  } else {
+    picker.disabled = !peers.length;
+    if (!peers.length) picker.options[0].textContent = '같은 장르의 다른 작품 없음';
+    for (const g of peers) {
+      const round = ARCHIVE.rounds.find(r => r.id === g.round);
+      picker.add(new Option(`${g.title} · ${g.classroom}반 · ${round.label}`, g.id));
+    }
   }
 
   picker.addEventListener('change', () => {
     const id = picker.value;
-    picker.selectedIndex = 0;
+    picker.value = isFinal ? game.id : '';
     if (!peers.some(g => g.id === id)) return;
     const query = new URLSearchParams({ game: id });
-    if (classOnly) query.set('class', game.classroom);
+    if (isFinal) query.set('class', game.classroom);
     location.assign('play.html?' + query);
   });
 }
